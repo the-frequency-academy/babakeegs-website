@@ -19,3 +19,9 @@ The contact form posts to Formspree (form `xjgpkkln`).
 - Email: `worker-mailer/` Worker with a `send_email` binding `SEB`, called from Pages via service binding `MAILER`; mail goes to the verified inbox
 - AI: Workers AI bound as `AI`
 - Admin: `/admin/` with the `ADMIN_KEY` environment variable; optional `PAYMENT_URL` shows a pay button after booking
+
+## Muted: Mycology (Dec 21, 2026)
+The mycology offering is hidden but kept. To bring it back: restore the cards/links removed in commits
+"Mute mycology" and "Strip mycology markers" (git show them), remove the /mycology redirects in _redirects,
+remove the robots noindex tag in mycology/index.html, re-add the sitemap entry, and uncomment
+'mycology-lesson' in booking.js, functions/_lib/config.js and the chat.js prompt line.

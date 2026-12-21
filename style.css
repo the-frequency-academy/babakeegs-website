@@ -267,3 +267,4 @@ footer nav a{color:var(--muted);font-size:.8rem;letter-spacing:.12em;text-transf
 .card.ip:hover{transform:translateY(-4px);border-color:var(--gold-lo);box-shadow:0 18px 50px rgba(0,0,0,.45)}
 .card.ip:hover .cardimg{transform:scale(1.05);filter:brightness(1.08)}
 .card .price small{display:block;margin-top:2px;line-height:1.4}
+.myco-avail{max-width:760px;margin:36px auto 0;border-color:var(--gold-lo);text-align:left}

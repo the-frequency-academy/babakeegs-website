@@ -29,7 +29,7 @@ h3{font-size:1.25rem;color:var(--gold-hi);margin-bottom:.4em}
 .nav ul a{font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
 .nav ul a:hover{color:var(--gold-hi)}
 .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--gold-hi);padding:6px 12px;border-radius:4px;font-family:'Cinzel',serif;cursor:pointer}
-@media(max-width:1280px){
+@media(max-width:1360px){
   .nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line)}
   .nav ul.open{display:flex}
   .nav ul a{display:block;padding:14px 24px;border-top:1px solid var(--line)}
@@ -219,3 +219,7 @@ footer nav a{color:var(--muted);font-size:.8rem;letter-spacing:.12em;text-transf
 .hero .hero-paths{justify-content:inherit}
 .hero-paths a{font-size:.8rem;letter-spacing:.06em;padding:6px 14px;border:1px solid var(--line);border-radius:99px;color:var(--ink);background:rgba(12,10,8,.45);backdrop-filter:blur(4px);transition:border-color .3s,color .3s}
 .hero-paths a:hover{border-color:var(--gold);color:var(--gold-hi)}
+.nav .nav-pay{color:var(--gold-hi);border:1px solid var(--gold-lo);border-radius:99px;padding:4px 12px}
+.nav .nav-pay:hover{border-color:var(--gold-hi);color:#fff}
+.give-band{padding:90px 0;background:radial-gradient(ellipse at center,rgba(227,163,160,.10),transparent 65%),var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.give-band .eyebrow{color:var(--rose)}

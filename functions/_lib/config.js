@@ -15,6 +15,7 @@ export const OFFERINGS = {
   'breathwork':        ['Breathwork Ceremony (in person)', 120, 'in-person'],
   'medicine-consult':  ['Plant medicine consultation call (after intake)', 30, 'remote'],
   'training-consult':  ['Training / attunement consultation', 30, 'remote'],
+  'dva-live':          ['Dragon Voice Activation live session (enrolled students)', 60, 'remote'],
   'mycology-lesson':   ['Mushroom Cultivation Lesson (in person, on the land)', 120, 'in-person'],
   'mycology-remote':   ['Mushroom Cultivation Lesson (video)', 60, 'remote'],
   'distance-reiki':    ['Remote Reiki Immersion (video)', 75, 'remote'],

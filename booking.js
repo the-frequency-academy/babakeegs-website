@@ -12,6 +12,7 @@ const OFF=[
  ['integration','Medicine Preparation & Integration · video · 60 min · $111'],
  ['medicine-consult','Plant medicine consultation (after intake) · 30 min'],
  ['training-consult','Training / attunement consultation · 30 min'],
+ ['dva-live','Dragon Voice Activation live session (enrolled students) · video · 60 min'],
  ['mycology-lesson','Mushroom Cultivation Lesson · in person · 2 hr'],
  ['mycology-remote','Mushroom Cultivation Lesson · video · 60 min'],
  ['device-consult','Custom Device Consultation · video · 30 min · free'],

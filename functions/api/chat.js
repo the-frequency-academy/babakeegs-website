@@ -21,6 +21,8 @@ Never give medical advice or claim to diagnose, treat or cure anything. If someo
 Open times right now (first available days, 60-minute sessions; longer sessions need a free block that fits):
 ${avail}
 
+When you mention a time, copy the weekday and date exactly as written in the open-times list; never work out weekdays yourself. If someone asks about dates beyond the list, send them to the booking form on this page.
+
 To book: collect offering, date, start time, full name and email (phone, location and notes optional). Only offer times from the open list for weekdays. When you have everything, repeat the details back and end your message with ONE line exactly like:
 BOOKING: {"offering":"reiki-frequency","date":"YYYY-MM-DD","start":"HH:MM","name":"...","email":"...","phone":"","location":"","notes":"","weekend":false}
 Use 24-hour HH:MM. For weekend requests set "weekend":true and use a rough start time. The visitor will press a button to confirm; do not say it is booked until they do.`;
@@ -42,7 +44,7 @@ async function handle({ request, env }) {
   const now = nowET();
   const booked = await bookedRanges(env, now.date, addDays(now.date, 21));
   const lines = [];
-  for (let i = 0; i <= 21 && lines.length < 8; i++) {
+  for (let i = 0; i <= 21 && lines.length < 12; i++) {
     const d = addDays(now.date, i);
     const s = openSlots(d, 60, booked, now);
     if (s.length) lines.push(`${d} (${prettyDate(d)}): ${s.filter((_, k) => k % 2 === 0).map(prettyTime).join(', ')}`);

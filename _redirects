@@ -1,0 +1,16 @@
+# Cloudflare Pages redirects for babakeegs.com
+/jessika        /builds/FC-PLAT-S002/   301
+/academy        /#learn                 301
+/courses        /#learn                 301
+/about          /#home                  301
+/shop           /#shop                  301
+/connect        /#connect               301
+/book           /#connect               301
+/ceremonies     /#ceremonies            301
+/listen         /#listen                301
+/heart-space-sanctuary  /sanctuary/     301
+/hss            /sanctuary/             301
+/links          https://linktr.ee/BaBaKeegs  302
+/higher-self    /#connect               302
+/higher-self/*  /#connect               302
+/sovereign-path /#learn                 301

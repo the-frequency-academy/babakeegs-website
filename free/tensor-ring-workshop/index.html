@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TR1 · Slim Spurling & The Tensor Ring · BabaKeegs</title>
+<meta name="description" content="The full picture of Slim Spurling's tensor ring technology — biography, the science of the sacred cubit, tool catalog, building protocols, and field experiments." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0D1240;
+    --navy-deep:#080A2A;
+    --navy-soft:#1A1F5C;
+    --gold:#C9A84C;
+    --gold-soft:#E0C775;
+    --gold-deep:#8E7530;
+    --parchment:#F5EFE0;
+    --parchment-warm:#EFE6CF;
+    --ink:#1B1B1B;
+    --ink-soft:#3A3A3A;
+    --line:rgba(201,168,76,0.25);
+    --line-strong:rgba(201,168,76,0.55);
+    --shadow:0 12px 40px rgba(13,18,64,0.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--parchment);color:var(--ink);font-family:'Raleway',sans-serif;font-weight:400;line-height:1.7;-webkit-font-smoothing:antialiased;}
+  body{
+    background-image:
+      radial-gradient(circle at 10% 0%, rgba(201,168,76,0.08), transparent 40%),
+      radial-gradient(circle at 90% 100%, rgba(13,18,64,0.06), transparent 50%);
+    background-attachment:fixed;
+    padding-bottom:120px;
+  }
+
+  /* Progress bar — fixed top */
+  .progress-bar{
+    position:fixed;top:0;left:0;right:0;height:6px;
+    background:rgba(13,18,64,0.08);z-index:1000;
+  }
+  .progress-fill{
+    height:100%;width:0%;
+    background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold-soft));
+    transition:width .25s ease;
+    box-shadow:0 0 12px rgba(201,168,76,0.5);
+  }
+
+  /* Save bar — fixed bottom */
+  .save-bar{
+    position:fixed;bottom:0;left:0;right:0;
+    background:var(--navy);
+    border-top:2px solid var(--gold);
+    padding:14px 20px;display:flex;align-items:center;justify-content:space-between;
+    gap:14px;z-index:999;
+    box-shadow:0 -8px 30px rgba(0,0,0,0.25);
+  }
+  .save-status{color:var(--parchment);font-family:'Cinzel',serif;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;}
+  .save-status .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:8px;box-shadow:0 0 10px var(--gold);}
+  .save-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .btn{
+    font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;
+    padding:10px 18px;border:1px solid var(--gold);background:transparent;color:var(--gold);
+    cursor:pointer;border-radius:2px;transition:all .25s ease;
+  }
+  .btn:hover{background:var(--gold);color:var(--navy);}
+  .btn-primary{background:var(--gold);color:var(--navy);}
+  .btn-primary:hover{background:var(--gold-soft);}
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(180deg,var(--navy-deep) 0%, var(--navy) 100%);
+    color:var(--parchment);
+    padding:80px 24px 100px;
+    position:relative;overflow:hidden;
+    border-bottom:3px solid var(--gold);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(201,168,76,0.18), transparent 55%),
+      repeating-conic-gradient(from 0deg at 50% 50%, rgba(201,168,76,0.04) 0deg 6deg, transparent 6deg 12deg);
+    opacity:.7;
+  }
+  .hero-inner{max-width:900px;margin:0 auto;position:relative;text-align:center;}
+  .lesson-tag{
+    display:inline-block;font-family:'Cinzel',serif;font-size:12px;letter-spacing:6px;
+    color:var(--gold);text-transform:uppercase;margin-bottom:24px;
+    padding:8px 20px;border:1px solid var(--gold);border-radius:2px;
+  }
+  .hero h1{
+    font-family:'Cinzel',serif;font-weight:600;
+    font-size:clamp(2.2rem, 5.2vw, 3.8rem);
+    line-height:1.15;letter-spacing:2px;
+    margin-bottom:20px;color:var(--parchment);
+  }
+  .hero h1 .gold{color:var(--gold);font-style:italic;font-weight:500;}
+  .hero-sub{
+    font-family:'Raleway',sans-serif;font-weight:300;
+    font-size:clamp(1rem, 1.8vw, 1.2rem);
+    color:var(--parchment);opacity:.85;
+    max-width:640px;margin:0 auto;letter-spacing:.5px;
+  }
+  .hero-meta{
+    display:flex;justify-content:center;gap:30px;margin-top:36px;flex-wrap:wrap;
+    font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;color:var(--gold-soft);text-transform:uppercase;
+  }
+  .hero-meta span{padding:0 8px;}
+
+  /* Container */
+  .container{max-width:880px;margin:0 auto;padding:60px 24px 40px;}
+
+  /* Section */
+  section{margin-bottom:80px;scroll-margin-top:30px;}
+  .section-num{
+    font-family:'Cinzel',serif;font-size:11px;letter-spacing:5px;
+    color:var(--gold-deep);text-transform:uppercase;margin-bottom:10px;
+  }
+  .section-title{
+    font-family:'Cinzel',serif;font-weight:600;
+    font-size:clamp(1.6rem, 3.2vw, 2.2rem);
+    color:var(--navy);letter-spacing:1.5px;margin-bottom:8px;line-height:1.25;
+  }
+  .section-rule{
+    width:60px;height:2px;background:var(--gold);margin:18px 0 30px;
+    box-shadow:0 0 8px rgba(201,168,76,0.4);
+  }
+  .lead{
+    font-size:1.1rem;color:var(--ink-soft);font-weight:400;
+    margin-bottom:24px;font-style:italic;
+  }
+  p{margin-bottom:18px;color:var(--ink);}
+  p strong{color:var(--navy);font-weight:600;}
+  em.gold{color:var(--gold-deep);font-style:italic;font-weight:500;}
+
+  /* Pull quote */
+  .pull-quote{
+    border-left:3px solid var(--gold);
+    padding:20px 28px;margin:30px 0;
+    background:rgba(201,168,76,0.06);
+    font-family:'Cinzel',serif;font-style:italic;font-weight:400;
+    color:var(--navy);font-size:1.05rem;line-height:1.5;
+    letter-spacing:.5px;
+  }
+  .pull-quote-attr{
+    display:block;margin-top:10px;font-family:'Raleway',sans-serif;
+    font-size:.8rem;letter-spacing:2px;text-transform:uppercase;
+    color:var(--gold-deep);font-style:normal;
+  }
+
+  /* Cards / panels */
+  .panel{
+    background:var(--parchment-warm);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:26px 28px;margin:24px 0;
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .panel::before{
+    content:"";position:absolute;top:0;left:0;width:100%;height:3px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+  .panel-title{
+    font-family:'Cinzel',serif;font-size:.95rem;letter-spacing:3px;
+    color:var(--navy);text-transform:uppercase;margin-bottom:14px;
+  }
+
+  /* Cubit table */
+  .cubit-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:14px;margin:20px 0;
+  }
+  .cubit-card{
+    background:var(--parchment-warm);border:1px solid var(--line);
+    padding:18px;border-radius:4px;transition:all .25s ease;
+    border-left:3px solid var(--gold);
+  }
+  .cubit-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-left-color:var(--navy);}
+  .cubit-name{
+    font-family:'Cinzel',serif;font-weight:600;color:var(--navy);
+    font-size:1rem;letter-spacing:1px;margin-bottom:4px;
+  }
+  .cubit-freq{
+    font-family:'Raleway',sans-serif;color:var(--gold-deep);
+    font-size:.85rem;font-weight:600;letter-spacing:1.5px;margin-bottom:10px;
+  }
+  .cubit-use{font-size:.92rem;color:var(--ink-soft);line-height:1.55;}
+
+  /* Steps */
+  .steps{counter-reset:step;margin:24px 0;}
+  .step{
+    counter-increment:step;
+    background:var(--parchment-warm);
+    border:1px solid var(--line);border-radius:4px;
+    padding:22px 22px 22px 70px;margin-bottom:14px;
+    position:relative;
+  }
+  .step::before{
+    content:counter(step,decimal-leading-zero);
+    position:absolute;left:18px;top:18px;
+    font-family:'Cinzel',serif;font-size:1.4rem;font-weight:600;
+    color:var(--gold);
+  }
+  .step-title{
+    font-family:'Cinzel',serif;font-size:.95rem;letter-spacing:2px;
+    color:var(--navy);text-transform:uppercase;margin-bottom:6px;
+  }
+  .step p{margin-bottom:0;font-size:.95rem;}
+
+  /* Reflection / interactive */
+  .reflection{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-soft) 100%);
+    color:var(--parchment);
+    padding:30px;border-radius:4px;margin:28px 0;
+    border:1px solid var(--gold);
+  }
+  .reflection-label{
+    font-family:'Cinzel',serif;font-size:11px;letter-spacing:4px;
+    color:var(--gold);text-transform:uppercase;margin-bottom:12px;
+  }
+  .reflection h3{
+    font-family:'Cinzel',serif;font-weight:500;font-size:1.25rem;
+    color:var(--parchment);margin-bottom:16px;letter-spacing:.5px;
+  }
+  .reflection textarea{
+    width:100%;min-height:130px;
+    background:rgba(245,239,224,0.05);
+    border:1px solid rgba(201,168,76,0.4);
+    border-radius:3px;
+    color:var(--parchment);
+    font-family:'Raleway',sans-serif;font-size:1rem;line-height:1.6;
+    padding:14px;resize:vertical;
+    transition:border-color .2s;
+  }
+  .reflection textarea:focus{outline:none;border-color:var(--gold);background:rgba(245,239,224,0.08);}
+  .reflection textarea::placeholder{color:rgba(245,239,224,0.4);font-style:italic;}
+
+  /* Checklist */
+  .check-list{list-style:none;margin:18px 0;}
+  .check-item{
+    display:flex;align-items:flex-start;gap:14px;
+    padding:12px 16px;margin-bottom:8px;
+    background:var(--parchment-warm);border:1px solid var(--line);border-radius:3px;
+    cursor:pointer;transition:all .2s;
+  }
+  .check-item:hover{border-color:var(--line-strong);}
+  .check-item input[type="checkbox"]{
+    appearance:none;-webkit-appearance:none;
+    width:20px;height:20px;border:2px solid var(--gold);border-radius:2px;
+    cursor:pointer;flex-shrink:0;margin-top:2px;
+    position:relative;background:transparent;transition:all .2s;
+  }
+  .check-item input[type="checkbox"]:checked{background:var(--gold);}
+  .check-item input[type="checkbox"]:checked::after{
+    content:"✓";position:absolute;top:50%;left:50%;
+    transform:translate(-50%,-50%);color:var(--navy);
+    font-weight:700;font-size:14px;
+  }
+  .check-item.done{opacity:.6;}
+  .check-item.done .check-text{text-decoration:line-through;}
+  .check-text{font-size:.95rem;color:var(--ink);}
+
+  /* Caution / sacred rules */
+  .sacred-rules{
+    background:#FBF6E8;
+    border:2px dashed var(--gold);
+    padding:24px 28px;border-radius:4px;margin:24px 0;
+  }
+  .sacred-rules .panel-title{color:var(--gold-deep);}
+  .sacred-rules ul{list-style:none;margin-top:12px;}
+  .sacred-rules li{
+    padding:8px 0 8px 28px;position:relative;font-size:.95rem;
+    border-bottom:1px solid rgba(201,168,76,0.2);
+  }
+  .sacred-rules li:last-child{border-bottom:none;}
+  .sacred-rules li::before{
+    content:"◈";position:absolute;left:0;top:8px;color:var(--gold);font-size:.9rem;
+  }
+
+  /* Resources */
+  .resource-list{list-style:none;}
+  .resource-list li{
+    padding:14px 0;border-bottom:1px solid var(--line);
+    display:flex;flex-direction:column;gap:4px;
+  }
+  .resource-list li:last-child{border-bottom:none;}
+  .resource-title{font-family:'Cinzel',serif;color:var(--navy);font-weight:500;letter-spacing:.5px;}
+  .resource-meta{font-size:.85rem;color:var(--ink-soft);font-style:italic;}
+
+  /* Footer / closing */
+  .closing{
+    text-align:center;padding:60px 24px 40px;
+    background:linear-gradient(180deg,transparent,rgba(13,18,64,0.04));
+    border-top:1px solid var(--line);
+    margin-top:60px;
+  }
+  .closing-mark{
+    font-family:'Cinzel',serif;font-size:1.5rem;color:var(--gold);letter-spacing:8px;margin-bottom:18px;
+  }
+  .closing p{
+    font-family:'Cinzel',serif;font-style:italic;color:var(--navy);
+    font-size:1.05rem;letter-spacing:1px;max-width:480px;margin:0 auto 8px;
+  }
+  .closing-attr{
+    font-family:'Raleway',sans-serif;font-size:.8rem;letter-spacing:3px;
+    color:var(--gold-deep);text-transform:uppercase;margin-top:14px;
+  }
+
+  /* Toast */
+  .toast{
+    position:fixed;top:24px;left:50%;transform:translateX(-50%) translateY(-80px);
+    background:var(--navy);color:var(--gold);
+    padding:12px 24px;border:1px solid var(--gold);border-radius:3px;
+    font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;
+    box-shadow:0 8px 24px rgba(0,0,0,0.3);
+    transition:transform .3s ease;z-index:2000;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0);}
+
+  @media (max-width:600px){
+    .container{padding:40px 18px;}
+    .hero{padding:60px 18px 80px;}
+    .hero-meta{gap:14px;}
+    .panel,.reflection{padding:20px;}
+    .step{padding:20px 18px 20px 60px;}
+    .save-bar{flex-direction:column;align-items:stretch;gap:10px;padding:12px;}
+    .save-status{text-align:center;font-size:11px;}
+    .save-actions{justify-content:center;}
+    .btn{padding:9px 14px;font-size:11px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="lesson-tag">Lesson · TR1 · Frequency Technology</span>
+    <h1>Slim Spurling <span class="gold">&amp;</span><br/>The Tensor Ring</h1>
+    <p class="hero-sub">A complete orientation to the man, the math, and the rings — the full picture of the technology that quietly rewrote what a circle can do.</p>
+    <div class="hero-meta">
+      <span>BabaKeegs</span><span>·</span><span>Workshop Companion</span><span>·</span><span>Read Time ~ 35 min</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- 1. INTRODUCTION -->
+  <section id="intro">
+    <div class="section-num">Prelude</div>
+    <h2 class="section-title">Why The Ring Matters</h2>
+    <div class="section-rule"></div>
+    <p class="lead">A tensor ring is, on the outside, a humble loop of metal. On the inside, it is a closed-circuit standing wave of measurable subtle energy — a resonant geometry that bends weather, harmonizes EMF, restructures water, and steadies the human field.</p>
+    <p>This lesson is your <strong>full picture</strong> of the technology Wilbert "Slim" Spurling brought into modern hands. By the end you will know who he was, what the sacred cubit actually is, what each frequency cubit is used for, how to wind a ring with integrity, and what to do with it once it's in your palm.</p>
+    <p>Read it before the workshop. Bring it to the workshop. Reference it for years.</p>
+    <div class="pull-quote">
+      "The tensor ring is a tool of remembrance. It does not generate something new. It reminds the field of an order it already knows."
+      <span class="pull-quote-attr">— Working principle, TFA Frequency Technology Pillar</span>
+    </div>
+  </section>
+
+  <!-- 2. BIOGRAPHY -->
+  <section id="biography">
+    <div class="section-num">Section I</div>
+    <h2 class="section-title">Slim Spurling — The Man Behind The Ring</h2>
+    <div class="section-rule"></div>
+
+    <p>Wilbert Brown "Slim" Spurling was born in 1938 in Nebraska. A toolmaker, woodworker, dowser, and lifelong student of natural science, he spent decades quietly refining a body of work that today touches everything from agriculture to bioenergetics to weather modification.</p>
+
+    <p>The story most often told begins in the 1980s. Slim was studying with a researcher named <strong>Hans Becker</strong>, who had been working with sacred geometric measurements derived from the Great Pyramid. Becker had been experimenting with copper wire wound to a specific length — a length corresponding to what Egyptologists call the <em class="gold">sacred cubit</em>. Slim took this thread further than anyone had.</p>
+
+    <p>Working alongside Bill Reid and a small circle of collaborators, Slim discovered that when copper wire was cut to a precise multiple of the sacred cubit, joined end-to-end into a closed loop, and wound a particular way, the resulting ring became something the dowsing rods responded to dramatically. Cloudbusters worked better. Plants grew faster. Pain in the body would ease when the ring was placed over it. Water tasted different.</p>
+
+    <p>Slim called the broader product line <strong>Light-Life Tools™</strong>. Tensor rings were the foundational geometry; harmonizers, coils, ankhs, and acupuncture rings followed. He published <em>In Tune With The Infinite Mind</em> with Cal Garrison in 2003, documenting both the science and the ethics of the work.</p>
+
+    <p>Slim Spurling died in 2007. The technology has continued to spread, mostly through small workshops and lineages of makers who learned directly or by careful study. <strong>This lesson sits in that lineage.</strong></p>
+
+    <div class="panel">
+      <div class="panel-title">Quick Reference · Slim's Lineage</div>
+      <p style="font-size:.95rem;margin-bottom:8px;"><strong>Foundational influences:</strong> Hans Becker (sacred cubit research), Bill Reid (collaborator), Wilhelm Reich (orgone &amp; cloudbusters), Royal Rife &amp; Lakhovsky (frequency healing), Walter Russell (sacred geometry &amp; cosmology).</p>
+      <p style="font-size:.95rem;margin-bottom:0;"><strong>Core text:</strong> <em>In Tune With The Infinite Mind</em> — Slim Spurling &amp; Cal Garrison, 2003.</p>
+    </div>
+  </section>
+
+  <!-- 3. THE SCIENCE -->
+  <section id="science">
+    <div class="section-num">Section II</div>
+    <h2 class="section-title">The Science — Cubit, ORME, &amp; The Tensor Field</h2>
+    <div class="section-rule"></div>
+
+    <p class="lead">The tensor ring is a closed loop of conductive wire whose circumference matches a specific sacred measurement. When closed, it becomes a resonator for what physicists call <em>longitudinal scalar waves</em> — and what mystics have always called <em>life force</em>.</p>
+
+    <h3 style="font-family:'Cinzel',serif;font-weight:500;color:var(--navy);font-size:1.2rem;letter-spacing:1px;margin:28px 0 12px;">The Sacred Cubit</h3>
+    <p>The <strong>sacred cubit</strong> is approximately <strong>20.6 inches (52.36 cm)</strong> — the measurement Sir William Petrie identified in the King's Chamber of the Great Pyramid of Giza. It is not the common Egyptian royal cubit; it is a specific, ceremonial, energetic measurement found embedded in the most precise sacred architecture on Earth.</p>
+    <p>When you cut a piece of copper wire to a multiple of this cubit and form it into a loop, you create a geometry that resonates with a very specific frequency band. Slim's discovery was that <em class="gold">different cubit lengths produce different resonant frequencies</em> — and each one has a distinct, repeatable effect on the surrounding field.</p>
+
+    <h3 style="font-family:'Cinzel',serif;font-weight:500;color:var(--navy);font-size:1.2rem;letter-spacing:1px;margin:28px 0 12px;">ORME &amp; The Monatomic Connection</h3>
+    <p>Researcher David Hudson named the substance <strong>ORME</strong> — Orbitally Rearranged Monoatomic Elements — describing precious metals (gold, copper, silver, platinum group) in a high-spin, monatomic state. Ring makers report that the act of cutting, joining, and winding copper to sacred-cubit length appears to shift the metal's atomic spin behavior at the join, generating a <strong>self-sustaining standing wave</strong> within the loop.</p>
+    <p>Whether you accept the ORME framework, the toroidal-field framework, or simply the empirical "the dowsing rod moves and the water tastes better" framework — the result is the same. <strong>The closed loop behaves as a resonator.</strong></p>
+
+    <h3 style="font-family:'Cinzel',serif;font-weight:500;color:var(--navy);font-size:1.2rem;letter-spacing:1px;margin:28px 0 12px;">The Tensor Field</h3>
+    <p>"Tensor" in this context refers to a measurable line of force projecting <strong>perpendicular to the plane of the ring</strong> in both directions, with the field strongest in the center and along the axis. Practitioners measure this field with dowsing rods, GDV/Bio-Well imaging, plant growth assays, and water-structure microscopy. The field:</p>
+    <ul style="margin:14px 0 14px 24px;">
+      <li style="margin-bottom:6px;">does <strong>not</strong> obey inverse-square law in the same way EM fields do — it appears to extend much further than predicted.</li>
+      <li style="margin-bottom:6px;">passes through most materials (wood, glass, water, body tissue).</li>
+      <li style="margin-bottom:6px;">is <strong>directional and polarized</strong>: clockwise winding produces one polarity, counter-clockwise the other.</li>
+      <li style="margin-bottom:6px;">is sustained by the ring itself — no battery, no input, no decay.</li>
+    </ul>
+
+    <div class="pull-quote">
+      "The ring does not radiate energy. It organizes space. The energy it appears to emit is the surrounding field re-aligning to its geometry."
+      <span class="pull-quote-attr">— Field principle</span>
+    </div>
+  </section>
+
+  <!-- 4. CUBIT CATALOG -->
+  <section id="cubits">
+    <div class="section-num">Section III</div>
+    <h2 class="section-title">The Cubit Catalog — Frequencies &amp; Uses</h2>
+    <div class="section-rule"></div>
+    <p class="lead">Each cubit length corresponds to a distinct frequency and a distinct application. Below is the working catalog used at TFA.</p>
+
+    <div class="cubit-grid">
+      <div class="cubit-card">
+        <div class="cubit-name">Sacred Cubit</div>
+        <div class="cubit-freq">144 MHz · "The Standard"</div>
+        <div class="cubit-use">Slim's foundational ring. General harmonization, water structuring, EMF mitigation, body field balance. The first ring everyone should own.</div>
+      </div>
+      <div class="cubit-card">
+        <div class="cubit-name">Lost Cubit</div>
+        <div class="cubit-freq">177 MHz · "The Healer"</div>
+        <div class="cubit-use">Discovered by Slim &amp; Hans Becker via dowsing. Works on the etheric/cellular level. Strong for physical healing applications and pain relief.</div>
+      </div>
+      <div class="cubit-card">
+        <div class="cubit-name">Empowerment Cubit</div>
+        <div class="cubit-freq">188 MHz · "The Catalyst"</div>
+        <div class="cubit-use">Developed by Bill Reid. Activates intention. Used for manifestation work, prayer-charging objects, and amplifying ceremony.</div>
+      </div>
+      <div class="cubit-card">
+        <div class="cubit-name">STU Cubit</div>
+        <div class="cubit-freq">144 / 177 / 188 / 333 / 764 MHz</div>
+        <div class="cubit-use">Stacked / Triple Unified. Combines multiple cubits into a single tool. Broad-spectrum harmonizer for charging plates and large field applications.</div>
+      </div>
+      <div class="cubit-card">
+        <div class="cubit-name">Ra-Mu Cubit</div>
+        <div class="cubit-freq">404 MHz · "The Ancient"</div>
+        <div class="cubit-use">Tied to the lineage of the lost continents (Lemuria/Mu). Deep memory, akashic access, ceremonial space-clearing.</div>
+      </div>
+      <div class="cubit-card">
+        <div class="cubit-name">Dragon Cubit</div>
+        <div class="cubit-freq">432 MHz · "The Living Field"</div>
+        <div class="cubit-use">Tuned to the universal "natural" 432 Hz harmonic. Vocal toning, breathwork enhancement, ceremonial amplification. Core to TFA's Dragon Voice work.</div>
+      </div>
+      <div class="cubit-card">
+        <div class="cubit-name">Viking Cubit</div>
+        <div class="cubit-freq">443 MHz · "The Protector"</div>
+        <div class="cubit-use">Strong protective field. Property perimeters, vehicle protection, EMF shielding around devices. Defensive applications.</div>
+      </div>
+      <div class="cubit-card">
+        <div class="cubit-name">Cosmic Connector</div>
+        <div class="cubit-freq">528 MHz · "The Repair"</div>
+        <div class="cubit-use">528 Hz / DNA repair frequency. Used over food, water, supplements. Applied to plants, seeds, and germination.</div>
+      </div>
+      <div class="cubit-card">
+        <div class="cubit-name">Sacred Continent</div>
+        <div class="cubit-freq">68 MHz · "The Grounding"</div>
+        <div class="cubit-use">Earth-rooting frequency. Geopathic stress remediation. Property grounding, sleep environments, anchor-stones.</div>
+      </div>
+      <div class="cubit-card">
+        <div class="cubit-name">Scorpion Cubit</div>
+        <div class="cubit-freq">764 MHz · "The Transmuter"</div>
+        <div class="cubit-use">Releases stuck patterns. Trauma-clearing in spaces, parasitic-energy breakup, intense purification work.</div>
+      </div>
+      <div class="cubit-card">
+        <div class="cubit-name">Cubit 852</div>
+        <div class="cubit-freq">852 MHz · "The Awakening"</div>
+        <div class="cubit-use">Solfeggio 852 Hz. Pineal activation, intuitive opening, third-eye work. Pairs with meditation and vocal toning.</div>
+      </div>
+      <div class="cubit-card">
+        <div class="cubit-name">Specialty Set</div>
+        <div class="cubit-freq">Indigo · Galactic · Bosnian · Chaldean · Amjorca</div>
+        <div class="cubit-use">Advanced practitioner cubits. Each tuned to a specific lineage, site, or wisdom stream. Used in advanced ceremony and site-specific work.</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Workshop Note</div>
+      <p style="font-size:.95rem;margin-bottom:0;">If you are buying your first ring, start with a <strong>Sacred Cubit (144 MHz)</strong>. If you are starting a small set, add the <strong>Lost (177)</strong> and the <strong>Dragon (432)</strong>. These three will cover ~80% of what most practitioners need.</p>
+    </div>
+  </section>
+
+  <!-- 5. BUILDING -->
+  <section id="building">
+    <div class="section-num">Section IV</div>
+    <h2 class="section-title">How to Build &amp; Wind Your Own</h2>
+    <div class="section-rule"></div>
+    <p class="lead">Making a tensor ring is a ceremony as much as a craft. The integrity of the ring is set the moment you join the loop.</p>
+
+    <div class="panel">
+      <div class="panel-title">Materials</div>
+      <ul style="margin:10px 0 0 22px;font-size:.95rem;">
+        <li style="margin-bottom:6px;"><strong>Copper wire</strong> — 12 or 14 gauge, dead-soft, raw (un-coated). Some makers prefer silver or copper-silver-gold alloy for advanced rings.</li>
+        <li style="margin-bottom:6px;"><strong>Silver solder + flux</strong> (or lead-free silver-bearing solder).</li>
+        <li style="margin-bottom:6px;"><strong>Soldering iron or small torch.</strong></li>
+        <li style="margin-bottom:6px;"><strong>Measuring tape</strong> calibrated in inches AND millimeters (precision matters — be within 1mm).</li>
+        <li style="margin-bottom:6px;"><strong>Cutting shears, file, fine sandpaper.</strong></li>
+        <li style="margin-bottom:6px;"><strong>A clean, settled space.</strong> No phones. No noise. Optional: candle, incense, music tuned to 432 Hz or 528 Hz.</li>
+      </ul>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-title">Settle the Space</div>
+        <p>Clear your work surface. Light a candle. Take three slow breaths. Set your intention out loud — what is this ring for, and who is it for. The ring will carry whatever frequency you bring to its making.</p>
+      </div>
+      <div class="step">
+        <div class="step-title">Measure the Wire</div>
+        <p>Cut your wire to <strong>exactly</strong> the cubit length you are building (or a multiple of it: 1×, ½×, ¼×). Standard sacred cubit = 20.6" / 523.6mm. Precision matters more than speed.</p>
+      </div>
+      <div class="step">
+        <div class="step-title">Sand &amp; Clean the Ends</div>
+        <p>Lightly sand the last 1cm of each end to bright copper. Wipe with a clean cloth. Any oxidation or skin oil at the join will weaken the energetic seal.</p>
+      </div>
+      <div class="step">
+        <div class="step-title">Wind Clockwise</div>
+        <p>Form the wire into a loop, bringing the two ends together. <strong>Wind the wire clockwise</strong> as you bring it around — this sets the positive polarity. Counter-clockwise sets reverse polarity (advanced use only; for clearing applications).</p>
+      </div>
+      <div class="step">
+        <div class="step-title">Hold the Intention at the Join</div>
+        <p>Before you solder, hold the two ends together with the intention you want this ring to carry. Speak it. Breathe on the join. This is the moment the ring's "memory" is set.</p>
+      </div>
+      <div class="step">
+        <div class="step-title">Solder the Join</div>
+        <p>Apply flux. Bring solder into the joint with the iron or torch. Make a clean, smooth seal — no gaps, no drips. The ring is now a closed circuit.</p>
+      </div>
+      <div class="step">
+        <div class="step-title">Cool, File, &amp; Smooth</div>
+        <p>Let it cool naturally — do not quench in water. File the join smooth so there is no visible discontinuity. Polish lightly.</p>
+      </div>
+      <div class="step">
+        <div class="step-title">Test the Field</div>
+        <p>Use dowsing rods or a pendulum. Hold the rods at chest height and walk slowly toward the ring lying flat. The rods should respond at distance. If they don't, re-check your measurement and the join.</p>
+      </div>
+      <div class="step">
+        <div class="step-title">Charge &amp; Activate</div>
+        <p>Place the ring in direct sunlight for 1 hour, or on a charging plate, or under moonlight for a full cycle. Speak its purpose one more time. It is now in service.</p>
+      </div>
+    </div>
+
+    <div class="sacred-rules">
+      <div class="panel-title">Sacred Rules of Ring-Making</div>
+      <ul>
+        <li><strong>Always wind clockwise</strong> for positive polarity. Reverse only with conscious intent.</li>
+        <li><strong>Hold positive intention</strong> throughout the entire build — the ring records your state.</li>
+        <li><strong>Precision in the cubit length</strong> is non-negotiable. Off by more than 1–2mm and you are no longer in the resonance band.</li>
+        <li><strong>Never solder while angry, rushed, or distracted.</strong> Wait for another day.</li>
+        <li><strong>Each ring carries its maker's signature.</strong> Sign your work — energetically and (optionally) physically with a small mark near the join.</li>
+        <li><strong>Test every ring</strong> before passing it to another human.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. EXPERIMENTS -->
+  <section id="experiments">
+    <div class="section-num">Section V</div>
+    <h2 class="section-title">Experiments &amp; Field Protocols</h2>
+    <div class="section-rule"></div>
+    <p class="lead">Knowing about the ring is one thing. <em>Working with it</em> is the only way it ever becomes real to you. Here are the protocols TFA uses to build first-hand experience.</p>
+
+    <div class="panel">
+      <div class="panel-title">Experiment 01 · The Water Structuring Test</div>
+      <p style="margin-bottom:10px;"><strong>What you need:</strong> Two identical glass cups, the same source water, one tensor ring (any cubit), 20 minutes.</p>
+      <p style="margin-bottom:10px;"><strong>Protocol:</strong> Pour water into both cups. Place one cup inside the ring (ring lying flat, cup centered). Leave the other untouched 3 feet away. Wait 20 minutes. Taste both, blind, with eyes closed.</p>
+      <p style="margin-bottom:0;"><strong>What to notice:</strong> Most people report the ring-water tastes "softer," "rounder," or "smoother." Track your impression in the reflection box below.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Experiment 02 · The Plant Growth Trial</div>
+      <p style="margin-bottom:10px;"><strong>What you need:</strong> Two identical seed trays, same seeds, same soil, same light. One tensor ring placed under or around one tray.</p>
+      <p style="margin-bottom:0;"><strong>Protocol:</strong> Run the trial for 21 days. Photograph daily. Slim's original work showed germination rate increases of 30–50% and visibly stronger seedlings in the ring-tray.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Experiment 03 · The Body Field Pass</div>
+      <p style="margin-bottom:10px;"><strong>What you need:</strong> One ring, a partner, a quiet room.</p>
+      <p style="margin-bottom:0;"><strong>Protocol:</strong> Have your partner stand still with eyes closed. Hold the ring 6" from their body and slowly pass it from crown to feet, hovering at each chakra for 30 seconds. Ask them what they noticed afterward — heat, cold, tingling, emotional release, mental quieting are all common.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Experiment 04 · The EMF Mitigation Stack</div>
+      <p style="margin-bottom:10px;"><strong>What you need:</strong> One Sacred Cubit ring, your wifi router or laptop, a Trifield meter (optional but ideal).</p>
+      <p style="margin-bottom:0;"><strong>Protocol:</strong> Measure baseline EMF at 1 meter. Place the ring on top of the device. Measure again. Note: the ring rarely lowers the raw meter reading, but practitioners and Bio-Well operators consistently show <em>improved human field coherence</em> in the ring's presence even when EMF readings are unchanged.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Experiment 05 · The Sleep Test</div>
+      <p style="margin-bottom:10px;"><strong>What you need:</strong> One Sacred Continent (68 MHz) or Sacred Cubit ring. Your bed.</p>
+      <p style="margin-bottom:0;"><strong>Protocol:</strong> Place the ring under the head of your mattress for 7 nights. Track sleep quality, dream vividness, and morning state in a journal. Most people notice a difference by night 3.</p>
+    </div>
+
+    <div class="reflection">
+      <div class="reflection-label">Field Notes</div>
+      <h3>Record what you observed.</h3>
+      <textarea id="reflection-experiments" placeholder="Which experiment will you run first? What did you notice? Be specific — sensation, mood, visual changes, taste, sleep, anything. Your notes here become your evidence."></textarea>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Practice Checklist</div>
+      <ul class="check-list">
+        <li class="check-item"><input type="checkbox" data-key="exp1"/><span class="check-text">Run the Water Structuring Test (20 min)</span></li>
+        <li class="check-item"><input type="checkbox" data-key="exp2"/><span class="check-text">Start a Plant Growth Trial (21 days)</span></li>
+        <li class="check-item"><input type="checkbox" data-key="exp3"/><span class="check-text">Do the Body Field Pass with a partner</span></li>
+        <li class="check-item"><input type="checkbox" data-key="exp4"/><span class="check-text">Stack a ring on your wifi router for one week</span></li>
+        <li class="check-item"><input type="checkbox" data-key="exp5"/><span class="check-text">Sleep with a ring under your mattress for 7 nights</span></li>
+        <li class="check-item"><input type="checkbox" data-key="exp6"/><span class="check-text">Journal at least one observation per experiment</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. INTEGRATION REFLECTION -->
+  <section id="integration">
+    <div class="section-num">Section VI</div>
+    <h2 class="section-title">Integration</h2>
+    <div class="section-rule"></div>
+    <p class="lead">A tool is only as alive as the relationship you build with it. The questions below are how that relationship begins.</p>
+
+    <div class="reflection">
+      <div class="reflection-label">Reflection · 01</div>
+      <h3>What drew you to the tensor ring before you knew anything technical about it?</h3>
+      <textarea id="reflection-1" placeholder="Trust the first answer. It's usually the truest one."></textarea>
+    </div>
+
+    <div class="reflection">
+      <div class="reflection-label">Reflection · 02</div>
+      <h3>If you could only own one ring, which cubit calls you and why?</h3>
+      <textarea id="reflection-2" placeholder="Read back through the cubit catalog. Notice which one you keep returning to."></textarea>
+    </div>
+
+    <div class="reflection">
+      <div class="reflection-label">Reflection · 03</div>
+      <h3>What is one application — for yourself, your home, your work, your loved ones — that you want to test in the next 30 days?</h3>
+      <textarea id="reflection-3" placeholder="Make it specific. Specific intentions get specific results."></textarea>
+    </div>
+  </section>
+
+  <!-- 8. RESOURCES -->
+  <section id="resources">
+    <div class="section-num">Section VII</div>
+    <h2 class="section-title">Resources</h2>
+    <div class="section-rule"></div>
+
+    <div class="panel">
+      <div class="panel-title">Books &amp; Foundational Texts</div>
+      <ul class="resource-list">
+        <li>
+          <span class="resource-title">In Tune With The Infinite Mind</span>
+          <span class="resource-meta">Slim Spurling &amp; Cal Garrison · 2003 · The canonical Spurling text.</span>
+        </li>
+        <li>
+          <span class="resource-title">The Spirit of Ma'at: Tensor Rings &amp; The Light-Life Tools</span>
+          <span class="resource-meta">Various contributors · Practitioner case studies.</span>
+        </li>
+        <li>
+          <span class="resource-title">The Secret of Light</span>
+          <span class="resource-meta">Walter Russell · Cosmology underlying the field theory.</span>
+        </li>
+        <li>
+          <span class="resource-title">The Source Field Investigations</span>
+          <span class="resource-meta">David Wilcock · Modern overview of subtle-energy science.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Where To Source Authentic Tools</div>
+      <ul class="resource-list">
+        <li>
+          <span class="resource-title">Light-Life® Technology · slimspurling.com</span>
+          <span class="resource-meta">The original Spurling lineage shop.</span>
+        </li>
+        <li>
+          <span class="resource-title">Twistedsage Studios</span>
+          <span class="resource-meta">Quality tensor tools and acupuncture rings.</span>
+        </li>
+        <li>
+          <span class="resource-title">BabaKeegs · Etsy Shop</span>
+          <span class="resource-meta">etsy.com/shop/thefrequencyacademy · Custom-wound rings, charged devices, and hand-built tools.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Continue Your Study at TFA</div>
+      <ul class="resource-list">
+        <li>
+          <span class="resource-title">Frequency Technology Module · TR2 — Advanced Cubit Stacking</span>
+          <span class="resource-meta">Coming soon · How to combine cubits for synergistic field effects.</span>
+        </li>
+        <li>
+          <span class="resource-title">Frequency Technology Module · TR3 — The Water Temple Build</span>
+          <span class="resource-meta">Coming soon · Schumann resonance + tensor ring water structuring system.</span>
+        </li>
+        <li>
+          <span class="resource-title">Sovereign Path · 1:1 Mentorship</span>
+          <span class="resource-meta">babakeegs.com/sovereign-path · For practitioners ready to build their own device line.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <div class="closing-mark">◈</div>
+    <p>The ring is a circle that remembers itself.</p>
+    <p>Carry it in service of the field, not above it.</p>
+    <div class="closing-attr">BabaKeegs · TR1</div>
+  </div>
+
+</main>
+
+<!-- Save bar -->
+<div class="save-bar">
+  <div class="save-status"><span class="dot"></span><span id="saveStatus">All progress saved automatically</span></div>
+  <div class="save-actions">
+    <button class="btn" id="exportBtn">Export JSON</button>
+    <button class="btn" id="resetBtn">Reset</button>
+    <button class="btn btn-primary" id="printBtn">Print / PDF</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">Saved</div>
+
+<script>
+(function(){
+  const STORAGE_KEY = 'tfa_lesson_TR1_v1';
+  const fields = document.querySelectorAll('textarea, .check-item input[type="checkbox"]');
+  const progressFill = document.getElementById('progressFill');
+  const saveStatus = document.getElementById('saveStatus');
+  const toast = document.getElementById('toast');
+
+  // ---- Load saved data
+  function load(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      const data = JSON.parse(raw);
+      fields.forEach(f=>{
+        const id = f.id || f.dataset.key;
+        if(!id) return;
+        if(f.type === 'checkbox'){
+          if(data[id]){ f.checked = true; f.closest('.check-item').classList.add('done'); }
+        } else {
+          if(data[id]) f.value = data[id];
+        }
+      });
+    }catch(e){console.warn('load failed',e);}
+  }
+
+  // ---- Save
+  let saveTimer = null;
+  function save(){
+    const data = {};
+    fields.forEach(f=>{
+      const id = f.id || f.dataset.key;
+      if(!id) return;
+      if(f.type === 'checkbox') data[id] = f.checked;
+      else data[id] = f.value;
+    });
+    data._savedAt = new Date().toISOString();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    flashSaved();
+    updateProgress();
+  }
+  function flashSaved(){
+    saveStatus.textContent = 'Saved · ' + new Date().toLocaleTimeString();
+    setTimeout(()=>{saveStatus.textContent = 'All progress saved automatically';}, 2200);
+  }
+  function debounceSave(){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(save, 400);
+  }
+
+  // ---- Progress
+  function updateProgress(){
+    const total = fields.length;
+    let done = 0;
+    fields.forEach(f=>{
+      if(f.type==='checkbox'){ if(f.checked) done++; }
+      else { if(f.value && f.value.trim().length > 10) done++; }
+    });
+    const pct = Math.min(100, Math.round((done/total)*100));
+    progressFill.style.width = pct + '%';
+  }
+
+  // ---- Bind
+  fields.forEach(f=>{
+    if(f.type==='checkbox'){
+      f.addEventListener('change',()=>{
+        f.closest('.check-item').classList.toggle('done', f.checked);
+        save();
+      });
+    } else {
+      f.addEventListener('input', debounceSave);
+    }
+  });
+
+  // ---- Export
+  document.getElementById('exportBtn').addEventListener('click',()=>{
+    const data = {};
+    fields.forEach(f=>{
+      const id = f.id || f.dataset.key;
+      if(!id) return;
+      if(f.type === 'checkbox') data[id] = f.checked;
+      else data[id] = f.value;
+    });
+    data._lesson = 'TR1 — Slim Spurling & The Tensor Ring';
+    data._exportedAt = new Date().toISOString();
+    const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'TR1_tensor_ring_notes_' + Date.now() + '.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Exported');
+  });
+
+  // ---- Reset
+  document.getElementById('resetBtn').addEventListener('click',()=>{
+    if(!confirm('Clear all your notes and checkmarks for this lesson?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    fields.forEach(f=>{
+      if(f.type==='checkbox'){ f.checked = false; f.closest('.check-item').classList.remove('done'); }
+      else f.value = '';
+    });
+    updateProgress();
+    showToast('Reset');
+  });
+
+  // ---- Print
+  document.getElementById('printBtn').addEventListener('click',()=>window.print());
+
+  // ---- Toast
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'), 1800);
+  }
+
+  // ---- Init
+  load();
+  updateProgress();
+})();
+</script>
+</body>
+</html>

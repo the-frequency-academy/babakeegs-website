@@ -1,12 +1,12 @@
 (function(){
 const OFF=[
  ['intro-call','Free intro call (20 min)'],
- ['reiki-frequency','Reiki & Frequency Session · in person · 90 min'],
+ ['reiki-frequency','The Reiki Immersion (breathwork, Reiki & live music) · in person · 90 min'],
  ['scalar-rife','Scalar & Rife Frequency Session · in person · 60 min'],
- ['reiki-group','Group Reiki & Frequency Session · in person · 2 hr'],
+ ['reiki-group','Group Reiki Immersion · in person · 2 hr'],
  ['sound-ceremony','Sound Healing Ceremony · in person · 90 min'],
  ['breathwork','Breathwork Ceremony · in person · 2 hr'],
- ['distance-reiki','Distance Reiki & Frequency Session · video · 60 min'],
+ ['distance-reiki','Remote Reiki Immersion · video · 75 min'],
  ['virtual-breathwork','Virtual Breathwork Journey · video · 90 min'],
  ['mentorship','1:1 Mentorship · video · 60 min'],
  ['integration','Medicine Preparation & Integration · video · 60 min'],

@@ -8,14 +8,14 @@ export const WINDOW_DAYS = 45; // how far ahead people can book
 // id: [label, minutes, mode]
 export const OFFERINGS = {
   'intro-call':        ['Free intro call (20 min)', 30, 'remote'],
-  'reiki-frequency':   ['Reiki & Frequency Session (in person)', 90, 'in-person'],
+  'reiki-frequency':   ['Reiki Immersion: breathwork, Reiki & live music (in person)', 90, 'in-person'],
   'scalar-rife':       ['Scalar & Rife Frequency Session (in person)', 60, 'in-person'],
-  'reiki-group':       ['Group Reiki & Frequency Session (in person)', 120, 'in-person'],
+  'reiki-group':       ['Group Reiki Immersion (in person)', 120, 'in-person'],
   'sound-ceremony':    ['Sound Healing Ceremony (in person)', 90, 'in-person'],
   'breathwork':        ['Breathwork Ceremony (in person)', 120, 'in-person'],
   'medicine-consult':  ['Plant medicine consultation call (after intake)', 30, 'remote'],
   'training-consult':  ['Training / attunement consultation', 30, 'remote'],
-  'distance-reiki':    ['Distance Reiki & Frequency Session (video)', 60, 'remote'],
+  'distance-reiki':    ['Remote Reiki Immersion (video)', 75, 'remote'],
   'virtual-breathwork':['Virtual Breathwork Journey (video)', 90, 'remote'],
   'mentorship':        ['1:1 Mentorship (video)', 60, 'remote'],
   'integration':       ['Medicine Preparation & Integration (video)', 60, 'remote'],

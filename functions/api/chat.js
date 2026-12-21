@@ -12,6 +12,8 @@ Hours: Monday to Friday, 10:00 AM to 5:00 PM Eastern. Weekends are by direct arr
 In person: on the land in Lexington, SC, or Keegan travels to retreats, homes and events. Remote: live video.
 Every booking is a request; Keegan confirms each one personally by email and shares payment details then. Pay-later options will be available.
 
+Signature offering: the Reiki Immersion, a fully immersive, custom-tailored experience of breathwork, Reiki and live music held with scalar and Rife frequency technology. Available in person (reiki-frequency, reiki-group) or remotely over video (distance-reiki). Recommend it to first-time visitors.
+
 Bookable offerings (use the id):
 ${list}
 

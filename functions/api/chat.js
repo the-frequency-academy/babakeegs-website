@@ -1,6 +1,6 @@
 import { OFFERINGS, json, nowET, addDays, bookedRanges, openSlots, prettyDate, prettyTime, clean } from '../_lib/config.js';
 
-const MODEL = '@cf/meta/llama-3.1-8b-instruct';
+const MODELS = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/mistralai/mistral-small-3.1-24b-instruct', '@cf/openai/gpt-oss-20b'];
 
 function systemPrompt(today, avail) {
   const list = Object.entries(OFFERINGS).map(([id, [label, min, mode]]) => `- ${id}: ${label} [${min} min, ${mode}]`).join('\n');
@@ -48,17 +48,17 @@ async function handle({ request, env }) {
     if (s.length) lines.push(`${d} (${prettyDate(d)}): ${s.filter((_, k) => k % 2 === 0).map(prettyTime).join(', ')}`);
   }
 
-  let out;
-  try {
-  out = await env.AI.run(MODEL, {
+  let out, lastErr;
+  const payload = {
     messages: [{ role: 'system', content: systemPrompt(now.date, lines.join('\n') || 'No open weekday times in the next 3 weeks; offer a weekend request or the contact form.') }, ...msgs],
     max_tokens: 400,
     temperature: 0.4,
-  });
-  } catch (e) {
-    return json({ reply: 'The booking assistant is resting for a moment. You can book directly with the form on this page.', error: String(e && e.message || e).slice(0, 300) });
+  };
+  for (const model of MODELS) {
+    try { out = await env.AI.run(model, payload); if (out) break; } catch (e) { lastErr = e; }
   }
-  let reply = String(out?.response || '').trim();
+  if (!out) return json({ reply: 'The booking assistant is resting for a moment. You can book directly with the form on this page.', error: String(lastErr && lastErr.message || lastErr).slice(0, 300) });
+  let reply = String(out?.response ?? out?.choices?.[0]?.message?.content ?? '').trim();
   let booking = null;
   const m = reply.match(/BOOKING:\s*(\{[\s\S]*\})\s*$/);
   if (m) {

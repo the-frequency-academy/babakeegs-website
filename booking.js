@@ -13,7 +13,7 @@ const OFF=[
  ['medicine-consult','Plant medicine consultation (after intake) · 30 min'],
  ['training-consult','Training / attunement consultation · 30 min'],
  ['mycology-lesson','Mushroom Cultivation Lesson · in person · 2 hr'],
- ['mycology-remote','Mushroom Cultivation Lesson · video · 60 min · $111'],
+ ['mycology-remote','Mushroom Cultivation Lesson · video · 60 min'],
  ['device-consult','Custom Device Consultation · video · 30 min · free'],
  ['event','Retreat, event or ceremonial music inquiry · 30 min'],
 ];

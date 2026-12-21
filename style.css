@@ -234,3 +234,5 @@ footer nav a{color:var(--muted);font-size:.8rem;letter-spacing:.12em;text-transf
 .hss-guides{display:flex;align-items:center;margin:18px 0 4px}
 .hss-guides img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:center 25%;border:2px solid var(--rose);margin-right:-10px}
 .hss-guides span{margin-left:22px;font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.1em;color:var(--rose)}
+.photo.hss-photo{overflow:visible}
+.photo.hss-photo img.hss-emblem-over{position:absolute;left:50%;bottom:-40px;top:auto;transform:translateX(-50%);width:120px;height:120px;max-width:120px;aspect-ratio:1/1;object-fit:contain;border-radius:50%;background:#fff;padding:6px;box-shadow:0 8px 30px rgba(0,0,0,.55);border:1px solid var(--gold-lo)}

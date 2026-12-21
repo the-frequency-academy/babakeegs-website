@@ -236,3 +236,13 @@ footer nav a{color:var(--muted);font-size:.8rem;letter-spacing:.12em;text-transf
 .hss-guides span{margin-left:22px;font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.1em;color:var(--rose)}
 .photo.hss-photo{overflow:visible}
 .photo.hss-photo img.hss-emblem-over{position:absolute;left:50%;bottom:-40px;top:auto;transform:translateX(-50%);width:120px;height:120px;max-width:120px;aspect-ratio:1/1;object-fit:contain;border-radius:50%;background:#fff;padding:6px;box-shadow:0 8px 30px rgba(0,0,0,.55);border:1px solid var(--gold-lo)}
+/* Colombia / Mundo Profundo */
+.colombia{background:radial-gradient(ellipse at 20% 30%,rgba(120,180,110,.10),transparent 60%),var(--bg)}
+.mp-logo{width:72px;height:72px;margin-bottom:14px;filter:drop-shadow(0 0 18px rgba(180,90,200,.35))}
+.mp-photos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:520px}
+.mp-photos figure{position:relative;margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.mp-photos .mp-main{grid-row:span 2}
+.mp-photos img{width:100%;height:100%;object-fit:cover}
+.mp-photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-hi)}
+.mp-retreat{margin-top:48px;border-color:var(--rose)}
+@media(max-width:900px){.mp-photos{height:420px}}

@@ -21,6 +21,8 @@
 /higher-self/*  /#connect               302
 /sovereign-path /#learn                 301
 /kambo          /medicine/              301
+/colombia       /medicine/#colombia      301
+/retreat        /medicine/#colombia      301
 /plant-medicine /medicine/              301
 /intake         https://form.jotform.com/252025815238050  302
 /sessions       /offerings/             301

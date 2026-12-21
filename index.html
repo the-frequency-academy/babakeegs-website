@@ -33,7 +33,7 @@
       <li><a href="#learn">Courses</a></li>
       <li><a href="#shop">Shop</a></li>
       <li><a href="/about/">About</a></li>
-      <li><a href="#connect">Book</a></li>
+      <li><a href="/book/">Book</a></li>
     </ul>
   </div>
 </header>
@@ -48,7 +48,7 @@
     <p class="lead">Handpan, flute, breath and voice, played live as ceremony. Sound journeys, breathwork and hand-built frequency tools for people ready to remember who they are.</p>
     <div class="btns">
       <a class="btn btn-gold" href="#listen">Listen & Watch</a>
-      <a class="btn btn-line" href="#connect">Book a Ceremony</a>
+      <a class="btn btn-line" href="/book/">Book a Session</a>
     </div>
     <div class="values">Sovereignty · Reciprocity · Unity · Love</div>
   </div>
@@ -106,7 +106,7 @@
       <p class="lead">One-on-one or in groups, on the land in Lexington, South Carolina, or brought to your retreat, studio or home.</p>
     </div>
     <div class="grid g3" style="margin-top:48px">
-      <div class="card"><div class="meta">1:1 or Group</div><h3>Reiki & Frequency Session</h3><p>An in-depth energetic attunement weaving ancient energy practices with advanced scalar and Rife frequency technology, live music and sound healing. Every session is shaped around what you bring to the table.</p><div class="spacer"></div><a class="btn btn-gold" href="#connect" data-interest="Reiki & frequency session (in person)">Book a Session</a></div>
+      <div class="card"><div class="meta">1:1 or Group</div><h3>Reiki & Frequency Session</h3><p>An in-depth energetic attunement weaving ancient energy practices with advanced scalar and Rife frequency technology, live music and sound healing. Every session is shaped around what you bring to the table.</p><div class="spacer"></div><a class="btn btn-gold" href="/book/?offering=reiki-frequency">Book a Session</a></div>
       <div class="card"><div class="meta">Intake Required</div><h3>Plant Medicine Ceremony</h3><p>Kambo, Rapé, Sananga and Cacao, held by a certified Kambo facilitator with preparation, live medicine music and integration support.</p><div class="spacer"></div><a class="btn btn-gold" href="/medicine/">Explore Ceremonies</a></div>
       <div class="card"><div class="meta">Trainings & Attunements</div><h3>Learn What I Practice</h3><p>Training and attunements in every modality Keegan offers, taught personally:</p>
         <ul class="ticks" style="font-size:.95rem">
@@ -290,7 +290,7 @@
           </select>
         </label>
         <label>Message<textarea name="message" placeholder="Dates, location, group size, or what you're looking for"></textarea></label>
-        <input type="hidden" name="_subject" value="New message from babakeegs.com">
+        <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <button class="btn btn-gold" type="submit">Send ✦</button>
       </form>
       <div class="form-ok" id="ok"><h3>Signal received.</h3><p style="color:var(--muted)">Thank you. Keegan will be in touch personally.</p></div>
@@ -302,7 +302,7 @@
   <div class="wrap">
     <a class="brand" href="/"><img src="/img/sigil.png" alt="">BabaKeegs</a>
     <nav>
-      <a href="#listen">Listen</a><a href="#ceremonies">Ceremonies</a><a href="/medicine/">Plant Medicine</a><a href="/sanctuary/">Heart Space Sanctuary</a><a href="#learn">Courses</a><a href="#shop">Shop</a><a href="/about/">About</a><a href="#connect">Book</a><a href="https://linktr.ee/BaBaKeegs" target="_blank" rel="noopener">All Links</a>
+      <a href="#listen">Listen</a><a href="#ceremonies">Ceremonies</a><a href="/medicine/">Plant Medicine</a><a href="/sanctuary/">Heart Space Sanctuary</a><a href="#learn">Courses</a><a href="#shop">Shop</a><a href="/about/">About</a><a href="/book/">Book</a><a href="https://linktr.ee/BaBaKeegs" target="_blank" rel="noopener">All Links</a>
     </nav>
     <p>© 2026 BabaKeegs · Keegan Brady · Lexington, South Carolina</p>
   </div>
@@ -314,7 +314,7 @@ document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>d
 if(location.hash==='#sanctuary-interest'){document.getElementById('interest').value='Heart Space Sanctuary';document.getElementById('connect').scrollIntoView();}
 document.getElementById('signal').addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';
-  try{const r=await fetch('https://formspree.io/f/xjgpkkln',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
+  try{const r=await fetch('/api/contact',{method:'POST',body:new FormData(f)});
     if(!r.ok)throw 0;f.style.display='none';document.getElementById('ok').style.display='block';}
   catch(_){b.disabled=false;b.textContent='Send ✦';alert('Something went wrong. Please message @babakeegs on Instagram instead.');}
 });

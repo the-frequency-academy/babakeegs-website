@@ -9,3 +9,13 @@ Static site for BabaKeegs (Keegan Brady), deployed with Cloudflare Pages from th
 - `_redirects` – Cloudflare Pages redirects; `404.html` – not-found page
 
 The contact form posts to Formspree (form `xjgpkkln`).
+
+## Booking system (no third-party apps)
+
+- `/book/` booking page + AI booking assistant (`booking.js`)
+- `functions/api/` Cloudflare Pages Functions: `availability`, `book`, `chat` (Workers AI), `contact`, `admin`
+- Hours and offerings: `functions/_lib/config.js` (Mon–Fri 10–5 Eastern, 24h notice, weekends by request)
+- Storage: Cloudflare D1 database bound as `DB` (schema in `schema.sql`)
+- Email: `worker-mailer/` Worker with a `send_email` binding `SEB`, called from Pages via service binding `MAILER`; mail goes to the verified inbox
+- AI: Workers AI bound as `AI`
+- Admin: `/admin/` with the `ADMIN_KEY` environment variable; optional `PAYMENT_URL` shows a pay button after booking

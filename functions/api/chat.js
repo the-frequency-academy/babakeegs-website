@@ -1,0 +1,61 @@
+import { OFFERINGS, json, nowET, addDays, bookedRanges, openSlots, prettyDate, prettyTime, clean } from '../_lib/config.js';
+
+const MODEL = '@cf/meta/llama-3.1-8b-instruct';
+
+function systemPrompt(today, avail) {
+  const list = Object.entries(OFFERINGS).map(([id, [label, min, mode]]) => `- ${id}: ${label} [${min} min, ${mode}]`).join('\n');
+  return `You are the booking assistant on babakeegs.com for Keegan Brady (BabaKeegs): sound healer, ceremonial musician, certified Kambo facilitator, trauma-informed breathwork facilitator, QiGong and Reiki Master Teacher and Integrative Health Practitioner, based on his land in Lexington, South Carolina. He also co-founded Heart Space Sanctuary, a private ministry.
+
+Be warm, grounded and brief (2-4 short sentences). Speak about Keegan in the third person. Today is ${prettyDate(today)}. All times are Eastern.
+
+Hours: Monday to Friday, 10:00 AM to 5:00 PM Eastern. Weekends are by direct arrangement only: take a weekend request and tell them Keegan will confirm personally.
+In person: on the land in Lexington, SC, or Keegan travels to retreats, homes and events. Remote: live video.
+Every booking is a request; Keegan confirms each one personally by email and shares payment details then. Pay-later options will be available.
+
+Bookable offerings (use the id):
+${list}
+
+Plant medicine (Kambo, Rapé, Sananga, Cacao): people must first complete the intake questionnaire at https://form.jotform.com/252025815238050 , then book a "medicine-consult" call. Never book a plant medicine ceremony directly. Never discuss or offer DMT, psilocybin, ayahuasca or any illegal substance; say Keegan only offers the medicines listed on the site.
+Never give medical advice or claim to diagnose, treat or cure anything. If someone mentions a medical or mental health concern, suggest they speak with their doctor and mention it on the intake. If someone is in crisis, give them 988 (US Suicide & Crisis Lifeline) and encourage them to reach out now.
+
+Open times right now (first available days, 60-minute sessions; longer sessions need a free block that fits):
+${avail}
+
+To book: collect offering, date, start time, full name and email (phone, location and notes optional). Only offer times from the open list for weekdays. When you have everything, repeat the details back and end your message with ONE line exactly like:
+BOOKING: {"offering":"reiki-frequency","date":"YYYY-MM-DD","start":"HH:MM","name":"...","email":"...","phone":"","location":"","notes":"","weekend":false}
+Use 24-hour HH:MM. For weekend requests set "weekend":true and use a rough start time. The visitor will press a button to confirm; do not say it is booked until they do.`;
+}
+
+export async function onRequestPost({ request, env }) {
+  if (!env.AI) return json({ reply: 'The booking assistant is waking up. You can book directly on this page in the meantime.' });
+  let body;
+  try { body = await request.json(); } catch { return json({ error: 'bad request' }, 400); }
+  const msgs = (Array.isArray(body.messages) ? body.messages : []).slice(-12)
+    .map((m) => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: clean(m.content, 1200) }))
+    .filter((m) => m.content);
+  if (!msgs.length) return json({ error: 'empty' }, 400);
+
+  const now = nowET();
+  const booked = await bookedRanges(env, now.date, addDays(now.date, 21));
+  const lines = [];
+  for (let i = 0; i <= 21 && lines.length < 8; i++) {
+    const d = addDays(now.date, i);
+    const s = openSlots(d, 60, booked, now);
+    if (s.length) lines.push(`${d} (${prettyDate(d)}): ${s.filter((_, k) => k % 2 === 0).map(prettyTime).join(', ')}`);
+  }
+
+  const out = await env.AI.run(MODEL, {
+    messages: [{ role: 'system', content: systemPrompt(now.date, lines.join('\n') || 'No open weekday times in the next 3 weeks; offer a weekend request or the contact form.') }, ...msgs],
+    max_tokens: 400,
+    temperature: 0.4,
+  });
+  let reply = String(out?.response || '').trim();
+  let booking = null;
+  const m = reply.match(/BOOKING:\s*(\{[\s\S]*\})\s*$/);
+  if (m) {
+    try { booking = JSON.parse(m[1]); } catch {}
+    reply = reply.slice(0, m.index).trim();
+  }
+  if (booking && !OFFERINGS[booking.offering]) booking = null;
+  return json({ reply, booking });
+}

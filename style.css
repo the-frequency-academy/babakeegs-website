@@ -131,3 +131,19 @@ footer nav a{color:var(--muted);font-size:.8rem;letter-spacing:.12em;text-transf
 .msg.user{background:rgba(212,175,95,.16);align-self:flex-end}
 .chatf{display:flex;gap:10px}.chatf input{margin:0}
 .bkcard{line-height:1.6}
+
+.pimg{position:relative}
+.plogo{position:absolute;left:12px;bottom:12px;width:54px!important;height:54px!important;object-fit:contain!important;padding:4px!important;background:rgba(0,0,0,.7);border:1px solid var(--line);border-radius:50%}
+.pcard:hover .plogo{transform:none!important}
+.pthumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 28px 0!important}
+.pth{padding:0;border:1px solid var(--line);border-radius:4px;background:#14110d;cursor:pointer;aspect-ratio:1;overflow:hidden}
+.pth img{width:100%;height:100%;object-fit:contain}
+.pth:hover,.pth.on{border-color:var(--gold)}
+.instr{margin-top:26px}
+.instr-row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:var(--panel);color:var(--ink);margin-top:8px}
+.instr-row:hover{border-color:var(--gold);color:#fff}
+.instr-row img{width:56px;height:56px;object-fit:contain;border-radius:50%;background:#000}
+.instr-row.wear img{object-fit:cover}
+.instr-row span{font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.04em;line-height:1.5;margin-left:6px}
+.instr-row small{font-family:'Raleway',sans-serif;color:var(--muted);letter-spacing:0}
+.wear{margin:18px 0 0}

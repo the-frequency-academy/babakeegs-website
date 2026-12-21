@@ -270,3 +270,4 @@ footer nav a{color:var(--muted);font-size:.8rem;letter-spacing:.12em;text-transf
 .myco-avail{max-width:760px;margin:36px auto 0;border-color:var(--gold-lo);text-align:left}
 .first-half{margin:28px auto 0;max-width:760px;text-align:center;padding:14px 20px;border:1px solid var(--gold);border-radius:99px;background:linear-gradient(90deg,rgba(212,175,95,.08),rgba(212,175,95,.18),rgba(212,175,95,.08));color:var(--ink);font-size:.95rem}
 .first-half span{display:block;font-family:'Cinzel',serif;color:var(--gold-hi);font-size:1.05rem;letter-spacing:.06em;margin-bottom:2px}
+.card video.cardimg{display:block;max-width:none;width:calc(100% + 56px);margin:-28px -28px 18px;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--line);border-radius:6px 6px 0 0;background:#000}

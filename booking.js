@@ -3,7 +3,7 @@ const OFF=[
  ['intro-call','Free intro call (20 min)'],
  ['reiki-frequency','The Reiki Immersion (breathwork, Reiki & live music) · in person · 90 min · $222'],
  ['scalar-rife','Scalar & Rife Frequency Session · in person · 60 min · $222'],
- ['reiki-group','Group Reiki Immersion · in person · 2 hr · from $111 per person'],
+ ['reiki-group','Group Reiki Immersion · in person · 2 hr · group rates vary'],
  ['sound-ceremony','Sound Healing Ceremony · in person · 90 min · from $222'],
  ['breathwork','Breathwork Ceremony · in person · 2 hr'],
  ['distance-reiki','Remote Reiki Immersion · video · 75 min · $111'],

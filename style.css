@@ -329,7 +329,14 @@ ol.c-list{counter-reset:c}ol.c-list li{counter-increment:c;padding-left:40px}ol.
   .c-main{padding:0}.c-h,.c-hero h1,.c-title,.gold,.c-wb-lesson h2,.c-incant p,.c-table th{color:#6b4e12!important;-webkit-text-fill-color:#6b4e12!important}
   .c-hook,.c-practice,.c-incant,.card{background:#fff!important;border-color:#c9a54e!important}
   .c-hook p,.c-closing p,p,li,td{color:#222!important}
-  .c-wb-lesson{page-break-before:always}
+  .c-wb-lesson{page-break-before:always;border-top:0}
+  .c-sec h3,.c-practice h3,.c-card-in h3{color:#3a2a08!important;-webkit-text-fill-color:#3a2a08!important}
+  .c-label,.eyebrow{color:#8a6a24!important}
+  .c-hero img,.c-card-in img{filter:none!important;background:none!important}
+  .c-hero{padding-top:30vh;page-break-after:always}
+  .c-hero h1,.c-title,.c-wb-lesson h2{border:0!important;box-shadow:none!important;background:none!important}
+  .c-h{border-color:#d9c48f!important}
+  ol.c-list li::before{color:#6b4e12!important;border-color:#b08a36!important}
   textarea{border:1px solid #bbb!important;min-height:90px}
   body.print-card .c-main>.c-wrap>*:not(.c-card){display:none!important}
   body.print-card .c-card-in{border:2px solid #c9a54e;box-shadow:none}

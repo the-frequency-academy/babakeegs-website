@@ -1,0 +1,16 @@
+# Cloudflare Pages config for babakeegs.com (bindings live here)
+name = "babakeegs-website"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "babakeegs-bookings"
+database_id = "9b1a366a-a6f5-4650-95b1-9d10ccd24d87"
+
+[ai]
+binding = "AI"
+
+[[services]]
+binding = "MAILER"
+service = "babakeegs-mailer"

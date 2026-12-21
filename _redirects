@@ -1,3 +1,8 @@
+# keep project files private
+/worker-mailer/*  /404.html  404
+/schema.sql       /404.html  404
+/wrangler.toml    /404.html  404
+/README.md        /404.html  404
 # Cloudflare Pages redirects for babakeegs.com
 /jessika        /builds/FC-PLAT-S002/   301
 /academy        /#learn                 301

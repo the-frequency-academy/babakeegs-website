@@ -215,3 +215,7 @@ footer nav a{color:var(--muted);font-size:.8rem;letter-spacing:.12em;text-transf
 @media (prefers-reduced-motion:reduce){.reveal,.ws-fig img,.ws-fig video{transition:none;transform:none;opacity:1}.ws-scroll{animation:none}}
 .ws-media .ws-fig:not(.ws-tall):last-child:nth-child(even){grid-column:span 2;aspect-ratio:16/10}
 .ws-hero-vid{object-position:center 60%}
+.hero-paths{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px;max-width:680px}
+.hero .hero-paths{justify-content:inherit}
+.hero-paths a{font-size:.8rem;letter-spacing:.06em;padding:6px 14px;border:1px solid var(--line);border-radius:99px;color:var(--ink);background:rgba(12,10,8,.45);backdrop-filter:blur(4px);transition:border-color .3s,color .3s}
+.hero-paths a:hover{border-color:var(--gold);color:var(--gold-hi)}

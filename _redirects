@@ -24,9 +24,9 @@
 /colombia       /medicine/#colombia      301
 /den            /dragons-den/           301
 /home-journey   /dragons-den/           301
-/mycology-lessons /mycology/            301
-/mushrooms      /mycology/              301
-/fungi          /mycology/              301
+# MYCO-HIDDEN: muted. To go live, delete the next line and restore /mushrooms /fungi /mycology-lessons -> /mycology/ 301
+/mycology/*     /                       302
+/mycology       /                       302
 /retreat        /medicine/#colombia      301
 /plant-medicine /medicine/              301
 /intake         https://form.jotform.com/252025815238050  302

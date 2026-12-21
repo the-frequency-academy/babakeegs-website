@@ -9,6 +9,7 @@ export const WINDOW_DAYS = 45; // how far ahead people can book
 export const OFFERINGS = {
   'intro-call':        ['Free intro call (20 min)', 30, 'remote'],
   'reiki-frequency':   ['Reiki & Frequency Session (in person)', 90, 'in-person'],
+  'scalar-rife':       ['Scalar & Rife Frequency Session (in person)', 60, 'in-person'],
   'reiki-group':       ['Group Reiki & Frequency Session (in person)', 120, 'in-person'],
   'sound-ceremony':    ['Sound Healing Ceremony (in person)', 90, 'in-person'],
   'breathwork':        ['Breathwork Ceremony (in person)', 120, 'in-person'],

@@ -2,6 +2,7 @@
 const OFF=[
  ['intro-call','Free intro call (20 min)'],
  ['reiki-frequency','Reiki & Frequency Session · in person · 90 min'],
+ ['scalar-rife','Scalar & Rife Frequency Session · in person · 60 min'],
  ['reiki-group','Group Reiki & Frequency Session · in person · 2 hr'],
  ['sound-ceremony','Sound Healing Ceremony · in person · 90 min'],
  ['breathwork','Breathwork Ceremony · in person · 2 hr'],

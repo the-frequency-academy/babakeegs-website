@@ -26,7 +26,11 @@ BOOKING: {"offering":"reiki-frequency","date":"YYYY-MM-DD","start":"HH:MM","name
 Use 24-hour HH:MM. For weekend requests set "weekend":true and use a rough start time. The visitor will press a button to confirm; do not say it is booked until they do.`;
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(ctx) {
+  try { return await handle(ctx); } catch (e) { return json({ reply: 'The booking assistant is resting for a moment. You can book directly with the form on this page.', error: String(e && e.message || e).slice(0, 300) }); }
+}
+
+async function handle({ request, env }) {
   if (!env.AI) return json({ reply: 'The booking assistant is waking up. You can book directly on this page in the meantime.' });
   let body;
   try { body = await request.json(); } catch { return json({ error: 'bad request' }, 400); }
@@ -44,11 +48,16 @@ export async function onRequestPost({ request, env }) {
     if (s.length) lines.push(`${d} (${prettyDate(d)}): ${s.filter((_, k) => k % 2 === 0).map(prettyTime).join(', ')}`);
   }
 
-  const out = await env.AI.run(MODEL, {
+  let out;
+  try {
+  out = await env.AI.run(MODEL, {
     messages: [{ role: 'system', content: systemPrompt(now.date, lines.join('\n') || 'No open weekday times in the next 3 weeks; offer a weekend request or the contact form.') }, ...msgs],
     max_tokens: 400,
     temperature: 0.4,
   });
+  } catch (e) {
+    return json({ reply: 'The booking assistant is resting for a moment. You can book directly with the form on this page.', error: String(e && e.message || e).slice(0, 300) });
+  }
   let reply = String(out?.response || '').trim();
   let booking = null;
   const m = reply.match(/BOOKING:\s*(\{[\s\S]*\})\s*$/);

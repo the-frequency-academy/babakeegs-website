@@ -24,3 +24,4 @@
 /sessions       /offerings/             301
 /remote         /offerings/#remote      301
 /live           https://www.youtube.com/@babakeegs/live  302
+/payment        /pay/                   301

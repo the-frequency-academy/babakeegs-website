@@ -172,7 +172,7 @@
       <div class="eyebrow">In-Person Offerings</div>
       <h2 class="gold">Work with Keegan in Person</h2>
       <p class="lead">One-on-one or in groups, on the land in Lexington, South Carolina, or brought to your retreat, studio or home.</p>
-      <div class="first-half"><span>First-timers: 44% off in person · 22% off remote</span> Every offering is priced case by case. Keegan's time is valued at around $100 an hour, and every session is at least an hour of his time and energy</div>
+      <div class="first-half"><span>First-timers: 44% off in person · 22% off remote</span> Every offering is priced case by case. Keegan's time is valued at around $111 an hour, and every session is at least an hour of his time and energy</div>
     </div>
     <div class="grid g3" style="margin-top:48px">
       <div class="card ip"><img class="cardimg" src="/img/moments/soundbath-altar.jpg" alt="Keegan's Reiki Immersion setup with gongs, crystal bowls and purple lights" loading="lazy" style="object-position:center 40%"><div class="meta">Signature · 1:1 or Group</div><h3>The Reiki Immersion</h3><p>A fully immersive experience weaving breathwork, Reiki and live music, supported by scalar and Rife frequency technology. Every immersion is custom-tailored to you and to what you bring into the session.</p><div class="spacer"></div><a class="btn btn-gold" href="/book/?offering=reiki-frequency">Book a Session</a></div>
@@ -244,6 +244,7 @@
     </div>
     <div class="grid g4" style="margin-top:48px">
       <div class="card"><div class="meta">Course · Digital</div><h3>The Dragon Voice Activation</h3><p>Vocal tone, breathwork and ceremony. Awaken the voice you have been holding back and learn to use it as an instrument of healing.</p><div class="price">$333</div><p class="bonus"><strong>Bonus when you enroll directly with Keegan:</strong> a hand-wound tensor ring for throat chakra activation, shipped to you.</p><div class="spacer"></div><a class="btn btn-gold" href="/pay/#dragon-voice">Enroll Direct + Tensor Ring</a><a class="btn btn-line" style="margin-top:8px" href="https://www.etsy.com/listing/4475254011/the-dragon-voice-activation-vocal-tone" target="_blank" rel="noopener">Or Enroll on Etsy</a></div>
+      <div class="card"><div class="meta">At Home · Breath, Sound &amp; Frequency</div><h3>The Dragon's Den</h3><p>Create your own immersive journey at home: charged water, guided breath and live or recorded sound journeys. No substances needed.</p><div class="spacer"></div><a class="btn btn-line" href="/dragons-den/">Enter the Den</a></div>
       <div class="card"><div class="meta">Lessons · In Person or Video</div><h3>Mushroom Cultivation</h3><p>Learn to grow with a mycologist: sterile technique, cultures, spawn, fruiting and outdoor beds, plus the functional fungi allies.</p><div class="spacer"></div><a class="btn btn-line" href="/mycology/">Learn More</a></div>
       <div class="card"><div class="meta">Free Workshop</div><h3>Tensor Ring Workshop</h3><p>Slim Spurling's tensor ring: the history, the geometry and how to wind your own with intention.</p><div class="spacer"></div><a class="btn btn-line" href="/free/tensor-ring-workshop/">Open</a></div>
       <div class="card"><div class="meta">Free Workshop</div><h3>Frequency Charging Station</h3><p>A step-by-step companion for building a charging station for water, crystals and tools.</p><div class="spacer"></div><a class="btn btn-line" href="/free/frequency-charging-station/">Open</a></div>
@@ -400,6 +401,8 @@
             <option>A custom Frequency Charged™ device</option>
             <option>Training or attunement</option>
             <option>Courses or 1:1 mentorship</option>
+            <option>The Dragon's Den</option>
+            <option>Mushroom cultivation</option>
             <option>Handpan purchase (Hamsa Handpans or Chroma Drum)</option>
             <option>Collaboration</option>
             <option>Something else</option>
@@ -425,6 +428,7 @@
 </footer>
 
 <script>
+(()=>{const q=new URLSearchParams(location.search).get('interest');if(q){const s=document.getElementById('interest');[...s.options].forEach(o=>{if(o.text===q)s.value=o.value})}})();
 document.querySelectorAll('[data-interest]').forEach(a=>a.addEventListener('click',()=>{const s=document.getElementById('interest');[...s.options].forEach(o=>{if(o.text===a.dataset.interest)s.value=o.text})}));
 document.querySelectorAll('.pth').forEach(b=>b.addEventListener('click',()=>{const m=b.closest('.pcard').querySelector('.pmain');m.src=b.dataset.src;m.alt=b.dataset.alt;b.parentNode.querySelectorAll('.pth').forEach(x=>x.classList.toggle('on',x===b));}));
 document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));

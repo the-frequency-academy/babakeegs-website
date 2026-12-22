@@ -444,3 +444,6 @@ body.book-page section{background:transparent}
 body.book-page .card{background:rgba(20,17,13,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 body.book-page footer{background:rgba(12,10,8,.92)}
 @media(max-width:700px){body.book-page:before{background-position:30% 40%}}
+.sub-btn{min-height:50px;margin-top:6px}
+.sub-ok{border:1px solid var(--gold);border-radius:12px;padding:14px 16px;background:rgba(212,175,95,.06)}
+.sub-ok form{display:grid;gap:8px;margin-top:8px}

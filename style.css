@@ -379,3 +379,4 @@ ol.c-list{counter-reset:c}ol.c-list li{counter-increment:c;padding-left:40px}ol.
 .arrival-fig img{width:100%;display:block;aspect-ratio:16/8;object-fit:cover;object-position:center 40%}
 .arrival-fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-hi)}
 @media(max-width:700px){.played-live figure.wide{grid-column:span 2}}
+.card video.cardimg.tall-vid{aspect-ratio:4/5;height:auto;object-fit:cover;background:#000}

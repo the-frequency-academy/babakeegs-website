@@ -5,6 +5,7 @@ export async function ensureTable(env) {
   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS course_access (
     token TEXT PRIMARY KEY, course TEXT NOT NULL, name TEXT, email TEXT,
     created TEXT NOT NULL, last_used TEXT, uses INTEGER NOT NULL DEFAULT 0, revoked INTEGER NOT NULL DEFAULT 0)`).run();
+  try { await env.DB.prepare('ALTER TABLE course_access ADD COLUMN sub_id TEXT').run(); } catch (e) { /* already there */ }
   ready = true;
 }
 export function newToken() {

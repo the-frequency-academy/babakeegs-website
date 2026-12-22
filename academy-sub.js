@@ -17,6 +17,10 @@
   s.setAttribute('data-namespace','paypalSub'); s.setAttribute('data-sdk-integration-source','button-factory');
   s.onload=()=>boxes.forEach(box=>window.paypalSub.Buttons({style:{shape:'pill',color:'gold',layout:'vertical',label:'subscribe'},
     createSubscription:(d,a)=>a.subscription.create({plan_id:PLAN}),
-    onApprove:d=>thanks(box,d.subscriptionID)}).render(box));
+    onApprove:async d=>{box.innerHTML='<div class="sub-ok"><strong>Opening your academy…</strong></div>';
+      try{const r=await fetch('/api/academy-subscribed',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({subscriptionID:d.subscriptionID})});const j=await r.json();
+        if(j.ok&&j.link){box.innerHTML=`<div class="sub-ok"><strong>Welcome${j.name?', '+esc(j.name.split(' ')[0]):''} ✦ You're in.</strong><p>This is your personal academy link. Bookmark it and open it on any device you use:</p><p style="word-break:break-all"><a href="${esc(j.link)}">${esc(j.link)}</a></p><a class="btn btn-gold" href="${esc(j.link)}">Enter the Academy</a><p class="note" style="margin:8px 0 0">Keegan will also reach out to welcome you.</p></div>`;return;}
+      }catch(e){}
+      thanks(box,d.subscriptionID);}}).render(box));
   document.head.appendChild(s);
 })();

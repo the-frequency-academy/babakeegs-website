@@ -433,3 +433,14 @@ ol.c-list{counter-reset:c}ol.c-list li{counter-increment:c;padding-left:40px}ol.
 .aura-strip figure:first-child{aspect-ratio:auto}
 .aura-strip img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:560px){.aura-strip{grid-template-columns:1fr 1fr}.aura-strip figure:first-child{grid-column:span 2;aspect-ratio:3/2}}
+.ws-bench{margin-top:50px}
+.ws-bench .ws-fig{aspect-ratio:auto;border-radius:10px}
+.ws-bench .ws-fig img{transform:none}
+/* Booking page backdrop */
+body.book-page{background:#0c0a08}
+body.book-page:before{content:"";position:fixed;inset:0;z-index:-2;background:url(/img/moments/sound-night-bowls.jpg) center 40%/cover no-repeat}
+body.book-page:after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,10,8,.35) 0%,rgba(12,10,8,.55) 45%,rgba(12,10,8,.82) 100%)}
+body.book-page section{background:transparent}
+body.book-page .card{background:rgba(20,17,13,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+body.book-page footer{background:rgba(12,10,8,.92)}
+@media(max-width:700px){body.book-page:before{background-position:30% 40%}}

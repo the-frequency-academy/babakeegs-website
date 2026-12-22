@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N1: The Language of Numbers — The Frequency Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── TFA LESSON SHELL v1.0 ── */
+:root {
+  --bg:      #0d1a3a;
+  --accent:  #c9a84c;
+  --accent2: #dfc472;
+  --text:    #f0ede6;
+  --dim:     rgba(240,237,230,0.60);
+  --card:    rgba(0,0,0,0.28);
+  --border:  rgba(201,168,76,0.14);
+  --glow:    rgba(201,168,76,0.20);
+  --r:       12px;
+  --rl:      18px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);background-image:radial-gradient(ellipse at 18% 12%,rgba(201,168,76,0.07) 0%,transparent 55%),radial-gradient(ellipse at 82% 88%,rgba(13,26,58,0.8) 0%,transparent 50%);color:var(--text);font-family:'Raleway',sans-serif;font-weight:400;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(1px 1px at 9% 14%,rgba(255,255,255,.7) 0%,transparent 100%),radial-gradient(1px 1px at 25% 41%,rgba(255,255,255,.5) 0%,transparent 100%),radial-gradient(1px 1px at 44% 8%,rgba(255,255,255,.8) 0%,transparent 100%),radial-gradient(1px 1px at 66% 31%,rgba(255,255,255,.6) 0%,transparent 100%),radial-gradient(1px 1px at 80% 17%,rgba(255,255,255,.7) 0%,transparent 100%),radial-gradient(1px 1px at 93% 57%,rgba(255,255,255,.4) 0%,transparent 100%),radial-gradient(1px 1px at 14% 75%,rgba(255,255,255,.5) 0%,transparent 100%),radial-gradient(1.5px 1.5px at 37% 63%,rgba(201,168,76,.45) 0%,transparent 100%),radial-gradient(1.5px 1.5px at 89% 36%,rgba(201,168,76,.3) 0%,transparent 100%)}
+
+/* ── PROGRESS ── */
+#prog-wrap{position:fixed;top:0;left:0;right:0;z-index:200;height:3px;background:rgba(5,10,28,.9)}
+#prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s ease;box-shadow:0 0 10px var(--glow)}
+
+/* ── NAV ── */
+.top-nav{position:fixed;top:3px;left:0;right:0;z-index:199;display:flex;align-items:center;justify-content:space-between;padding:13px 32px;background:rgba(8,14,42,.93);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,168,76,.1)}
+.nav-brand{font-family:'Cinzel',serif;font-size:10px;letter-spacing:4px;color:var(--accent);opacity:.8}
+.nav-crumb{font-size:10px;color:var(--dim);letter-spacing:2px}
+.nav-xp{font-family:'Cinzel',serif;font-size:11px;color:var(--accent);letter-spacing:2px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);border-radius:20px;padding:4px 14px}
+
+/* ── MAIN ── */
+main{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:88px 24px 140px}
+
+/* ── SECTION REVEAL ── */
+.ls{margin-bottom:68px;opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.ls.visible{opacity:1;transform:translateY(0)}
+
+/* ── HERO ── */
+.hero{text-align:center;padding:76px 0 56px}
+.hero-eye{font-family:'Cinzel',serif;font-size:10px;letter-spacing:5px;color:var(--accent);opacity:.6;margin-bottom:18px}
+.hero-code{font-family:'Cinzel',serif;font-size:88px;font-weight:900;line-height:1;color:transparent;background:linear-gradient(145deg,var(--accent2) 0%,var(--accent) 55%,rgba(201,168,76,.3) 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 40px rgba(201,168,76,.2));margin-bottom:10px}
+.hero-title{font-family:'Cinzel',serif;font-size:26px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--text);margin-bottom:8px}
+.hero-sub{font-size:15px;font-weight:300;font-style:italic;color:var(--dim);letter-spacing:2px;margin-bottom:36px}
+.hero-rule{width:180px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);margin:0 auto 36px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,.09);border:1px solid rgba(201,168,76,.22);border-radius:30px;padding:7px 22px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:var(--accent)}
+
+/* ── CANVAS ── */
+#num-canvas{display:block;width:100%;height:100px;margin:34px 0;opacity:.7}
+
+/* ── SECTION HEADER ── */
+.sh{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.sh-tag{font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:var(--accent);opacity:.6;white-space:nowrap}
+.sh-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--glow),transparent)}
+.st{font-family:'Cinzel',serif;font-size:19px;font-weight:700;color:var(--text);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+
+/* ── TRANSMISSION ── */
+.tx{background:linear-gradient(135deg,rgba(0,0,0,.36) 0%,rgba(201,168,76,.04) 100%);border:1px solid rgba(201,168,76,.18);border-left:3px solid var(--accent);border-radius:var(--r);padding:38px 44px;position:relative;overflow:hidden}
+.tx::after{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(201,168,76,.05) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+.tx-lbl{font-family:'Cinzel',serif;font-size:9px;letter-spacing:5px;color:var(--accent);opacity:.6;margin-bottom:18px}
+.tx p{font-size:16px;line-height:1.95;color:rgba(240,237,230,.78);font-style:italic;font-weight:300}
+.tx p+p{margin-top:14px}
+.tx strong{color:var(--accent2);font-style:normal;font-weight:600}
+
+/* ── CARD ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px 34px;margin-bottom:18px}
+.card p{font-size:15px;line-height:1.9;color:var(--text);margin-bottom:14px}
+.card p:last-child{margin-bottom:0}
+
+/* ── CALLOUT ── */
+.callout{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.25);border-radius:var(--r);padding:24px 32px;margin:22px 0;text-align:center}
+.callout p{font-family:'Cinzel',serif;font-size:14px;line-height:1.8;color:var(--accent2);letter-spacing:.5px}
+
+/* ── PYTHAGOREAN TABLE ── */
+.pyth{width:100%;border-collapse:separate;border-spacing:0;border-radius:var(--r);overflow:hidden;margin:18px 0}
+.pyth th{background:rgba(201,168,76,.14);font-family:'Cinzel',serif;font-size:18px;font-weight:700;color:var(--accent);padding:14px 10px;text-align:center;border-right:1px solid rgba(201,168,76,.1)}
+.pyth td{background:rgba(0,0,0,.22);padding:12px 8px;text-align:center;font-family:'Cinzel',serif;font-size:13px;color:var(--dim);letter-spacing:3px;border-right:1px solid rgba(255,255,255,.04);border-top:1px solid rgba(255,255,255,.04)}
+.pyth th:last-child,.pyth td:last-child{border-right:none}
+
+/* ── NUMBER CARDS GRID ── */
+.num-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.num-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;transition:all .25s;cursor:default}
+.num-card:hover{border-color:rgba(201,168,76,.35);transform:translateY(-2px)}
+.num-n{font-family:'Cinzel',serif;font-size:28px;font-weight:900;color:var(--accent);line-height:1;margin-bottom:8px;filter:drop-shadow(0 0 10px rgba(201,168,76,.2))}
+.num-n.master{font-size:20px;color:var(--accent2)}
+.num-name{font-family:'Cinzel',serif;font-size:12px;color:var(--text);letter-spacing:1px;margin-bottom:6px}
+.num-desc{font-size:12px;color:var(--dim);line-height:1.65}
+
+/* ── STEPS ── */
+.steps{margin:18px 0}
+.step{display:flex;gap:16px;margin-bottom:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px 20px}
+.step-n{font-family:'Cinzel',serif;font-size:13px;color:var(--accent);font-weight:700;flex-shrink:0;margin-top:2px;width:26px;text-align:center}
+.step-b{font-size:14px;line-height:1.8;color:var(--text)}
+.step-b strong{color:var(--accent2)}
+
+/* ── EXAMPLE BLOCK ── */
+.example{background:rgba(0,0,0,.35);border:1px solid rgba(201,168,76,.1);border-radius:var(--r);padding:22px 28px;margin:18px 0}
+.example-lbl{font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:var(--accent);opacity:.6;margin-bottom:14px}
+.example-row{display:flex;align-items:baseline;gap:12px;margin-bottom:8px;font-size:14px;color:var(--dim)}
+.example-row span{font-family:'Cinzel',serif;color:var(--accent);font-size:16px;min-width:40px}
+.example-row em{color:var(--text)}
+
+/* ── REDUCTION EXPLORER ── */
+.explorer{background:#050d20;border:1px solid rgba(201,168,76,.2);border-radius:var(--rl);overflow:hidden;margin:26px 0}
+.ex-hd{background:rgba(201,168,76,.07);border-bottom:1px solid rgba(201,168,76,.12);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ex-title{font-family:'Cinzel',serif;font-size:13px;letter-spacing:3px;color:var(--accent)}
+.ex-body{padding:28px}
+.ex-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.ex-field label{display:block;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--accent);margin-bottom:8px}
+.ex-field input{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.14);border-radius:8px;padding:11px 16px;color:var(--text);font-family:'Cinzel',serif;font-size:18px;letter-spacing:4px;outline:none;transition:border-color .2s;text-align:center}
+.ex-field input:focus{border-color:rgba(201,168,76,.4)}
+.ex-btn{width:100%;font-family:'Cinzel',serif;font-size:12px;letter-spacing:3px;padding:14px;border-radius:30px;border:1px solid var(--accent);background:rgba(201,168,76,.12);color:var(--accent);cursor:pointer;transition:all .25s;text-transform:uppercase}
+.ex-btn:hover{background:rgba(201,168,76,.22);box-shadow:0 0 20px rgba(201,168,76,.15)}
+.ex-result{margin-top:20px;min-height:80px}
+.ex-chain{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px;min-height:40px}
+.chain-step{font-family:'Cinzel',serif;font-size:22px;color:var(--dim);transition:all .4s}
+.chain-step.active{color:var(--accent2);filter:drop-shadow(0 0 10px rgba(223,196,114,.3))}
+.chain-arrow{font-size:16px;color:var(--dim);opacity:.5}
+.ex-final{text-align:center;padding:20px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.2);border-radius:var(--r)}
+.ex-final-n{font-family:'Cinzel',serif;font-size:56px;font-weight:900;color:var(--accent2);filter:drop-shadow(0 0 20px rgba(201,168,76,.25));line-height:1}
+.ex-final-lbl{font-size:12px;color:var(--dim);margin-top:8px;letter-spacing:1px}
+.ex-final-theme{font-family:'Cinzel',serif;font-size:14px;color:var(--accent);margin-top:6px;letter-spacing:1px}
+.ex-final-desc{font-size:13px;color:var(--dim);margin-top:6px;line-height:1.6}
+
+/* ── QUIZ ── */
+.quiz-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px 26px;margin-bottom:14px;transition:border-color .3s}
+.quiz-item.correct{border-color:rgba(90,184,122,.45);background:rgba(90,184,122,.06)}
+.quiz-item.wrong{border-color:rgba(200,80,80,.4);background:rgba(200,80,80,.05)}
+.quiz-q{font-size:14px;line-height:1.7;color:var(--text);margin-bottom:14px}
+.quiz-q strong{color:var(--accent2)}
+.quiz-opts{display:flex;flex-direction:column;gap:8px}
+.quiz-opt{background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:11px 16px;font-size:13px;color:var(--dim);cursor:pointer;transition:all .2s;text-align:left}
+.quiz-opt:hover{border-color:rgba(201,168,76,.25);color:var(--text);background:rgba(201,168,76,.07)}
+.quiz-opt.ok{border-color:rgba(90,184,122,.5);background:rgba(90,184,122,.1);color:#6fda9a}
+.quiz-opt.no{border-color:rgba(200,80,80,.5);background:rgba(200,80,80,.08);color:#e07070}
+.quiz-opt.show-ok{border-color:rgba(90,184,122,.35);color:#6fda9a}
+.quiz-fb{margin-top:12px;font-size:13px;line-height:1.6;padding:10px 14px;border-radius:8px;display:none}
+.quiz-fb.show{display:block}
+.quiz-fb.correct{background:rgba(90,184,122,.08);color:#6fda9a}
+.quiz-fb.wrong{background:rgba(200,80,80,.06);color:#e07070}
+.quiz-score{text-align:center;font-family:'Cinzel',serif;font-size:14px;letter-spacing:2px;color:var(--accent);padding:20px;display:none}
+.quiz-score.show{display:block}
+
+/* ── ACCORDION ── */
+.acc-item{margin-bottom:10px;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.acc-hd{width:100%;background:var(--card);border:none;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left;transition:background .2s}
+.acc-hd:hover{background:rgba(0,0,0,.38)}
+.acc-ht{font-family:'Cinzel',serif;font-size:13px;color:var(--text);letter-spacing:1px}
+.acc-hs{font-size:11px;color:var(--dim);margin-top:2px}
+.acc-ic{font-size:18px;color:var(--accent);transition:transform .3s;flex-shrink:0}
+.acc-item.open .acc-ic{transform:rotate(45deg)}
+.acc-bd{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.acc-item.open .acc-bd{max-height:600px}
+.acc-ct{padding:20px 22px;font-size:13px;line-height:1.85;color:var(--dim);border-top:1px solid rgba(255,255,255,.04)}
+.acc-ct strong{color:var(--accent2)}
+
+/* ── REFLECTION ── */
+.ref-q{font-family:'Cinzel',serif;font-size:14px;color:var(--accent2);line-height:1.75;margin-bottom:14px;letter-spacing:.5px}
+.ref-ta{width:100%;background:rgba(0,0,0,.25);border:1px solid rgba(201,168,76,.12);border-radius:var(--r);padding:18px 22px;color:var(--text);font-family:'Raleway',sans-serif;font-size:14px;line-height:1.85;resize:vertical;min-height:110px;outline:none;transition:border-color .25s,background .25s;margin-bottom:26px}
+.ref-ta:focus{border-color:rgba(201,168,76,.3);background:rgba(0,0,0,.32)}
+.ref-ta::placeholder{color:rgba(240,237,230,.2)}
+
+/* ── NEXT ── */
+.next-card{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;background:linear-gradient(135deg,rgba(0,0,0,.4),rgba(201,168,76,.05));border:1px solid rgba(201,168,76,.2);border-radius:var(--rl);padding:30px 36px;cursor:pointer;transition:all .3s;text-decoration:none}
+.next-card:hover{border-color:rgba(201,168,76,.4);transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.next-lbl{font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:var(--accent);opacity:.65;margin-bottom:8px}
+.next-title{font-family:'Cinzel',serif;font-size:18px;color:var(--text);letter-spacing:2px;margin-bottom:6px}
+.next-sub{font-size:13px;color:var(--dim)}
+.next-arr{font-size:30px;color:var(--accent);opacity:.55}
+
+/* ── WORKSHOP ── */
+.ws{background:rgba(0,0,0,.3);border:1px dashed rgba(201,168,76,.2);border-radius:var(--rl);padding:40px;text-align:center}
+.ws-ic{font-size:34px;margin-bottom:14px;opacity:.45}
+.ws-t{font-family:'Cinzel',serif;font-size:14px;letter-spacing:3px;color:var(--accent);margin-bottom:8px;opacity:.6}
+.ws-s{font-size:13px;color:var(--dim)}
+
+/* ── COMPLETION ── */
+.comp-wrap{background:linear-gradient(135deg,rgba(201,168,76,.07),rgba(0,0,0,.4));border:1px solid rgba(201,168,76,.2);border-radius:var(--rl);padding:48px;text-align:center}
+.comp-t{font-family:'Cinzel',serif;font-size:15px;letter-spacing:3px;color:var(--text);margin-bottom:8px}
+.comp-s{font-size:13px;color:var(--dim);margin-bottom:28px}
+.comp-btn{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:40px;padding:17px 44px;font-family:'Cinzel',serif;font-size:12px;letter-spacing:3px;color:#0a1025;font-weight:700;cursor:pointer;transition:all .3s;text-transform:uppercase}
+.comp-btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(201,168,76,.28)}
+.comp-btn.done{background:linear-gradient(135deg,#5ab87a,#7de09a)}
+.xp-pop{display:none;font-family:'Cinzel',serif;font-size:14px;color:var(--accent);margin-top:22px;letter-spacing:2px}
+.xp-pop.show{display:block;animation:fadeUp .7s ease}
+
+/* ── SAVE BAR ── */
+#save-bar{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(5,10,28,.96);backdrop-filter:blur(16px);border-top:1px solid rgba(201,168,76,.12);padding:13px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.sv-status{font-size:11px;color:var(--dim);letter-spacing:1px}
+.sv-status span{color:var(--accent);font-family:'Cinzel',serif}
+.sv-actions{display:flex;gap:10px}
+.sv-btn{font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;padding:8px 18px;border-radius:20px;border:1px solid;cursor:pointer;transition:all .2s;text-transform:uppercase}
+.sv-btn.pri{background:rgba(201,168,76,.12);border-color:rgba(201,168,76,.3);color:var(--accent)}
+.sv-btn.pri:hover{background:rgba(201,168,76,.2)}
+.sv-btn.sec{background:transparent;border-color:rgba(255,255,255,.1);color:var(--dim)}
+.sv-btn.sec:hover{border-color:rgba(255,255,255,.2);color:var(--text)}
+#imp-file{display:none}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:72px;left:50%;transform:translateX(-50%) translateY(16px);background:rgba(8,14,42,.96);border:1px solid rgba(201,168,76,.28);border-radius:30px;padding:11px 26px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--accent);z-index:300;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── CONFETTI ── */
+.cf{position:fixed;top:-20px;width:8px;height:8px;z-index:9999;border-radius:2px;pointer-events:none;animation:fall 2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:660px){.hero-code{font-size:60px}.hero-title{font-size:18px}.num-grid{grid-template-columns:1fr 1fr}.top-nav{padding:12px 16px}.nav-crumb{display:none}main{padding-left:16px;padding-right:16px}.tx{padding:26px 22px}.ex-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="prog-wrap"><div id="prog-fill"></div></div>
+
+<div class="top-nav">
+  <div class="nav-brand">THE FREQUENCY ACADEMY</div>
+  <div class="nav-crumb">NUMEROLOGY · N1</div>
+  <div class="nav-xp" id="xp-display">0 XP</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<main>
+
+  <!-- HERO -->
+  <div class="ls hero visible">
+    <div class="hero-eye">Symbolic Sciences · Numerology</div>
+    <div class="hero-code">N1</div>
+    <div class="hero-title">The Language of Numbers</div>
+    <div class="hero-sub">In the beginning was the number</div>
+    <div class="hero-rule"></div>
+    <div class="hero-tag">⟡ ~15 Min</div>
+    <canvas id="num-canvas"></canvas>
+  </div>
+
+  <!-- 1. TRANSMISSION -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">TRANSMISSION</div><div class="sh-rule"></div></div>
+    <div class="tx">
+      <div class="tx-lbl">Opening Transmission · N1</div>
+      <p>Long before the alphabet, before written language, before the first temple was measured and raised — there was <strong>number</strong>. The ancients did not invent numerology. They discovered it, the way you discover a river: it was already there, already moving, already speaking.</p>
+      <p>Every culture that reached a certain depth of understanding arrived at the same conclusion: <strong>numbers are not abstractions. They are living forces.</strong> Pythagoras called them the first principle of all things. The Kabbalists encoded entire cosmologies in numerical relationships. The Vedic seers mapped the universe in vibration and frequency — which is, at its root, number.</p>
+      <p>What you are about to learn is not a system someone made up. It is a rediscovery. <strong>The numbers were waiting for you to arrive.</strong></p>
+    </div>
+  </div>
+
+  <!-- 2. CORE CONCEPT -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">01</div><div class="sh-rule"></div></div>
+    <div class="st">What Is Numerology?</div>
+    <div class="card">
+      <p>Numerology is the study of the symbolic and vibrational meaning of numbers. It is based on the understanding that <strong style="color:var(--accent2)">everything in the universe has a numerical foundation</strong> — that beneath the apparent complexity of existence is a simple, elegant pattern expressible in the numbers 1 through 9.</p>
+      <p>Modern culture treats numbers as purely mathematical — abstract tools for counting and calculating. But this is a recent and shallow understanding. For most of human history, in most traditions that reached genuine depth, numbers were understood as living archetypes: each carrying its own energy, its own character, its own gifts and challenges.</p>
+      <p>When you learn to read the language of numbers, you gain access to a map. Not a map of where you must go — but a map of the terrain you were born into.</p>
+    </div>
+    <div class="callout"><p>"Number is the ruler of forms and ideas, and the cause of gods and daemons."<br><span style="font-size:11px;opacity:.7;font-style:normal;letter-spacing:2px">— Pythagoras</span></p></div>
+  </div>
+
+  <!-- 3. HISTORY -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">02</div><div class="sh-rule"></div></div>
+    <div class="st">A Living Tradition</div>
+    <div class="card">
+      <p>Numerology appears across virtually every major ancient tradition — not as borrowed knowledge, but as independent convergence. Multiple civilisations, with no contact with each other, arrived at the same core insight: <em>numbers carry meaning beyond mathematics.</em></p>
+      <p><strong style="color:var(--accent2)">Pythagorean Greece</strong> — Pythagoras (570–495 BCE) taught that number is the first principle of existence. His school assigned numerical values to letters and built entire philosophical and cosmological systems around numerical relationships. The system used in this Academy is Pythagorean.</p>
+      <p><strong style="color:var(--accent2)">Hebrew Kabbalah</strong> — Gematria assigns numerical values to Hebrew letters, allowing sacred texts to be read on multiple levels simultaneously. Words with the same numerical value share a hidden resonance.</p>
+      <p><strong style="color:var(--accent2)">Vedic India</strong> — Vedic numerology (Jyotish) traces the soul's journey through numbers, connecting birth charts to vibrational patterns that reveal dharma and karma.</p>
+      <p><strong style="color:var(--accent2)">Ancient Egypt</strong> — Sacred architecture at Giza and Karnak encodes precise numerical and harmonic relationships. The architects understood number as a spiritual language embedded in stone.</p>
+    </div>
+  </div>
+
+  <!-- 4. PYTHAGOREAN SYSTEM -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">03</div><div class="sh-rule"></div></div>
+    <div class="st">The Pythagorean System</div>
+    <div class="card">
+      <p>In this Academy we use the <strong style="color:var(--accent2)">Pythagorean system</strong> — the most widely used numerological system in the Western world. It assigns the numbers 1 through 9 to the 26 letters of the English alphabet in a simple, repeating cycle.</p>
+      <p>Pythagoras believed 9 was the number of completion — the point at which the universe's fundamental cycle closes and begins again. Every number greater than 9 is therefore a compound of those primary energies, which is why we reduce (digit-sum) multi-digit numbers back to their single-digit essence.</p>
+    </div>
+
+    <table class="pyth">
+      <thead><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead>
+      <tbody><tr><td>A J S</td><td>B K T</td><td>C L U</td><td>D M V</td><td>E N W</td><td>F O X</td><td>G P Y</td><td>H Q Z</td><td>I R</td></tr></tbody>
+    </table>
+
+    <div class="card" style="margin-top:16px">
+      <p>The pattern cycles: A=1, B=2 ... I=9, then J=1, K=2 ... R=9, then S=1, T=2 ... Z=8. Commit this table to memory — you will use it for every name-based calculation throughout the Numerology module and beyond.</p>
+    </div>
+  </div>
+
+  <!-- 5. REDUCTION / DIGIT SUMMING -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">04</div><div class="sh-rule"></div></div>
+    <div class="st">Digit Summing — The Core Technique</div>
+    <div class="card">
+      <p>The fundamental operation in numerology is <strong style="color:var(--accent2)">reduction</strong> — also called digit summing. When any calculation produces a number with two or more digits, you add those digits together until you reach a single digit (1–9) or a master number (11, 22, 33).</p>
+    </div>
+
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><div class="step-b">Write down your number — e.g. <strong>29</strong></div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-b">Add the individual digits: <strong>2 + 9 = 11</strong></div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-b">If the result is still multi-digit and not a master number: <strong>1 + 1 = 2</strong></div></div>
+      <div class="step"><div class="step-n">4</div><div class="step-b">Stop when you reach a <strong>single digit</strong> or <strong>11, 22, or 33</strong></div></div>
+    </div>
+
+    <div class="example">
+      <div class="example-lbl">WORKED EXAMPLES</div>
+      <div class="example-row"><span>47</span>→<em>4+7=11 → Stop (Master Number) = <strong style="color:var(--accent)">11</strong></em></div>
+      <div class="example-row"><span>85</span>→<em>8+5=13 → 1+3 = <strong style="color:var(--accent)">4</strong></em></div>
+      <div class="example-row"><span>1984</span>→<em>1+9+8+4=22 → Stop (Master Number) = <strong style="color:var(--accent)">22</strong></em></div>
+      <div class="example-row"><span>365</span>→<em>3+6+5=14 → 1+4 = <strong style="color:var(--accent)">5</strong></em></div>
+    </div>
+  </div>
+
+  <!-- 6. INTERACTIVE REDUCTION EXPLORER -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">INTERACTIVE</div><div class="sh-rule"></div></div>
+    <div class="st">Number Reduction Explorer</div>
+
+    <div class="explorer">
+      <div class="ex-hd">
+        <div class="ex-title">⟡ Digit Sum Reducer</div>
+        <div style="font-size:11px;color:var(--dim);letter-spacing:1px">Enter any number — watch it reduce step by step</div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-field">
+            <label>YOUR NUMBER</label>
+            <input type="number" id="exp-input" placeholder="e.g. 1984" min="1" max="99999" oninput="runExplorer()">
+          </div>
+          <div class="ex-field">
+            <label>OR ENTER A NAME / WORD</label>
+            <input type="text" id="exp-name" placeholder="e.g. JOHN" oninput="runExplorerName()" style="font-family:'Cinzel',serif;font-size:15px;letter-spacing:3px;text-transform:uppercase">
+          </div>
+        </div>
+        <div class="ex-result" id="exp-result"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. THE 9 CORE NUMBERS -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">05</div><div class="sh-rule"></div></div>
+    <div class="st">The Nine Core Numbers</div>
+    <div class="card">
+      <p>These nine archetypes are the vocabulary of numerology. Every number you encounter — in birth dates, names, addresses, years — reduces to one of these nine essences (or a master number amplification of one of them). Learn their character. They will become old friends.</p>
+    </div>
+    <div class="num-grid" id="num-grid"></div>
+  </div>
+
+  <!-- 8. MASTER NUMBERS -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">06</div><div class="sh-rule"></div></div>
+    <div class="st">The Master Numbers</div>
+    <div class="card">
+      <p>Three numbers exist outside the 1–9 cycle. When a calculation produces <strong style="color:var(--accent2)">11, 22, or 33</strong>, you stop — you do not reduce further. These are called <em>Master Numbers</em>, and they carry amplified, spiritually intensified vibrations.</p>
+      <p>Master Numbers are double-digit repetitions of 1, 2, and 3 — the numbers of leadership, partnership, and creativity. Their power is both gift and challenge: people who carry them often feel a heightened sense of purpose or mission, alongside greater sensitivity and intensity.</p>
+    </div>
+    <div class="num-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="num-card"><div class="num-n master">11</div><div class="num-name">The Illuminator</div><div class="num-desc">Spiritual vision, inspiration, intuition. The channel between the human and the divine. A life of illumination — others are lit by your presence.</div></div>
+      <div class="num-card"><div class="num-n master">22</div><div class="num-name">The Master Builder</div><div class="num-desc">Manifestation on a grand scale. The ability to turn visionary ideas into tangible reality. Called to build things that outlast a single lifetime.</div></div>
+      <div class="num-card"><div class="num-n master">33</div><div class="num-name">The Master Teacher</div><div class="num-desc">The highest vibration. Pure compassion in service of all. A life devoted to healing and teaching through unconditional love.</div></div>
+    </div>
+    <div class="callout"><p>Master Numbers 11, 22, and 33 are <em>never reduced</em> in your personal chart.<br>Honour them as they are.</p></div>
+  </div>
+
+  <!-- 9. QUICK REFERENCE ACCORDION -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">QUICK REF</div><div class="sh-rule"></div></div>
+    <div class="st">Key Rules to Remember</div>
+    <div id="accordion"></div>
+  </div>
+
+  <!-- 10. KNOWLEDGE CHECK -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">KNOWLEDGE CHECK</div><div class="sh-rule"></div></div>
+    <div class="st">Test Your Understanding</div>
+    <div id="quiz"></div>
+    <div class="quiz-score" id="quiz-score"></div>
+  </div>
+
+  <!-- 11. PRACTICAL APPLICATION -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">PRACTICE</div><div class="sh-rule"></div></div>
+    <div class="st">This Week: Begin to See Numbers</div>
+    <div class="tx">
+      <div class="tx-lbl">Practical Application · Do This</div>
+      <p><strong>Step 1 — Memorise the Pythagorean table.</strong> Write it out by hand three times. Say the columns aloud. Within a week, you should be able to give the value of any letter without looking it up.</p>
+      <p><strong>Step 2 — Reduce everything.</strong> For one week, digit-sum every significant number you encounter: your address, phone number, the total on a receipt, today's date. Begin to feel the quality of the number you land on.</p>
+      <p><strong>Step 3 — Learn your birth number.</strong> Add the digits of your full birth date and reduce to a single digit (or master number). This is a preview of your Life Path, which we will calculate properly in N2. Notice if the number resonates.</p>
+      <p><strong>Step 4 — Notice number patterns around you.</strong> Repeating numbers (11:11, 333, 444) are not coincidence. They are the universe's way of communicating in the language you are now learning to read.</p>
+    </div>
+  </div>
+
+  <!-- 12. REFLECTION -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">REFLECTION</div><div class="sh-rule"></div></div>
+    <div class="st">Reflection Journal</div>
+    <div class="callout" style="margin-bottom:26px"><p>Take a breath before writing. Let the material settle. There are no right answers here — only honest ones.</p></div>
+    <div class="ref-q">1 — Before today, how did you understand numbers? How has that understanding shifted, even slightly, after this lesson?</div>
+    <textarea class="ref-ta" id="ref-1" placeholder="Write freely..." oninput="autoSave()"></textarea>
+    <div class="ref-q">2 — When you look at the nine core numbers, which one feels most familiar — as if it describes something you already know about yourself? Which one feels most foreign?</div>
+    <textarea class="ref-ta" id="ref-2" placeholder="Notice what resonates and what resists..." oninput="autoSave()"></textarea>
+    <div class="ref-q">3 — Add the digits of today's date and reduce to a single digit. What is the number? Read its meaning. Does anything about this day reflect that energy?</div>
+    <textarea class="ref-ta" id="ref-3" placeholder="Today's date → today's number → today's reflection..." oninput="autoSave()"></textarea>
+  </div>
+
+  <!-- 13. WORKSHOP -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">LIVE WORKSHOP</div><div class="sh-rule"></div></div>
+    <div class="st">Live Session</div>
+    <div class="ws">
+      <div class="ws-ic">⟡</div>
+      <div class="ws-t">Live Workshop: The Language of Numbers</div>
+      <div class="ws-s">Coming soon — recordings and live session links will appear here once scheduled.<br>Check The Frequency Academy community for announcements.</div>
+    </div>
+  </div>
+
+  <!-- 14. COMPLETION -->
+  <div class="ls">
+    <div class="comp-wrap">
+      <div class="comp-t">SEAL THIS LESSON</div>
+      <div class="comp-s">Complete your reflections above, then seal this lesson to record your progress.</div>
+      <button class="comp-btn" id="comp-btn" onclick="markComplete()">⟡ Mark Complete · +10 XP</button>
+      <div class="xp-pop" id="xp-pop">✦ +10 XP Awarded · N1 Complete ✦</div>
+    </div>
+  </div>
+
+  <!-- 15. UP NEXT -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">UP NEXT</div><div class="sh-rule"></div></div>
+    <div class="st">Continue the Journey</div>
+    <a class="next-card" href="/n2/">
+      <div>
+        <div class="next-lbl">NEXT · N2</div>
+        <div class="next-title">Personal Numerology</div>
+        <div class="next-sub">Your Four Core Numbers — calculate your Life Path, Expression, Soul Urge, and Personality Numbers and discover your unique vibrational blueprint.</div>
+      </div>
+      <div class="next-arr">→</div>
+    </a>
+  </div>
+
+</main>
+
+<div id="save-bar">
+  <div class="sv-status">Auto-save: <span id="save-time">—</span></div>
+  <div class="sv-actions">
+    <input type="file" id="imp-file" accept=".json" onchange="importData(event)">
+    <button class="sv-btn sec" onclick="document.getElementById('imp-file').click()">Import</button>
+    <button class="sv-btn pri" onclick="exportData()">Export Backup</button>
+  </div>
+</div>
+
+<script>
+// ── DATA ──
+const NUMS = {
+  1:{name:'The Initiator',theme:'Leadership & Independence',desc:'The pioneer who goes first. Pure creative will, self-reliance, originality. Born to begin things and to stand alone when necessary.'},
+  2:{name:'The Harmoniser',theme:'Partnership & Balance',desc:'Deeply intuitive, empathic, cooperative. Thrives in relationship and behind-the-scenes harmony. The energy of two becoming one.'},
+  3:{name:'The Creator',theme:'Expression & Creativity',desc:'Joy, artistry, communication, beauty. The storyteller, the artist, the one who brings upliftment into the world through self-expression.'},
+  4:{name:'The Builder',theme:'Stability & Discipline',desc:'Methodical, honest, reliable. Creates foundations that hold the world together — systems, institutions, homes, lasting legacies.'},
+  5:{name:'The Adventurer',theme:'Freedom & Change',desc:'Versatile, dynamic, freedom-loving. Learns through direct experience and cannot be contained. The most kinetic energy in the system.'},
+  6:{name:'The Nurturer',theme:'Responsibility & Love',desc:'Caring, responsible, heart-centred. Called to serve family and community. The most loving energy — shows up unconditionally for others.'},
+  7:{name:'The Seeker',theme:'Wisdom & Truth',desc:'Introspective, analytical, spiritual. Drawn beneath the surface to find hidden truth. The mystic and the scientist in one.'},
+  8:{name:'The Authority',theme:'Power & Abundance',desc:'Ambitious, powerful, achievement-driven. Here to master the material world — commerce, leadership, and the responsible use of power.'},
+  9:{name:'The Humanitarian',theme:'Compassion & Completion',desc:'Wise, compassionate, universal. Born to serve, to give, and to release. The oldest energy — it carries the wisdom of all that came before.'}
+};
+
+const PYTH = {A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,I:9,J:1,K:2,L:3,M:4,N:5,O:6,P:7,Q:8,R:9,S:1,T:2,U:3,V:4,W:5,X:6,Y:7,Z:8};
+
+function reduce(n){
+  while(n>9&&n!==11&&n!==22&&n!==33){
+    n=String(n).split('').reduce((a,d)=>a+parseInt(d),0);
+  }
+  return n;
+}
+
+// ── Build number grid ──
+(function buildGrid(){
+  const g=document.getElementById('num-grid');
+  g.style.gridTemplateColumns='repeat(3,1fr)';
+  for(let i=1;i<=9;i++){
+    const m=NUMS[i];
+    const d=document.createElement('div');
+    d.className='num-card';
+    d.innerHTML=`<div class="num-n">${i}</div><div class="num-name">${m.name}</div><div class="num-desc">${m.desc}</div>`;
+    g.appendChild(d);
+  }
+})();
+
+// ── Accordion ──
+const ACC=[
+  {t:'The Nine Is the Cycle',s:'Why we reduce to 1–9',c:'Pythagoras taught that 9 is the number of completion — the point where the cosmic cycle closes and begins again. Any number greater than 9 is a <strong>compound</strong> of the primary nine energies. Reduction (digit summing) reveals the underlying primary vibration within any compound number. 10 becomes 1 (a new beginning after completion). 19 becomes 10, then 1 (leadership with the wisdom of 9 behind it). The reduction is not a loss of information — it is a distillation to essence.'},
+  {t:'Master Numbers — When Not to Reduce',s:'11, 22, 33 are preserved always',c:'When any calculation produces <strong>11, 22, or 33</strong>, stop there. Do not reduce to 2, 4, or 6. These numbers carry an amplified spiritual frequency that must be honoured as-is. In practice: if your digits sum to 11 — you have an 11, not a 2. If they sum to 22 — a 22, not a 4. These are relatively rare and carry significant energetic weight.'},
+  {t:'Letter Y — Vowel or Consonant?',s:'It depends on the sound it makes',c:'In name-based calculations, Y is treated as a <strong>vowel</strong> when it provides the vowel sound in a syllable with no other vowel present. Examples: "Lynn" — the Y is a vowel. "Mary" — the Y at the end is a vowel. "Yolanda" — the Y before a vowel (O) functions as a consonant. When in doubt: listen to the sound. If Y carries the vowel sound in the syllable, count it as a vowel.'},
+  {t:'Always Use Your Birth Name',s:'For all name-based calculations',c:'Your birth name — <strong>exactly as it appears on your birth certificate</strong> — is your energetic signature. It is the vibrational imprint chosen (consciously or otherwise) at the moment of your arrival. For all Expression, Soul Urge, and Personality calculations in this module, always use your birth name. Married names, preferred names, and nicknames can be read as overlays, but the birth name is primary.'},
+  {t:'Numbers Are Not Destiny',s:'They are maps, not mandates',c:'Numerology reveals <strong>tendencies, themes, and energetic potentials</strong> — not fixed fates. A Life Path 4 does not mean you are destined to be a builder and nothing else. It means that the energy of structure, reliability, and foundation is the dominant frequency of your journey. You will encounter it constantly. How you work with it is always your choice. Use your numbers as mirrors, not cages.'}
+];
+(function buildAcc(){
+  const c=document.getElementById('accordion');
+  ACC.forEach(item=>{
+    const el=document.createElement('div');
+    el.className='acc-item';
+    el.innerHTML=`<button class="acc-hd" onclick="this.closest('.acc-item').classList.toggle('open')"><div><div class="acc-ht">${item.t}</div><div class="acc-hs">${item.s}</div></div><span class="acc-ic">+</span></button><div class="acc-bd"><div class="acc-ct">${item.c}</div></div>`;
+    c.appendChild(el);
+  });
+})();
+
+// ── Quiz ──
+const QD=[
+  {q:'In the Pythagorean system, the letter <strong>S</strong> has the value of:',opts:['9','3','1','7'],ans:2,fb:'S=1. The alphabet resets every 9 letters: A–I (1–9), J–R (1–9), S–Z (1–8).'},
+  {q:'What is the digit sum of <strong>1985</strong>?',opts:['5','23','4','6'],ans:0,fb:'1+9+8+5=23 → 2+3=5. Always reduce until you reach a single digit or master number.'},
+  {q:'Which of these is a Master Number and should <strong>not</strong> be reduced?',opts:['13','11','9','10'],ans:1,fb:'11, 22, and 33 are the three Master Numbers. They are never reduced further.'},
+  {q:'What does digit summing 47 produce?',opts:['11','2','4','7'],ans:0,fb:'4+7=11. Since 11 is a Master Number, we stop there — we do not reduce to 2.'},
+  {q:'Pythagorean numerology uses which number range as its core cycle?',opts:['1–10','0–9','1–9','1–12'],ans:2,fb:'1 through 9. Pythagoras understood 9 as the number of completion — the full cycle of primary energies.'},
+  {q:'The number 6 is associated with:',opts:['Freedom & change','Wisdom & truth','Responsibility & love','Power & abundance'],ans:2,fb:'6 is the Nurturer — responsibility, love, family, and service. The most heart-centred energy in the system.'},
+];
+let qAnswered=0,qCorrect=0;
+(function buildQuiz(){
+  const c=document.getElementById('quiz');
+  QD.forEach((q,qi)=>{
+    const d=document.createElement('div');
+    d.className='quiz-item';
+    d.id='qi-'+qi;
+    d.innerHTML=`<div class="quiz-q">${qi+1}. ${q.q}</div><div class="quiz-opts">${q.opts.map((o,oi)=>`<button class="quiz-opt" onclick="ansQ(${qi},${oi})">${o}</button>`).join('')}</div><div class="quiz-fb" id="qf-${qi}"></div>`;
+    c.appendChild(d);
+  });
+})();
+function ansQ(qi,chosen){
+  const item=document.getElementById('qi-'+qi);
+  if(item.dataset.done)return;
+  item.dataset.done='1';
+  const q=QD[qi];
+  item.querySelectorAll('.quiz-opt').forEach(o=>o.disabled=true);
+  const fb=document.getElementById('qf-'+qi);
+  if(chosen===q.ans){item.classList.add('correct');item.querySelectorAll('.quiz-opt')[chosen].classList.add('ok');fb.className='quiz-fb correct show';fb.textContent='✓ '+q.fb;qCorrect++;}
+  else{item.classList.add('wrong');item.querySelectorAll('.quiz-opt')[chosen].classList.add('no');item.querySelectorAll('.quiz-opt')[q.ans].classList.add('show-ok');fb.className='quiz-fb wrong show';fb.textContent='✗ '+q.fb;}
+  qAnswered++;
+  if(qAnswered===QD.length){const s=document.getElementById('quiz-score');s.className='quiz-score show';const p=Math.round(qCorrect/QD.length*100);s.innerHTML=`You answered <strong style="color:var(--accent)">${qCorrect} of ${QD.length}</strong> correctly (${p}%).${p>=80?' The language of numbers is taking root.':' Review the sections above and return when ready.'}`;}
+}
+
+// ── Number Reduction Explorer ──
+function reduceSteps(n){
+  const steps=[n];
+  while(n>9&&n!==11&&n!==22&&n!==33){
+    n=String(n).split('').reduce((a,d)=>a+parseInt(d),0);
+    steps.push(n);
+  }
+  return steps;
+}
+function showResult(steps){
+  const final=steps[steps.length-1];
+  const m=NUMS[final]||{name:final===11?'The Illuminator':final===22?'The Master Builder':'The Master Teacher',theme:final===11?'Spiritual Illumination':final===22?'Master Manifestation':'Divine Service',desc:''};
+  const chainHTML=steps.map((s,i)=>`<span class="chain-step${i===steps.length-1?' active':''}">${s}</span>${i<steps.length-1?'<span class="chain-arrow">→</span>':''}`).join('');
+  document.getElementById('exp-result').innerHTML=`<div class="ex-chain">${chainHTML}</div><div class="ex-final"><div class="ex-final-n">${final}</div><div class="ex-final-lbl">REDUCED TO</div><div class="ex-final-theme">${m.name} · ${m.theme}</div>${m.desc?`<div class="ex-final-desc">${m.desc}</div>`:''}</div>`;
+}
+function runExplorer(){
+  document.getElementById('exp-name').value='';
+  const v=parseInt(document.getElementById('exp-input').value);
+  if(!v||v<1){document.getElementById('exp-result').innerHTML='';return;}
+  showResult(reduceSteps(v));
+}
+function runExplorerName(){
+  document.getElementById('exp-input').value='';
+  const raw=document.getElementById('exp-name').value.toUpperCase().replace(/[^A-Z]/g,'');
+  if(!raw){document.getElementById('exp-result').innerHTML='';return;}
+  const sum=raw.split('').reduce((a,c)=>a+(PYTH[c]||0),0);
+  if(!sum){document.getElementById('exp-result').innerHTML='';return;}
+  const steps=[...raw.split('').map(c=>PYTH[c]||0)];
+  const stepsWithSum=[`${raw.split('').map(c=>PYTH[c]).join('+')}=${sum}`, ...reduceSteps(sum).slice(1)];
+  showResult([sum,...reduceSteps(sum).slice(1)]);
+}
+
+// ── Animated canvas ──
+const nc=document.getElementById('num-canvas');
+const nctx=nc.getContext('2d');
+let nt=0;
+const floaters=Array.from({length:20},(_,i)=>({n:[1,2,3,4,5,6,7,8,9,11,22,33][Math.floor(Math.random()*12)],x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.12,vy:(Math.random()-.5)*.07,size:12+Math.random()*18,alpha:.12+Math.random()*.32,phase:Math.random()*Math.PI*2}));
+function resNC(){nc.width=nc.offsetWidth*Math.min(devicePixelRatio,2);nc.height=100*Math.min(devicePixelRatio,2);nctx.scale(Math.min(devicePixelRatio,2),Math.min(devicePixelRatio,2))}
+resNC();window.addEventListener('resize',resNC);
+function animNC(){
+  const w=nc.offsetWidth,h=100;
+  nctx.clearRect(0,0,w,h);nt+=.012;
+  floaters.forEach(f=>{
+    f.x+=f.vx*.01;f.y+=f.vy*.01;
+    if(f.x<0)f.x=1;if(f.x>1)f.x=0;if(f.y<0)f.y=1;if(f.y>1)f.y=0;
+    const p=.6+.4*Math.sin(nt*1.2+f.phase);
+    nctx.font=`${f.size}px 'Cinzel',serif`;
+    nctx.fillStyle=`rgba(201,168,76,${f.alpha*p})`;
+    nctx.textAlign='center';
+    nctx.fillText(f.n,f.x*w,f.y*h+f.size*.4);
+  });
+  requestAnimationFrame(animNC);
+}
+animNC();
+
+// ── Progress ──
+window.addEventListener('scroll',()=>{const p=Math.min(scrollY/(document.body.scrollHeight-innerHeight)*100,100);document.getElementById('prog-fill').style.width=p+'%'},{passive:true});
+
+// ── Reveal ──
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.08});
+document.querySelectorAll('.ls').forEach(s=>io.observe(s));
+
+// ── SAVE / LOAD ──
+const KEY='tfa_lesson_N1';
+let xp=0,saveT;
+function getData(){return{version:'1.0',lesson:'N1',ts:new Date().toISOString(),reflections:{r1:document.getElementById('ref-1').value,r2:document.getElementById('ref-2').value,r3:document.getElementById('ref-3').value},xp,completed:document.getElementById('comp-btn').classList.contains('done')}}
+function loadData(){try{const raw=localStorage.getItem(KEY);if(!raw)return;const d=JSON.parse(raw);if(d.reflections){document.getElementById('ref-1').value=d.reflections.r1||'';document.getElementById('ref-2').value=d.reflections.r2||'';document.getElementById('ref-3').value=d.reflections.r3||'';}if(d.xp){xp=d.xp;updXP();}if(d.completed)applyDone();document.getElementById('save-time').textContent=fmtT(d.ts);}catch(e){}}
+function saveData(){localStorage.setItem(KEY,JSON.stringify(getData()));document.getElementById('save-time').textContent='just now'}
+function autoSave(){clearTimeout(saveT);saveT=setTimeout(saveData,1200)}
+setInterval(saveData,90000);
+function exportData(){const b=new Blob([JSON.stringify(getData(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`tfa_N1_${new Date().toISOString().slice(0,10)}.json`;a.click();toast('Backup exported ✦')}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const d=JSON.parse(ev.target.result);localStorage.setItem(KEY,JSON.stringify(d));loadData();toast('Session restored ✦');}catch{toast('Invalid file')}};r.readAsText(f);e.target.value=''}
+function fmtT(iso){try{return new Date(iso).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}catch{return'—'}}
+function updXP(){document.getElementById('xp-display').textContent=xp+' XP'}
+function applyDone(){const b=document.getElementById('comp-btn');b.classList.add('done');b.textContent='✦ Lesson Sealed';document.getElementById('xp-pop').classList.add('show')}
+function markComplete(){if(document.getElementById('comp-btn').classList.contains('done'))return;xp+=10;updXP();applyDone();saveData();confetti();toast('✦ +10 XP · N1 Sealed ✦')}
+function confetti(){const cols=['#c9a84c','#dfc472','#f0ede6','#9aa0c8'];for(let i=0;i<60;i++){const el=document.createElement('div');el.className='cf';el.style.cssText=`left:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*cols.length)]};animation-delay:${Math.random()*.8}s;animation-duration:${1.5+Math.random()}s;transform:rotate(${Math.random()*360}deg);width:${4+Math.random()*8}px;height:${4+Math.random()*8}px;border-radius:${Math.random()>.5?'50%':'2px'}`;document.body.appendChild(el);setTimeout(()=>el.remove(),2800)}}
+let toastT;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3000)}
+loadData();
+</script>
+</body>
+</html>

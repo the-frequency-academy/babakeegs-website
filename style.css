@@ -380,3 +380,11 @@ ol.c-list{counter-reset:c}ol.c-list li{counter-increment:c;padding-left:40px}ol.
 .arrival-fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-hi)}
 @media(max-width:700px){.played-live figure.wide{grid-column:span 2}}
 .card video.cardimg.tall-vid{aspect-ratio:4/5;height:auto;object-fit:cover;background:#000}
+.ac-mods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.ac-mod{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:6px}
+.ac-mod strong{font-family:'Cinzel',serif;color:var(--gold-hi);font-size:1.05rem;font-weight:600}
+.ac-n{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ac-gold{border-color:var(--gold)}
+.ac-tags{justify-content:center;margin-top:20px;max-width:980px;margin-left:auto;margin-right:auto}
+@media(max-width:800px){.ac-mods{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.ac-mods{grid-template-columns:1fr}}

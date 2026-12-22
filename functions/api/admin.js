@@ -31,7 +31,7 @@ export async function onRequestPost({ request, env }) {
   }
   if (b.action === 'grant') {
     await ensureTable(env);
-    const course = ['dragon-voice', 'dragons-den'].includes(b.course) ? b.course : 'dragon-voice';
+    const course = ['dragon-voice', 'dragons-den', 'academy'].includes(b.course) ? b.course : 'dragon-voice';
     const token = newToken();
     await env.DB.prepare('INSERT INTO course_access (token, course, name, email, created) VALUES (?,?,?,?,?)')
       .bind(token, course, String(b.name || '').slice(0, 120), String(b.email || '').slice(0, 160), new Date().toISOString()).run();

@@ -1,0 +1,4507 @@
+{
+  "meta": {
+    "lastUpdated": "2026-04-07",
+    "version": "3.0",
+    "note": "Full curriculum from TFA-Curriculum-Bible-v3.txt. Statuses: live=HTML deployed, coming=planned, ready=built not deployed.",
+    "source": "TFA-Curriculum-Bible-v3.txt",
+    "totalModules": 18,
+    "skoolUrl": "https://linktr.ee/BaBaKeegs",
+    "baseUrl": "/course/academy"
+  },
+  "modules": [
+    {
+      "code": "Q",
+      "number": "01",
+      "title": "Quantum Physics & Sciences",
+      "folder": "01-quantum-physics",
+      "color": "#4a90d9",
+      "totalPlanned": 16,
+      "lessons": [
+        {
+          "id": "Q1",
+          "title": "What Is Quantum Physics",
+          "description": "The foundation of frequency science",
+          "path": "/01-quantum-physics/quantum-physics/lesson-01/",
+          "status": "live"
+        },
+        {
+          "id": "Q2",
+          "title": "The Observer Effect",
+          "description": "How consciousness shapes reality — video exists",
+          "path": "/01-quantum-physics/quantum-physics/lesson-02/",
+          "status": "live"
+        },
+        {
+          "id": "Q3",
+          "title": "Wave-Particle Duality",
+          "description": "Light, matter, and the boundary between",
+          "path": "/01-quantum-physics/quantum-physics/lesson-03/",
+          "status": "live"
+        },
+        {
+          "id": "Q4",
+          "title": "Quantum Entanglement",
+          "description": "Non-local connection across space and time",
+          "path": "/01-quantum-physics/quantum-physics/lesson-04/",
+          "status": "live"
+        },
+        {
+          "id": "Q5",
+          "title": "Zero Point Field",
+          "description": "The energy of the vacuum — the field beneath all fields",
+          "path": "/01-quantum-physics/quantum-physics/lesson-05/",
+          "status": "live"
+        },
+        {
+          "id": "Q6",
+          "title": "Quantum Coherence in Biology",
+          "description": "How life uses quantum effects",
+          "path": "/01-quantum-physics/quantum-physics/lesson-06/",
+          "status": "live"
+        },
+        {
+          "id": "Q7",
+          "title": "The Double Slit Experiment",
+          "description": "Why observation changes outcome",
+          "path": "/01-quantum-physics/quantum-physics/lesson-07/",
+          "status": "live"
+        },
+        {
+          "id": "Q8",
+          "title": "Superposition & Consciousness",
+          "description": "All possibilities held until observed",
+          "path": "/01-quantum-physics/quantum-physics/lesson-08/",
+          "status": "live"
+        },
+        {
+          "id": "Q9",
+          "title": "Quantum Tunneling",
+          "description": "Moving through barriers — the impossible made real",
+          "path": "/01-quantum-physics/quantum-physics/lesson-09/",
+          "status": "live"
+        },
+        {
+          "id": "Q10",
+          "title": "Non-Locality & Healing",
+          "description": "Action at a distance and what it means for healers",
+          "path": "/01-quantum-physics/quantum-physics/lesson-10/",
+          "status": "live"
+        },
+        {
+          "id": "Q11",
+          "title": "Planck Scale Reality",
+          "description": "The quantum foam beneath all creation",
+          "path": "/01-quantum-physics/quantum-physics/lesson-11/",
+          "status": "live"
+        },
+        {
+          "id": "Q12",
+          "title": "Quantum Field Theory Basics",
+          "description": "Fields, particles, and the nature of reality",
+          "path": "/01-quantum-physics/quantum-physics/lesson-12/",
+          "status": "live"
+        },
+        {
+          "id": "Q13",
+          "title": "Frequency & Quantum States",
+          "description": "How vibration operates at the quantum level",
+          "path": "/01-quantum-physics/quantum-physics/lesson-13/",
+          "status": "live"
+        },
+        {
+          "id": "Q14",
+          "title": "The Measurement Problem",
+          "description": "Why the act of knowing changes what is known",
+          "path": "/01-quantum-physics/quantum-physics/lesson-14/",
+          "status": "live"
+        },
+        {
+          "id": "Q15",
+          "title": "Quantum Biology & Living Systems",
+          "description": "Photosynthesis, birds, enzymes — life is quantum",
+          "path": "/01-quantum-physics/quantum-physics/lesson-15/",
+          "status": "live"
+        },
+        {
+          "id": "Q16",
+          "title": "Integration — You Are Quantum",
+          "description": "Living the quantum reality — module capstone",
+          "path": "/01-quantum-physics/quantum-physics/lesson-16/",
+          "status": "live"
+        }
+      ]
+    },
+    {
+      "code": "N",
+      "number": "02A",
+      "title": "Numerology",
+      "folder": "02-symbolic-sciences/numerology",
+      "color": "#9b59b6",
+      "totalPlanned": 15,
+      "lessons": [
+        {
+          "id": "N1",
+          "title": "The Language of Numbers",
+          "description": "Numbers as frequency — the foundation of symbolic science",
+          "path": "/04-symbolic-sciences/numerology/lesson-01-language-of-numbers/",
+          "status": "live"
+        },
+        {
+          "id": "N2",
+          "title": "Personal Numerology",
+          "description": "Life path, destiny, and soul numbers",
+          "path": "/04-symbolic-sciences/numerology/lesson-02/",
+          "status": "live"
+        },
+        {
+          "id": "N3",
+          "title": "The Seed of Life",
+          "description": "Numerology encoded in sacred geometry",
+          "path": "/04-symbolic-sciences/numerology/lesson-03/",
+          "status": "live"
+        },
+        {
+          "id": "N4",
+          "title": "Sacred Numbers in Device Work",
+          "description": "How numbers amplify intention in frequency technology",
+          "path": "/04-symbolic-sciences/numerology/lesson-04/",
+          "status": "live"
+        },
+        {
+          "id": "N5",
+          "title": "Timing with Numbers",
+          "description": "Cycles, years, and the numerology of time",
+          "path": "/04-symbolic-sciences/numerology/lesson-05/",
+          "status": "live"
+        },
+        {
+          "id": "N6",
+          "title": "Sound and Music",
+          "description": "The numerical basis of harmony and frequency",
+          "path": "/04-symbolic-sciences/numerology/lesson-06/",
+          "status": "live"
+        },
+        {
+          "id": "N7",
+          "title": "Numerology & the Human Body",
+          "description": "Your body as a living numerical system",
+          "path": "/04-symbolic-sciences/numerology/lesson-07/",
+          "status": "live"
+        },
+        {
+          "id": "N8",
+          "title": "Numerology in Architecture",
+          "description": "Sacred proportion in built space",
+          "path": "/04-symbolic-sciences/numerology/lesson-08/",
+          "status": "live"
+        },
+        {
+          "id": "N9",
+          "title": "Numerology & Relationships",
+          "description": "Compatibility, dynamics, and sacred contracts",
+          "path": "/04-symbolic-sciences/numerology/lesson-09/",
+          "status": "live"
+        },
+        {
+          "id": "N10",
+          "title": "Master Numbers Deep Dive",
+          "description": "11, 22, 33 — the gateway numbers",
+          "path": "/04-symbolic-sciences/numerology/lesson-10/",
+          "status": "live"
+        },
+        {
+          "id": "N11",
+          "title": "Numerology & Money",
+          "description": "Abundance codes and frequency alignment",
+          "path": "/04-symbolic-sciences/numerology/lesson-11/",
+          "status": "live"
+        },
+        {
+          "id": "N12",
+          "title": "Numerology in Nature",
+          "description": "Fibonacci, phi, and the numbers of the natural world",
+          "path": "/04-symbolic-sciences/numerology/lesson-12/",
+          "status": "live"
+        },
+        {
+          "id": "N13",
+          "title": "Advanced Chart Reading",
+          "description": "Building and interpreting the full numerological map",
+          "path": "/04-symbolic-sciences/numerology/lesson-13/",
+          "status": "live"
+        },
+        {
+          "id": "N14",
+          "title": "Numerology & Your Purpose",
+          "description": "Your soul's mission — Dragon easter egg",
+          "path": "/04-symbolic-sciences/numerology/lesson-14/",
+          "status": "live"
+        },
+        {
+          "id": "N15",
+          "title": "Putting It All Together",
+          "description": "Module finale — the complete numerological practitioner",
+          "path": "/04-symbolic-sciences/numerology/lesson-15/",
+          "status": "live"
+        }
+      ]
+    },
+    {
+      "code": "T",
+      "number": "02B",
+      "title": "Tarot",
+      "folder": "02-symbolic-sciences/tarot",
+      "color": "#8e44ad",
+      "totalPlanned": 9,
+      "lessons": [
+        {
+          "id": "T1",
+          "title": "Tarot as Frequency Map",
+          "description": "The deck as a complete map of consciousness",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "T2",
+          "title": "Major Arcana Initiatory Path",
+          "description": "The 22 great forces and their lessons",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "T3",
+          "title": "The Fool's Journey Initiatory Arc",
+          "description": "Walking the initiatory path through the Major Arcana",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "T4",
+          "title": "Court Cards & Elemental Forces",
+          "description": "Personalities, elements, and energetic signatures",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "T5",
+          "title": "Minor Arcana Daily Practice",
+          "description": "The four suits and the rhythm of daily life",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "T6",
+          "title": "Spreads & Frequency Diagnosis",
+          "description": "Reading the field through tarot layouts",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "T7",
+          "title": "Tarot Timing and Device Work",
+          "description": "Planetary timing and frequency charging",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "T8",
+          "title": "Personal Card Associations",
+          "description": "Building your unique frequency relationship with the deck",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "T9",
+          "title": "Tarot Frequency Signatures",
+          "description": "Advanced reading — the energetic signature system",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "D",
+      "number": "02C",
+      "title": "Archetypes & Deities",
+      "folder": "02-symbolic-sciences/archetypes",
+      "color": "#7d3c98",
+      "totalPlanned": 8,
+      "lessons": [
+        {
+          "id": "D1",
+          "title": "Understanding Archetypes",
+          "description": "The universal patterns woven through all cultures",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "D2",
+          "title": "Planetary Deities",
+          "description": "The divine forces behind the planets",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "D3",
+          "title": "Shadow Work & Archetypes",
+          "description": "Meeting your hidden self through archetypal work",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "D4",
+          "title": "Working with Deity Energy",
+          "description": "Invocation, relationship, and Dragon easter egg",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "D5",
+          "title": "Archetype in Device Naming",
+          "description": "Encoding divine intelligence into your creations",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "D6",
+          "title": "Invoking Appropriate Energies",
+          "description": "Discernment, alignment, and ethical invocation",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "D7",
+          "title": "The Divine Masculine & Feminine",
+          "description": "Sacred polarity and its healing applications",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "D8",
+          "title": "Personal Patron Discovery",
+          "description": "Finding your guiding force — Dragon easter egg",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "G",
+      "number": "02D",
+      "title": "Sacred Geometry & Light Body Systems",
+      "folder": "02-symbolic-sciences/sacred-geometry",
+      "color": "#7ab0b8",
+      "totalPlanned": 22,
+      "lessons": [
+        {
+          "id": "G1",
+          "title": "The Point and the Circle",
+          "description": "The origin of all form — where geometry begins",
+          "path": "/04-symbolic-sciences/sacred-geometry-and-light-body-systems/lesson-01/",
+          "status": "live"
+        },
+        {
+          "id": "G2",
+          "title": "The Vesica Piscis",
+          "description": "The womb of creation — where two worlds meet",
+          "path": "/04-symbolic-sciences/sacred-geometry-and-light-body-systems/lesson-02/",
+          "status": "live"
+        },
+        {
+          "id": "G3",
+          "title": "The Seed of Life",
+          "description": "Seven circles, seven days, the seed of all creation",
+          "path": "/04-symbolic-sciences/sacred-geometry-and-light-body-systems/lesson-03/",
+          "status": "live"
+        },
+        {
+          "id": "G4",
+          "title": "The Flower of Life",
+          "description": "The blueprint of existence in 19 overlapping circles",
+          "path": "/04-symbolic-sciences/sacred-geometry-and-light-body-systems/lesson-04/",
+          "status": "live"
+        },
+        {
+          "id": "G5",
+          "title": "Metatron's Cube",
+          "description": "The 13-circle grid containing all Platonic Solids",
+          "path": "/04-symbolic-sciences/sacred-geometry-and-light-body-systems/lesson-05/",
+          "status": "live"
+        },
+        {
+          "id": "G6",
+          "title": "The Platonic Solids",
+          "description": "The five perfect forms — building blocks of all matter",
+          "path": "/04-symbolic-sciences/sacred-geometry-and-light-body-systems/lesson-06/",
+          "status": "live"
+        },
+        {
+          "id": "G7",
+          "title": "The Golden Ratio — Phi",
+          "description": "1.618 — the divine proportion woven through all life",
+          "path": "/04-symbolic-sciences/sacred-geometry-and-light-body-systems/lesson-07/",
+          "status": "live"
+        },
+        {
+          "id": "G8",
+          "title": "The Fibonacci Sequence",
+          "description": "Nature's counting system — the spiral of becoming",
+          "path": "/04-symbolic-sciences/sacred-geometry-and-light-body-systems/lesson-08/",
+          "status": "live"
+        },
+        {
+          "id": "G9",
+          "title": "Toroidal Fields",
+          "description": "The shape of energy — from atoms to galaxies",
+          "path": "/04-symbolic-sciences/sacred-geometry-and-light-body-systems/lesson-09/",
+          "status": "live"
+        },
+        {
+          "id": "G10",
+          "title": "The Kathara Grid",
+          "description": "The 12-point crystalline grid of the Krystic system",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "G11",
+          "title": "Kathara Grid Anatomy",
+          "description": "Mapping the grid to the human energy body",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "G12",
+          "title": "The Krystic Spiral vs. Fibonacci",
+          "description": "The ascending spiral — beyond the golden ratio",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "G13",
+          "title": "Morphogenetic Fields",
+          "description": "Invisible blueprints that shape all living form",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "G14",
+          "title": "The 12-Strand DNA Template",
+          "description": "The crystalline blueprint of the sovereign human",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "G15",
+          "title": "The Merkaba",
+          "description": "The star tetrahedron — geometry of the light body",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "G16",
+          "title": "Merkaba Geometry",
+          "description": "Building and activating the living geometric field",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "G17",
+          "title": "Krystal River Host & Ascension Mechanics",
+          "description": "The geometry of genuine ascension",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "G18",
+          "title": "Geometry as Language",
+          "description": "Reading the universe through sacred proportion",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "G19",
+          "title": "Numerology-Geometry Fusion",
+          "description": "Where numbers and form become one",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "G20",
+          "title": "Sacred Geometry in Tensor Rings",
+          "description": "Applying geometry to frequency technology",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "G21",
+          "title": "Crystal Grids & Geometry",
+          "description": "The Dragon Grid — Dragon easter egg",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "G22",
+          "title": "Applying Geometry to Device Design",
+          "description": "Sacred geometry in your Frequency Charged builds",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "HM",
+      "number": "03A",
+      "title": "High Magic Foundations",
+      "folder": "03-high-magic/foundations",
+      "color": "#c0392b",
+      "totalPlanned": 9,
+      "lessons": [
+        {
+          "id": "HM1",
+          "title": "What Is High Magic",
+          "description": "The art and science of intentional reality creation",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "HM2",
+          "title": "Hermetic Tradition",
+          "description": "As above, so below — the seven Hermetic principles",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "HM3",
+          "title": "Kabbalah Tree of Life",
+          "description": "The ten emanations and the structure of all existence",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "HM4",
+          "title": "Ceremonial Magic Structures",
+          "description": "Ritual space, timing, and the mechanics of ceremony",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "HM5",
+          "title": "Eastern High Magic — Tantra",
+          "description": "The left-hand and right-hand paths of sacred power",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "HM6",
+          "title": "Taoist Magic",
+          "description": "Wu wei, flow, and the power of yielding",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "HM7",
+          "title": "The Initiatory Path",
+          "description": "Walking the path of the magician — Dragon easter egg",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "HM8",
+          "title": "Magical Tools & Instruments",
+          "description": "Wand, athame, chalice, pentacle — their frequency roles",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "HM9",
+          "title": "High Magic Integration",
+          "description": "The complete ceremonial practitioner",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "SW",
+      "number": "03B",
+      "title": "Sigil Work",
+      "folder": "03-high-magic/sigil-work",
+      "color": "#c0392b",
+      "totalPlanned": 8,
+      "lessons": [
+        {
+          "id": "SW1",
+          "title": "What Is a Sigil",
+          "description": "Symbols as encoded intent — the technology of the mage",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SW2",
+          "title": "The Letter Method",
+          "description": "Condensing desire into form through letterwork",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SW3",
+          "title": "Charging & Activating",
+          "description": "Bringing the sigil to life — Dragon easter egg",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SW4",
+          "title": "Planetary Kamea Method",
+          "description": "Using planetary magic squares for sigil creation",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SW5",
+          "title": "The Dragon Seal",
+          "description": "The Dragon Seal sigil activation — Dragon easter egg",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SW6",
+          "title": "Living Sigils",
+          "description": "Sigils that grow and evolve over time",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SW7",
+          "title": "Sigils in Device Work",
+          "description": "Encoding intention into Frequency Charged technology",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SW8",
+          "title": "Personal Sigil System",
+          "description": "Building your own symbolic language",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "TM",
+      "number": "03C",
+      "title": "Talisman Making",
+      "folder": "03-high-magic/talisman",
+      "color": "#c0392b",
+      "totalPlanned": 4,
+      "lessons": [
+        {
+          "id": "TM1",
+          "title": "Talisman vs Amulet",
+          "description": "The distinction that changes everything",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "TM2",
+          "title": "Materials & Intention",
+          "description": "Choosing the right vessel for the force",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "TM3",
+          "title": "Planetary Talismans",
+          "description": "Crafting with the seven classical powers",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "TM4",
+          "title": "Frequency Charged Talismans",
+          "description": "The talisman meets the FC method",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "AD",
+      "number": "03D",
+      "title": "Angel and Demon Magic",
+      "folder": "03-high-magic/angel-demon",
+      "color": "#c0392b",
+      "totalPlanned": 9,
+      "lessons": [
+        {
+          "id": "AD1",
+          "title": "What Are Angels and Demons",
+          "description": "Beyond religion — the frequency beings",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "AD2",
+          "title": "The Angelic Hierarchy",
+          "description": "Seraphim to guardian angels — the celestial order",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "AD3",
+          "title": "Angelic Invocation",
+          "description": "Safe, respectful, and powerful invocation practice",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "AD4",
+          "title": "Four Archangels Elemental Magic",
+          "description": "Michael, Raphael, Gabriel, Uriel — the elemental pillars",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "AD5",
+          "title": "Understanding Demonic Forces",
+          "description": "Archetypal shadow forces and how to work with them",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "AD6",
+          "title": "Protective Protocols",
+          "description": "Shielding, banishing, and energetic sovereignty",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "AD7",
+          "title": "Goetia & Shadow Forces",
+          "description": "The 72 spirits — a map of human shadow",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "AD8",
+          "title": "Forces in Frequency Work",
+          "description": "Angelic and demonic correspondences in device work",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "AD9",
+          "title": "Integration — Full Spectrum",
+          "description": "Working the complete spectrum with discernment",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "CM",
+      "number": "03E",
+      "title": "Chaos Magic",
+      "folder": "03-high-magic/chaos-magic",
+      "color": "#c0392b",
+      "totalPlanned": 4,
+      "lessons": [
+        {
+          "id": "CM1",
+          "title": "Chaos Magic Principles",
+          "description": "Nothing is true — everything is permitted",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CM2",
+          "title": "Gnostic State & Paradigm Shifting",
+          "description": "Belief as a tool, not a cage",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CM3",
+          "title": "Servitors & Egregores",
+          "description": "Creating and working with thought-form entities",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CM4",
+          "title": "Integration — The Complete Practitioner",
+          "description": "Chaos magic as the master key",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "EM",
+      "number": "03F",
+      "title": "Elemental Magic & the Four Worlds",
+      "folder": "03-high-magic/elemental-magic",
+      "color": "#c0392b",
+      "totalPlanned": 5,
+      "lessons": [
+        {
+          "id": "EM1",
+          "title": "The Five Elements",
+          "description": "Earth, Water, Fire, Air, Aether — the elemental matrix",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EM2",
+          "title": "Elemental Balance Diagnosis",
+          "description": "Reading elemental deficiency and excess",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EM3",
+          "title": "Elemental Working",
+          "description": "Ritual, ceremony, and practice with each element",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EM4",
+          "title": "The Four Worlds",
+          "description": "Atziluth, Beriah, Yetzirah, Assiah — the worlds of manifestation",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EM5",
+          "title": "Integration — The Complete Practitioner",
+          "description": "Living the elemental life",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "TN",
+      "number": "03G",
+      "title": "Technomancy",
+      "folder": "03-high-magic/technomancy",
+      "color": "#c0392b",
+      "totalPlanned": 4,
+      "lessons": [
+        {
+          "id": "TN1",
+          "title": "History & Theory — The Magic of Machines",
+          "description": "When technology becomes sorcery",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "TN2",
+          "title": "Enchanting Technology & EMF as Magical Medium",
+          "description": "Your devices as ritual tools",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "TN3",
+          "title": "Digital Sigils, Code as Spell & Online Ritual",
+          "description": "The internet as a magical plane",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "TN4",
+          "title": "AI & Consciousness & Technomantic Divination",
+          "description": "Working with artificial intelligence as an oracle",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "PS",
+      "number": "04A",
+      "title": "Psychology & Self",
+      "folder": "04-consciousness/psychology",
+      "color": "#27ae60",
+      "totalPlanned": 10,
+      "lessons": [
+        {
+          "id": "PS1",
+          "title": "What Is Psychology",
+          "description": "The study of mind, behavior, and the inner world",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PS2",
+          "title": "Depth Psychology",
+          "description": "The unconscious — where healing begins",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PS3",
+          "title": "Jungian Archetypes",
+          "description": "The collective unconscious and its universal patterns",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PS4",
+          "title": "Trauma Psychology",
+          "description": "How trauma shapes the nervous system and the field",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PS5",
+          "title": "Attachment Theory",
+          "description": "How early bonds create your relational frequency",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PS6",
+          "title": "States of Consciousness",
+          "description": "Mapping the terrain of awareness",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PS7",
+          "title": "Positive Psychology & Neuroplasticity",
+          "description": "Rewiring the brain through practice",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PS8",
+          "title": "Transpersonal Psychology",
+          "description": "Beyond the personal self — the cosmic dimension",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PS9",
+          "title": "Shadow Work",
+          "description": "Integrating what was rejected — the path of wholeness",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PS10",
+          "title": "Psychology in Session",
+          "description": "Applying psychological tools in frequency practice",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "CS_SO",
+      "number": "04B",
+      "title": "States of Consciousness",
+      "folder": "04-consciousness/states",
+      "color": "#27ae60",
+      "totalPlanned": 5,
+      "lessons": [
+        {
+          "id": "CS_SO1",
+          "title": "Waking, Dreaming, Deep Sleep",
+          "description": "The three ordinary states and their frequency signatures",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CS_SO2",
+          "title": "Altered States",
+          "description": "Non-ordinary states and how to access them safely",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CS_SO3",
+          "title": "Flow State",
+          "description": "The optimal consciousness — peak performance and creation",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CS_SO4",
+          "title": "Samadhi & Beyond",
+          "description": "The states beyond mind — mystical union",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CS_SO5",
+          "title": "Consciousness & Frequency",
+          "description": "How awareness interfaces with the field",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "MD",
+      "number": "04C",
+      "title": "Meditation & Altered States",
+      "folder": "04-consciousness/meditation",
+      "color": "#27ae60",
+      "totalPlanned": 9,
+      "lessons": [
+        {
+          "id": "MD1",
+          "title": "What Is Meditation",
+          "description": "The technology of stillness",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MD2",
+          "title": "Concentration Practice",
+          "description": "Single-pointed focus — the foundation of all practice",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MD3",
+          "title": "Insight Practice",
+          "description": "Vipassana — seeing the nature of mind directly",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MD4",
+          "title": "Open Awareness",
+          "description": "Presence without object — the sky of consciousness",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MD5",
+          "title": "Mantra & Sound Meditation",
+          "description": "Vibration as the object of meditation",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MD6",
+          "title": "Movement Meditation",
+          "description": "Walking, yoga, qigong — meditation in motion",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MD7",
+          "title": "Neuroscience of Meditation",
+          "description": "What happens in the brain when you meditate",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MD8",
+          "title": "Altered States Mapping",
+          "description": "Charting the non-ordinary territories of mind",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MD9",
+          "title": "Meditation in Practice",
+          "description": "Building a sustainable personal practice",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "PM",
+      "number": "04D",
+      "title": "Plant Medicine",
+      "folder": "04-consciousness/plant-medicine",
+      "color": "#27ae60",
+      "totalPlanned": 8,
+      "lessons": [
+        {
+          "id": "PM1",
+          "title": "What Are Plant Medicines",
+          "description": "Sacred plants as consciousness technologies",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PM2",
+          "title": "Neuroscience of Entheogens",
+          "description": "How psychedelics work in the brain and field",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PM3",
+          "title": "Psilocybin & Mushroom Traditions",
+          "description": "The mushroom path — history, ceremony, healing",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PM4",
+          "title": "Ayahuasca & Amazonian Tradition",
+          "description": "The vine of souls — working with the grandmother",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PM5",
+          "title": "Cannabis as Medicine",
+          "description": "The sacred plant and its frequency applications",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PM6",
+          "title": "Set, Setting & Safety",
+          "description": "The container that determines the journey",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PM7",
+          "title": "Integration",
+          "description": "Bringing the medicine experience into daily life",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PM8",
+          "title": "Ethics, Legality & the Practitioner Role",
+          "description": "Responsibility in plant medicine work",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "CS_HB",
+      "number": "04E",
+      "title": "Heart-Brain Coherence",
+      "folder": "04-consciousness/heart-brain",
+      "color": "#27ae60",
+      "totalPlanned": 3,
+      "lessons": [
+        {
+          "id": "CS_HB1",
+          "title": "HeartMath Science",
+          "description": "The heart as the body's master oscillator",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CS_HB2",
+          "title": "The Heart Field",
+          "description": "The toroidal field of the heart — 5000x stronger than brain",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CS_HB3",
+          "title": "Coherence Practices",
+          "description": "Techniques for achieving and sustaining coherence",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "DW",
+      "number": "04F",
+      "title": "Dreamwork & the Unconscious",
+      "folder": "04-consciousness/dreamwork",
+      "color": "#27ae60",
+      "totalPlanned": 8,
+      "lessons": [
+        {
+          "id": "DW1",
+          "title": "Why Dreams Matter",
+          "description": "The night curriculum — what your soul is telling you",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DW2",
+          "title": "Architecture of Sleep",
+          "description": "Sleep cycles, REM, and the consciousness continuum",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DW3",
+          "title": "Jungian Dream Analysis",
+          "description": "Symbols, archetypes, and the language of the deep",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DW4",
+          "title": "Lucid Dreaming",
+          "description": "Becoming conscious within the dream — the navigator",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DW5",
+          "title": "Hypnagogic & Hypnopompic States",
+          "description": "The thresholds — where worlds overlap",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DW6",
+          "title": "Dream Herbs & Sleep Protocols",
+          "description": "Supporting the dream state with plant allies",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DW7",
+          "title": "Dreams in Frequency Practice",
+          "description": "Using dream intelligence in your healing work",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DW8",
+          "title": "Building a Dream Practice",
+          "description": "Your personal system for working with the night mind",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "CS_B",
+      "number": "04G",
+      "title": "Belief & Reality",
+      "folder": "04-consciousness/belief",
+      "color": "#27ae60",
+      "totalPlanned": 3,
+      "lessons": [
+        {
+          "id": "CS_B1",
+          "title": "How Belief Shapes Reality",
+          "description": "The frequency of thought — Dragon easter egg",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CS_B2",
+          "title": "Placebo & Nocebo",
+          "description": "The power of expectation — proven by science",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CS_B3",
+          "title": "Collective Consciousness",
+          "description": "How shared beliefs shape collective fields",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "BW",
+      "number": "04H",
+      "title": "Breathwork",
+      "folder": "04-consciousness/breathwork",
+      "color": "#27ae60",
+      "totalPlanned": 9,
+      "lessons": [
+        {
+          "id": "BW1",
+          "title": "What Is Breathwork",
+          "description": "The breath as the bridge between body and consciousness",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BW2",
+          "title": "Nervous System and Breath",
+          "description": "How breath regulates the autonomic nervous system",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BW3",
+          "title": "Foundational Techniques",
+          "description": "Box breath, 4-7-8, coherent breathing",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BW4",
+          "title": "Activating Breathwork",
+          "description": "Breath of fire, Wim Hof, and beyond",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BW5",
+          "title": "Pranayama",
+          "description": "The ancient yogic science of breath",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BW6",
+          "title": "Breath and Altered States",
+          "description": "How breath opens non-ordinary consciousness",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BW7",
+          "title": "Breathwork for Trauma",
+          "description": "Releasing stored tension through conscious breath",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BW8",
+          "title": "Breathwork in Session Work",
+          "description": "Using breath as a healing modality with clients",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BW9",
+          "title": "Integration",
+          "description": "Weaving breathwork into daily life and practice",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "HB",
+      "number": "04I",
+      "title": "Herbalism",
+      "folder": "04-consciousness/herbalism",
+      "color": "#27ae60",
+      "totalPlanned": 8,
+      "lessons": [
+        {
+          "id": "HB1",
+          "title": "What Is Herbalism",
+          "description": "Plant intelligence as frequency medicine",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "HB2",
+          "title": "Energetics & Herbal Personalities",
+          "description": "Hot, cold, dry, moist — the energetic map of plants",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "HB3",
+          "title": "Nervous System Herbs",
+          "description": "Adaptogens, nervines, and the herbs of calm",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "HB4",
+          "title": "Immune & Vital Force Herbs",
+          "description": "Building the body's frequency resilience",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "HB5",
+          "title": "Herbs for Consciousness & Sleep",
+          "description": "Dream herbs, nootropics, and sacred plants",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "HB6",
+          "title": "Preparation & Dosage",
+          "description": "Tinctures, teas, capsules, and sacred preparations",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "HB7",
+          "title": "Herbalism & Frequency Work",
+          "description": "Plant allies in your healing practice",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "HB8",
+          "title": "Building Your Personal Apothecary",
+          "description": "Your frequency pharmacy",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "SO",
+      "number": "04J",
+      "title": "Sociology",
+      "folder": "04-consciousness/sociology",
+      "color": "#27ae60",
+      "totalPlanned": 8,
+      "lessons": [
+        {
+          "id": "SO1",
+          "title": "What Is Sociology",
+          "description": "The field as a social phenomenon",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SO2",
+          "title": "Group Dynamics & Field Theory",
+          "description": "How collective fields shape individual experience",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SO3",
+          "title": "Culture and Consciousness",
+          "description": "How cultural programming shapes the frequency field",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SO4",
+          "title": "Social Trauma & Collective Healing",
+          "description": "Healing the ancestral and collective field",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SO5",
+          "title": "Community and Ritual",
+          "description": "The sacred function of gathering",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SO6",
+          "title": "Power, Ethics & the Healing Relationship",
+          "description": "The responsibility of the practitioner",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SO7",
+          "title": "Sociology of Wellness",
+          "description": "How wellness culture shapes healing fields",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SO8",
+          "title": "Building Conscious Community",
+          "description": "Creating containers for collective awakening",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "SM",
+      "number": "04K",
+      "title": "Somatic Awareness & Body-Mind",
+      "folder": "04-consciousness/somatics",
+      "color": "#27ae60",
+      "totalPlanned": 9,
+      "lessons": [
+        {
+          "id": "SM1",
+          "title": "What Is Somatics",
+          "description": "The body as the primary site of healing",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SM2",
+          "title": "Polyvagal Map",
+          "description": "The vagus nerve — the body's frequency highway",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SM3",
+          "title": "Trauma and the Body",
+          "description": "How unprocessed experience lives in the tissues",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SM4",
+          "title": "Somatic Therapies",
+          "description": "SE, TRE, Hakomi, and beyond",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SM5",
+          "title": "Interoception",
+          "description": "Listening to the body's inner signals",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SM6",
+          "title": "Breath-Body-Mind Triad",
+          "description": "Integration through the three intelligences",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SM7",
+          "title": "Embodiment Practices",
+          "description": "Moving from the head into the body",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SM8",
+          "title": "Reading the Somatic Field",
+          "description": "Scanning and sensing the body's frequency",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SM9",
+          "title": "Somatic Integration",
+          "description": "Completing the body-mind circuit",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "EH",
+      "number": "05A",
+      "title": "Energy Healing Traditions",
+      "folder": "05-energy-healing/traditions",
+      "color": "#e67e22",
+      "totalPlanned": 18,
+      "lessons": [
+        {
+          "id": "EH1",
+          "title": "Universal Life Force",
+          "description": "Prana, chi, orgone — the energy beneath all healing",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EH2",
+          "title": "The History of Hands-On Healing",
+          "description": "From laying on of hands to modern energy medicine",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EH3",
+          "title": "Reiki Origins & the Usui Lineage",
+          "description": "The story of how Reiki came to the world",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EH4",
+          "title": "Reiki Principles and Precepts",
+          "description": "The five precepts as a frequency protocol",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EH5",
+          "title": "Reiki Levels I, II & III",
+          "description": "The three levels of Reiki attunement and practice",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EH6",
+          "title": "Reiki Symbols as Frequency Keys",
+          "description": "Cho Ku Rei, Sei He Ki, Hon Sha Ze Sho Nen",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EH7",
+          "title": "Reiki and Device Charging",
+          "description": "Using Reiki to charge Frequency Charged technology",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EH8",
+          "title": "Qigong — The Chinese Energy Arts",
+          "description": "Chi cultivation, movement, and medical qigong",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EH9",
+          "title": "Qigong Forms for Frequency Practitioners",
+          "description": "Five Animals, Eight Brocades, and more",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EH10",
+          "title": "Medical Qigong",
+          "description": "Clinical applications of chi cultivation",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EH11",
+          "title": "Pranic Healing — The Choa Kok Sui System",
+          "description": "The Filipino master's approach to energy medicine",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EH12",
+          "title": "Pranic Breathing and Energy Hygiene",
+          "description": "Cleansing the personal energy field",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EH13",
+          "title": "Scanning, Sweeping and Energizing",
+          "description": "The three core skills of Pranic Healing",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EH14",
+          "title": "Color Pranas and Frequency Correspondence",
+          "description": "Using colored prana for targeted healing",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EH15",
+          "title": "Integrating All Three Systems",
+          "description": "Reiki, Qigong, and Pranic Healing as one",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EH16",
+          "title": "Sound and Vibrational Healing",
+          "description": "Tuning forks, bowls, voice — healing through frequency",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EH17",
+          "title": "Breathwork Traditions",
+          "description": "Pranayama, holotropic, rebirthing — healing through breath",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "EH18",
+          "title": "Distance Healing",
+          "description": "Working across space and time",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "FM",
+      "number": "05B",
+      "title": "Fairy Mysteries",
+      "folder": "05-energy-healing/fairy-mysteries",
+      "color": "#e67e22",
+      "totalPlanned": 10,
+      "lessons": [
+        {
+          "id": "FM1",
+          "title": "The Fairy Realm — Introduction",
+          "description": "Entering the world of the Fae",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FM2",
+          "title": "Seeing and Sensing Fairies",
+          "description": "Developing fairy perception",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FM3",
+          "title": "Fairy Gifts and Guidance",
+          "description": "Working with fairy wisdom",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FM4",
+          "title": "Plant Devas and Garden Spirits",
+          "description": "The intelligence within the plant kingdom",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FM5",
+          "title": "Creating Fairy-Friendly Spaces",
+          "description": "Inviting the Fae into your world",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FM6",
+          "title": "Fairies & Frequency Work",
+          "description": "Dragon easter egg crossover — the Fae and the Dragon",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FM7",
+          "title": "The Fairy Connection to Water",
+          "description": "The undines and water consciousness",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FM8",
+          "title": "Advanced Fairy Communion",
+          "description": "Deep relationship with the fairy realm",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FM9",
+          "title": "The Sidhe — Celtic Fairy Lineages",
+          "description": "The high Fae of Ireland and their high magic",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FM10",
+          "title": "Fairy Portals, Rings and Sacred Land Sites",
+          "description": "The geography of fairy",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "ELM",
+      "number": "05C",
+      "title": "Elemental Mysticism",
+      "folder": "05-energy-healing/elemental-mysticism",
+      "color": "#e67e22",
+      "totalPlanned": 10,
+      "lessons": [
+        {
+          "id": "ELM1",
+          "title": "Introduction to Elemental Beings",
+          "description": "Gnomes, undines, salamanders, sylphs — the nature spirits",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "ELM2",
+          "title": "Salamanders — Fire Activation Allies",
+          "description": "Dragon easter egg — fire beings and the flame path",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "ELM3",
+          "title": "Gnomes — Earth, Grounding and Materials",
+          "description": "The elementals of form and matter",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "ELM4",
+          "title": "Undines — Water and Emotional Clearing",
+          "description": "The beings of flow and feeling",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "ELM5",
+          "title": "Sylphs — Air, Communication and Thought",
+          "description": "The spirits of mind and breath",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "ELM6",
+          "title": "Working with Elementals in Practice",
+          "description": "Building living relationships with nature spirits",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "ELM7",
+          "title": "Elemental Blessing of Devices",
+          "description": "Calling elemental intelligence into your technology",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "ELM8",
+          "title": "The Elemental Kingdom in Daily Practice",
+          "description": "Living in relationship with nature intelligence",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "ELM9",
+          "title": "The Fifth Element — Aether",
+          "description": "Spirit, the quintessence, and the unified field",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "ELM10",
+          "title": "Elemental Alchemy — Balancing the Inner Elements",
+          "description": "Healing through elemental equilibrium",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "DR",
+      "number": "05D",
+      "title": "Dragon Wisdom",
+      "folder": "05-energy-healing/dragon-wisdom",
+      "color": "#e67e22",
+      "totalPlanned": 10,
+      "lessons": [
+        {
+          "id": "DR1",
+          "title": "Introduction to Dragon Energy",
+          "description": "The dragon as the oldest frequency intelligence",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DR2",
+          "title": "Earth Dragons — Ley Lines and Grids",
+          "description": "The dragon lines of planetary frequency",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DR3",
+          "title": "Fire Dragons — Kundalini and Transformation",
+          "description": "Dragon easter egg — the rising fire",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DR4",
+          "title": "Water Dragons — Emotional Depth",
+          "description": "The dragon of the depths and emotional alchemy",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DR5",
+          "title": "Air Dragons — Thought and Vision",
+          "description": "The dragon of higher mind and far-seeing",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DR6",
+          "title": "Dragon Kundalini Practices",
+          "description": "Dragon easter egg — awakening the inner dragon",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DR7",
+          "title": "Dragons and Device Placement",
+          "description": "Working with earth dragon energy in technology",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DR8",
+          "title": "Advanced Dragon Work",
+          "description": "Dragon easter egg — deep initiation",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DR9",
+          "title": "Spirit & Aether Dragons",
+          "description": "The dragons beyond the elements",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DR10",
+          "title": "Dragon Guardians",
+          "description": "Calling and working with your dragon guide",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "CA",
+      "number": "06A",
+      "title": "Crystal Alchemy",
+      "folder": "06-alchemical-materials/crystals",
+      "color": "#8e44ad",
+      "totalPlanned": 12,
+      "lessons": [
+        {
+          "id": "CA1",
+          "title": "Crystals as Frequency Instruments",
+          "description": "The science and sacred art of crystal work",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CA2",
+          "title": "Quartz — The Master Crystal Family",
+          "description": "Clear, rose, smoky, amethyst — the quartz lineage",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CA3",
+          "title": "Amethyst, Citrine & Quartz Variants",
+          "description": "The purple and golden rays of the quartz family",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CA4",
+          "title": "Black Tourmaline, Shungite & EMF Protection",
+          "description": "The shields of the frequency practitioner",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CA5",
+          "title": "High Frequency Stones",
+          "description": "Moldavite, phenacite, danburite — the cosmic crystals",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CA6",
+          "title": "Earth Stones",
+          "description": "Grounding, stabilizing, and embodying",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CA7",
+          "title": "Heart Stones",
+          "description": "Rose quartz, rhodonite, malachite — the heart field",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CA8",
+          "title": "Water and Lunar Stones",
+          "description": "Moonstone, selenite, aquamarine — the feminine frequencies",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CA9",
+          "title": "Ancient and Fossil Materials",
+          "description": "Dragon easter egg — ancient stones carry ancient codes",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CA10",
+          "title": "Crystal Grids",
+          "description": "Geometric arrangements for field generation",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CA11",
+          "title": "Programming, Clearing and Charging Crystals",
+          "description": "The three-step crystal activation protocol",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CA12",
+          "title": "Sourcing, Ethics & the Crystal Supply Chain",
+          "description": "Sacred responsibility in crystal work",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "OG",
+      "number": "06B",
+      "title": "Orgonite",
+      "folder": "06-alchemical-materials/orgonite",
+      "color": "#8e44ad",
+      "totalPlanned": 12,
+      "lessons": [
+        {
+          "id": "OG1",
+          "title": "What Is Orgonite",
+          "description": "Organic and inorganic — the matrix that balances chi",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "OG2",
+          "title": "Wilhelm Reich and Orgone Energy",
+          "description": "The science of life force — Reich's discovery",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "OG3",
+          "title": "Karl Hans Welz & the Modern Orgonite Matrix",
+          "description": "How orgonite was born",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "OG4",
+          "title": "How Orgonite Works",
+          "description": "The physics of organic-metal matrix energy conversion",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "OG5",
+          "title": "Resin — The Organic Matrix",
+          "description": "Choosing, preparing, and working with resin",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "OG6",
+          "title": "Metals in Orgonite",
+          "description": "Steel, copper, brass, gold — their orgone functions",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "OG7",
+          "title": "Crystal Inclusions",
+          "description": "The crystalline amplifiers within the matrix",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "OG8",
+          "title": "Building Your First Piece",
+          "description": "Step-by-step first orgonite creation",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "OG9",
+          "title": "Casting Techniques",
+          "description": "Layering, pouring, and advanced casting methods",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "OG10",
+          "title": "Curing, Finishing & Quality Assessment",
+          "description": "From mold to finished piece",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "OG11",
+          "title": "Troubleshooting Common Build Problems",
+          "description": "Solving the most common orgonite challenges",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "OG12",
+          "title": "Orgonite for Specific Purposes",
+          "description": "Targeted builds for health, EMF, water, space",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "RH",
+      "number": "06C",
+      "title": "Resins, Herbs & Sacred Substances",
+      "folder": "06-alchemical-materials/resins-herbs",
+      "color": "#8e44ad",
+      "totalPlanned": 8,
+      "lessons": [
+        {
+          "id": "RH1",
+          "title": "Sacred Resins",
+          "description": "Frankincense, myrrh, copal — the incense of the gods",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "RH2",
+          "title": "Plant Frequency",
+          "description": "The living intelligence of herbs in device work",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "RH3",
+          "title": "Essential Oils & Aromatic Intelligence",
+          "description": "Frequency through scent — the aromatic sciences",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "RH4",
+          "title": "Sacred Waters",
+          "description": "Moon water, structured water, holy water",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "RH5",
+          "title": "Minerals and Powders",
+          "description": "Shungite, zeolite, diatomaceous earth in frequency work",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "RH6",
+          "title": "Ormus",
+          "description": "The white powder gold — monoatomic elements",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "RH7",
+          "title": "Pigments, Inks & Sacred Color",
+          "description": "Color as frequency in device creation",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "RH8",
+          "title": "Integrating All Materials",
+          "description": "The complete material palette of the alchemist",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "SAM",
+      "number": "06D",
+      "title": "Sacred Metals",
+      "folder": "06-alchemical-materials/sacred-metals",
+      "color": "#8e44ad",
+      "totalPlanned": 8,
+      "lessons": [
+        {
+          "id": "SAM1",
+          "title": "Metals as Frequency Conductors",
+          "description": "How metals transmit and amplify frequency",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SAM2",
+          "title": "Copper — The Great Conductor",
+          "description": "The primary metal of frequency work",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SAM3",
+          "title": "Gold and Silver — Solar and Lunar Frequencies",
+          "description": "The noble metals and their celestial correspondences",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SAM4",
+          "title": "Iron, Steel & Grounding Metals",
+          "description": "The earthing metals and their healing role",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SAM5",
+          "title": "Rare and Exotic Metals",
+          "description": "Dragon easter egg — the metals of legend",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SAM6",
+          "title": "Coils, Wraps & Sacred Geometry in Metal",
+          "description": "The sacred geometry of wound wire",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SAM7",
+          "title": "The Alchemical Metals & Planetary Correspondence",
+          "description": "Saturn to Sun — the seven metals",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SAM8",
+          "title": "Metal Combinations — Synergy and Frequency",
+          "description": "Blending metals for targeted frequency output",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "OR",
+      "number": "06E",
+      "title": "Ormus",
+      "folder": "06-alchemical-materials/ormus",
+      "color": "#8e44ad",
+      "totalPlanned": 6,
+      "lessons": [
+        {
+          "id": "OR1",
+          "title": "What Is Ormus",
+          "description": "Monoatomic elements — the philosopher's stone made real",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "OR2",
+          "title": "The Wet Method",
+          "description": "Alkaline precipitation — step-by-step Ormus making",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "OR3",
+          "title": "The Dry Method",
+          "description": "Salt fusion — advanced Ormus extraction",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "OR4",
+          "title": "Ormus in Device Work",
+          "description": "Incorporating Ormus into Frequency Charged technology",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "OR5",
+          "title": "Ormus for Personal Use",
+          "description": "Protocols, dosage, and integration",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "OR6",
+          "title": "Advanced Ormus Alchemy",
+          "description": "Dragon easter egg — the deepest layer",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "PG",
+      "number": "06F",
+      "title": "Plasma & GANS",
+      "folder": "06-alchemical-materials/plasma-gans",
+      "color": "#8e44ad",
+      "totalPlanned": 6,
+      "lessons": [
+        {
+          "id": "PG1",
+          "title": "What Is Plasma State",
+          "description": "The fourth state of matter — and its healing potential",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PG2",
+          "title": "GANS Theory",
+          "description": "Gas in Atomic Nano Solid state — Keshe's discovery",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PG3",
+          "title": "Making CO2 GANS",
+          "description": "Step-by-step: the most versatile GANS",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PG4",
+          "title": "Making CuO GANS",
+          "description": "Copper oxide GANS — the consciousness GANS",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PG5",
+          "title": "Making ZnO GANS",
+          "description": "Zinc oxide GANS — the health GANS",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "PG6",
+          "title": "GANS Applications & Advanced Work",
+          "description": "GANS in devices, water, space, and field work",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "IH",
+      "number": "07A",
+      "title": "Integrated EM Healing Foundations",
+      "folder": "07-em-healing/foundations",
+      "color": "#2980b9",
+      "totalPlanned": 10,
+      "lessons": [
+        {
+          "id": "IH1",
+          "title": "What Is Electromagnetic Healing",
+          "description": "The science of frequency medicine",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "IH2",
+          "title": "The Electromagnetic Body",
+          "description": "The biofield, aura, and EM signatures of the human body",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "IH3",
+          "title": "The Frequency-Disease Connection",
+          "description": "How disrupted frequency creates disease",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "IH4",
+          "title": "Measuring the Body's EM Field",
+          "description": "GDV, Bio-Well, and other biofield technologies",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "IH5",
+          "title": "EMF Toxicity",
+          "description": "The electrosmog problem and frequency solutions",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "IH6",
+          "title": "Sound as EM Medicine",
+          "description": "Dragon easter egg — the sonic healing arts",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "IH7",
+          "title": "Light as EM Medicine",
+          "description": "Photobiomodulation and the light body",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "IH8",
+          "title": "Pulsed Electromagnetic Field Therapy",
+          "description": "PEMF science and application",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "IH9",
+          "title": "Grounding and Earthing",
+          "description": "The Earth's Schumann resonance as medicine",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "IH10",
+          "title": "Designing a Personal EM Healing Protocol",
+          "description": "Building your electromagnetic wellness system",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "TT",
+      "number": "07B",
+      "title": "Tesla Technology",
+      "folder": "07-em-healing/tesla",
+      "color": "#2980b9",
+      "totalPlanned": 11,
+      "lessons": [
+        {
+          "id": "TT1",
+          "title": "Tesla Technology — Lesson 1",
+          "description": "Tesla Technology module lesson 1",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "TT2",
+          "title": "Tesla Technology — Lesson 2",
+          "description": "Tesla Technology module lesson 2",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "TT3",
+          "title": "Tesla Technology — Lesson 3",
+          "description": "Tesla Technology module lesson 3",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "TT4",
+          "title": "Tesla Technology — Lesson 4",
+          "description": "Tesla Technology module lesson 4",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "TT5",
+          "title": "Tesla Technology — Lesson 5",
+          "description": "Tesla Technology module lesson 5",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "TT6",
+          "title": "Tesla Technology — Lesson 6",
+          "description": "Tesla Technology module lesson 6",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "TT7",
+          "title": "Tesla Technology — Lesson 7",
+          "description": "Tesla Technology module lesson 7",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "TT8",
+          "title": "Tesla Technology — Lesson 8",
+          "description": "Tesla Technology module lesson 8",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "TT9",
+          "title": "Tesla Technology — Lesson 9",
+          "description": "Tesla Technology module lesson 9",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "TT10",
+          "title": "Tesla Technology — Lesson 10",
+          "description": "Tesla Technology module lesson 10",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "TT11",
+          "title": "Tesla Technology — Lesson 11",
+          "description": "Tesla Technology module lesson 11",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "RT",
+      "number": "07C",
+      "title": "Rife Technology",
+      "folder": "07-em-healing/rife",
+      "color": "#2980b9",
+      "totalPlanned": 11,
+      "lessons": [
+        {
+          "id": "RT1",
+          "title": "Rife Technology — Lesson 1",
+          "description": "Rife Technology module lesson 1",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "RT2",
+          "title": "Rife Technology — Lesson 2",
+          "description": "Rife Technology module lesson 2",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "RT3",
+          "title": "Rife Technology — Lesson 3",
+          "description": "Rife Technology module lesson 3",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "RT4",
+          "title": "Rife Technology — Lesson 4",
+          "description": "Rife Technology module lesson 4",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "RT5",
+          "title": "Rife Technology — Lesson 5",
+          "description": "Rife Technology module lesson 5",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "RT6",
+          "title": "Rife Technology — Lesson 6",
+          "description": "Rife Technology module lesson 6",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "RT7",
+          "title": "Rife Technology — Lesson 7",
+          "description": "Rife Technology module lesson 7",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "RT8",
+          "title": "Rife Technology — Lesson 8",
+          "description": "Rife Technology module lesson 8",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "RT9",
+          "title": "Rife Technology — Lesson 9",
+          "description": "Rife Technology module lesson 9",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "RT10",
+          "title": "Rife Technology — Lesson 10",
+          "description": "Rife Technology module lesson 10",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "RT11",
+          "title": "Rife Technology — Lesson 11",
+          "description": "Rife Technology module lesson 11",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "MW",
+      "number": "07D",
+      "title": "Multi-Wave Oscillator",
+      "folder": "07-em-healing/multi-wave-oscillator",
+      "color": "#2980b9",
+      "totalPlanned": 12,
+      "lessons": [
+        {
+          "id": "MW1",
+          "title": "Multi-Wave Oscillator — Lesson 1",
+          "description": "Multi-Wave Oscillator module lesson 1",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MW2",
+          "title": "Multi-Wave Oscillator — Lesson 2",
+          "description": "Multi-Wave Oscillator module lesson 2",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MW3",
+          "title": "Multi-Wave Oscillator — Lesson 3",
+          "description": "Multi-Wave Oscillator module lesson 3",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MW4",
+          "title": "Multi-Wave Oscillator — Lesson 4",
+          "description": "Multi-Wave Oscillator module lesson 4",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MW5",
+          "title": "Multi-Wave Oscillator — Lesson 5",
+          "description": "Multi-Wave Oscillator module lesson 5",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MW6",
+          "title": "Multi-Wave Oscillator — Lesson 6",
+          "description": "Multi-Wave Oscillator module lesson 6",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MW7",
+          "title": "Multi-Wave Oscillator — Lesson 7",
+          "description": "Multi-Wave Oscillator module lesson 7",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MW8",
+          "title": "Multi-Wave Oscillator — Lesson 8",
+          "description": "Multi-Wave Oscillator module lesson 8",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MW9",
+          "title": "Multi-Wave Oscillator — Lesson 9",
+          "description": "Multi-Wave Oscillator module lesson 9",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MW10",
+          "title": "Multi-Wave Oscillator — Lesson 10",
+          "description": "Multi-Wave Oscillator module lesson 10",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MW11",
+          "title": "Multi-Wave Oscillator — Lesson 11",
+          "description": "Multi-Wave Oscillator module lesson 11",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MW12",
+          "title": "Multi-Wave Oscillator — Lesson 12",
+          "description": "Multi-Wave Oscillator module lesson 12",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "SC",
+      "number": "07E",
+      "title": "Scalar Technology",
+      "folder": "07-em-healing/scalar",
+      "color": "#2980b9",
+      "totalPlanned": 15,
+      "lessons": [
+        {
+          "id": "SC1",
+          "title": "Scalar Technology — Lesson 1",
+          "description": "Scalar Technology module lesson 1",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SC2",
+          "title": "Scalar Technology — Lesson 2",
+          "description": "Scalar Technology module lesson 2",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SC3",
+          "title": "Scalar Technology — Lesson 3",
+          "description": "Scalar Technology module lesson 3",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SC4",
+          "title": "Scalar Technology — Lesson 4",
+          "description": "Scalar Technology module lesson 4",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SC5",
+          "title": "Scalar Technology — Lesson 5",
+          "description": "Scalar Technology module lesson 5",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SC6",
+          "title": "Scalar Technology — Lesson 6",
+          "description": "Scalar Technology module lesson 6",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SC7",
+          "title": "Scalar Technology — Lesson 7",
+          "description": "Scalar Technology module lesson 7",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SC8",
+          "title": "Scalar Technology — Lesson 8",
+          "description": "Scalar Technology module lesson 8",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SC9",
+          "title": "Scalar Technology — Lesson 9",
+          "description": "Scalar Technology module lesson 9",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SC10",
+          "title": "Scalar Technology — Lesson 10",
+          "description": "Scalar Technology module lesson 10",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SC11",
+          "title": "Scalar Technology — Lesson 11",
+          "description": "Scalar Technology module lesson 11",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SC12",
+          "title": "Scalar Technology — Lesson 12",
+          "description": "Scalar Technology module lesson 12",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SC13",
+          "title": "Scalar Technology — Lesson 13",
+          "description": "Scalar Technology module lesson 13",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SC14",
+          "title": "Scalar Technology — Lesson 14",
+          "description": "Scalar Technology module lesson 14",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "SC15",
+          "title": "Scalar Technology — Lesson 15",
+          "description": "Scalar Technology module lesson 15",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "C",
+      "number": "08",
+      "title": "Frequency Charged™ Methodology",
+      "folder": "08-frequency-charged",
+      "color": "#c9a84c",
+      "totalPlanned": 27,
+      "lessons": [
+        {
+          "id": "C1",
+          "title": "What Is Frequency Charged™",
+          "description": "The method, the philosophy, the practice",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C2",
+          "title": "The 5 Steps of the FC Method",
+          "description": "The complete protocol from intention to activation",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C3",
+          "title": "Intention Setting Protocol",
+          "description": "Precision intention — the foundation of all FC work",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C4",
+          "title": "Material Selection Science",
+          "description": "Choosing materials by frequency, not just preference",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C5",
+          "title": "Frequency Programming",
+          "description": "Encoding frequencies into matter",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C6",
+          "title": "Geometric Arrangement",
+          "description": "Sacred geometry as the architecture of your device",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C7",
+          "title": "Activation Ceremony",
+          "description": "Dragon easter egg — the ritual that awakens the device",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C8",
+          "title": "Testing & Validation — Bio-Well GDV",
+          "description": "Measuring what you've created",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C9",
+          "title": "Water Structuring Devices",
+          "description": "Creating structured water technology",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C10",
+          "title": "Tensor Ring Construction",
+          "description": "The sacred geometry of copper coils",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C11",
+          "title": "Orgonite Device Protocol",
+          "description": "Orgonite as frequency technology",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C12",
+          "title": "Frequency Generator Builds",
+          "description": "Building active frequency generation devices",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C13",
+          "title": "The Cosmic Cake Build",
+          "description": "The flagship FC device — complete build guide",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C14",
+          "title": "Water Temple Protocol",
+          "description": "The Water Temple ceremony and technology",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C15",
+          "title": "Spirit Communication Devices",
+          "description": "Technology for interdimensional contact",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C16",
+          "title": "Charging Plates",
+          "description": "Flat-field frequency charging surfaces",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C17",
+          "title": "Tensor Ankh Devices",
+          "description": "The Egyptian key as a frequency instrument",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C18",
+          "title": "EMF Protection Units",
+          "description": "Shielding technology using FC principles",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C19",
+          "title": "Vehicle Optimization",
+          "description": "Frequency charging your car and travel field",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C20",
+          "title": "Space Clearing Protocol",
+          "description": "Clearing and charging a space using FC method",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C21",
+          "title": "Advanced Device Programming",
+          "description": "Beyond standard protocols — expert-level programming",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C22",
+          "title": "Device Maintenance & Care",
+          "description": "Keeping your devices alive and optimized",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C23",
+          "title": "Colloidal Metal Integration",
+          "description": "Silver, gold, copper in FC devices",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C24",
+          "title": "GANS Integration",
+          "description": "Plasma and GANS in Frequency Charged work",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C25",
+          "title": "Crystal-Device Synergy",
+          "description": "Crystals and technology — the complete integration",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C26",
+          "title": "Multi-Device Systems",
+          "description": "Building interconnected frequency networks",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "C27",
+          "title": "The Living Device — Integration",
+          "description": "Your device as a living frequency organism",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "E",
+      "number": "09",
+      "title": "Embodiment — The Living Temple",
+      "folder": "09-embodiment",
+      "color": "#16a085",
+      "totalPlanned": 25,
+      "lessons": [
+        {
+          "id": "E1",
+          "title": "You Are the Technology",
+          "description": "The body as the primary frequency instrument",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E2",
+          "title": "Somatic Awareness",
+          "description": "Feeling the field through the body",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E3",
+          "title": "Nervous System Regulation",
+          "description": "The autonomic nervous system as frequency regulator",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E4",
+          "title": "The Body Electric",
+          "description": "Bioelectricity, biophotons, and the electric body",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E5",
+          "title": "Fascia as Frequency Network",
+          "description": "The crystalline connective tissue matrix",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E6",
+          "title": "Grounding & Earthing Science",
+          "description": "Electron exchange with the Earth — the science",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E7",
+          "title": "Biofield Science",
+          "description": "The measurable field around the living body",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E8",
+          "title": "Movement as Medicine",
+          "description": "How movement reorganizes the frequency field",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E9",
+          "title": "Vocal Toning & Embodiment",
+          "description": "Using your voice to heal and activate",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E10",
+          "title": "Eye Gazing & Field Resonance",
+          "description": "The window of the soul — entrainment through gaze",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E11",
+          "title": "Touch & Healing",
+          "description": "The healing power of conscious touch",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E12",
+          "title": "Cold Exposure Protocols",
+          "description": "Ice baths, cold showers, and frequency resilience",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E13",
+          "title": "Heat & Sauna Therapy",
+          "description": "Infrared, traditional sauna, and detox frequency",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E14",
+          "title": "Sleep as Frequency Work",
+          "description": "The night as a healing protocol",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E15",
+          "title": "Sexual Energy & Transmutation",
+          "description": "The most potent frequency available to you",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E16",
+          "title": "Tantric Principles",
+          "description": "Sacred sexuality as frequency practice",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E17",
+          "title": "Mudras & Gestures",
+          "description": "Hand positions as frequency circuits",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E18",
+          "title": "Dance & Ceremony",
+          "description": "Moving the body as sacred practice",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E19",
+          "title": "Trauma Release Exercises",
+          "description": "TRE and the body's natural tremor response",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E20",
+          "title": "Sound Bath Self-Practice",
+          "description": "Creating your own sonic healing environment",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E21",
+          "title": "Advanced Somatic Work",
+          "description": "Rolfing, craniosacral, advanced body work",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E22",
+          "title": "Body as Antenna",
+          "description": "Optimizing the human receiver-transmitter",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E23",
+          "title": "Merkaba Body Activation",
+          "description": "Activating the light body through embodiment",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E24",
+          "title": "Embodied Dragon",
+          "description": "Dragon easter egg — the final embodiment",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "E25",
+          "title": "Integration — You Are Complete",
+          "description": "The complete embodied frequency practitioner",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "AS",
+      "number": "10A",
+      "title": "Astrocartography",
+      "folder": "10-celestial/astrocartography",
+      "color": "#1a5276",
+      "totalPlanned": 10,
+      "lessons": [
+        {
+          "id": "AS1",
+          "title": "Astrocartography — Lesson 1",
+          "description": "Astrocartography module lesson 1",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "AS2",
+          "title": "Astrocartography — Lesson 2",
+          "description": "Astrocartography module lesson 2",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "AS3",
+          "title": "Astrocartography — Lesson 3",
+          "description": "Astrocartography module lesson 3",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "AS4",
+          "title": "Astrocartography — Lesson 4",
+          "description": "Astrocartography module lesson 4",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "AS5",
+          "title": "Astrocartography — Lesson 5",
+          "description": "Astrocartography module lesson 5",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "AS6",
+          "title": "Astrocartography — Lesson 6",
+          "description": "Astrocartography module lesson 6",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "AS7",
+          "title": "Astrocartography — Lesson 7",
+          "description": "Astrocartography module lesson 7",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "AS8",
+          "title": "Astrocartography — Lesson 8",
+          "description": "Astrocartography module lesson 8",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "AS9",
+          "title": "Astrocartography — Lesson 9",
+          "description": "Astrocartography module lesson 9",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "AS10",
+          "title": "Astrocartography — Lesson 10",
+          "description": "Astrocartography module lesson 10",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "CEL",
+      "number": "10B",
+      "title": "Celestial Mechanics",
+      "folder": "10-celestial/mechanics",
+      "color": "#1a5276",
+      "totalPlanned": 10,
+      "lessons": [
+        {
+          "id": "CEL1",
+          "title": "Celestial Mechanics — Lesson 1",
+          "description": "Celestial Mechanics module lesson 1",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CEL2",
+          "title": "Celestial Mechanics — Lesson 2",
+          "description": "Celestial Mechanics module lesson 2",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CEL3",
+          "title": "Celestial Mechanics — Lesson 3",
+          "description": "Celestial Mechanics module lesson 3",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CEL4",
+          "title": "Celestial Mechanics — Lesson 4",
+          "description": "Celestial Mechanics module lesson 4",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CEL5",
+          "title": "Celestial Mechanics — Lesson 5",
+          "description": "Celestial Mechanics module lesson 5",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CEL6",
+          "title": "Celestial Mechanics — Lesson 6",
+          "description": "Celestial Mechanics module lesson 6",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CEL7",
+          "title": "Celestial Mechanics — Lesson 7",
+          "description": "Celestial Mechanics module lesson 7",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CEL8",
+          "title": "Celestial Mechanics — Lesson 8",
+          "description": "Celestial Mechanics module lesson 8",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CEL9",
+          "title": "Celestial Mechanics — Lesson 9",
+          "description": "Celestial Mechanics module lesson 9",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CEL10",
+          "title": "Celestial Mechanics — Lesson 10",
+          "description": "Celestial Mechanics module lesson 10",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "CHA",
+      "number": "10C",
+      "title": "Chinese Astrology",
+      "folder": "10-celestial/chinese-astrology",
+      "color": "#1a5276",
+      "totalPlanned": 10,
+      "lessons": [
+        {
+          "id": "CHA1",
+          "title": "Chinese Astrology — Lesson 1",
+          "description": "Chinese Astrology module lesson 1",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CHA2",
+          "title": "Chinese Astrology — Lesson 2",
+          "description": "Chinese Astrology module lesson 2",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CHA3",
+          "title": "Chinese Astrology — Lesson 3",
+          "description": "Chinese Astrology module lesson 3",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CHA4",
+          "title": "Chinese Astrology — Lesson 4",
+          "description": "Chinese Astrology module lesson 4",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CHA5",
+          "title": "Chinese Astrology — Lesson 5",
+          "description": "Chinese Astrology module lesson 5",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CHA6",
+          "title": "Chinese Astrology — Lesson 6",
+          "description": "Chinese Astrology module lesson 6",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CHA7",
+          "title": "Chinese Astrology — Lesson 7",
+          "description": "Chinese Astrology module lesson 7",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CHA8",
+          "title": "Chinese Astrology — Lesson 8",
+          "description": "Chinese Astrology module lesson 8",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CHA9",
+          "title": "Chinese Astrology — Lesson 9",
+          "description": "Chinese Astrology module lesson 9",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "CHA10",
+          "title": "Chinese Astrology — Lesson 10",
+          "description": "Chinese Astrology module lesson 10",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "VJ",
+      "number": "10D",
+      "title": "Vedic Jyotish",
+      "folder": "10-celestial/vedic-jyotish",
+      "color": "#1a5276",
+      "totalPlanned": 10,
+      "lessons": [
+        {
+          "id": "VJ1",
+          "title": "Vedic Jyotish — Lesson 1",
+          "description": "Vedic Jyotish module lesson 1",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "VJ2",
+          "title": "Vedic Jyotish — Lesson 2",
+          "description": "Vedic Jyotish module lesson 2",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "VJ3",
+          "title": "Vedic Jyotish — Lesson 3",
+          "description": "Vedic Jyotish module lesson 3",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "VJ4",
+          "title": "Vedic Jyotish — Lesson 4",
+          "description": "Vedic Jyotish module lesson 4",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "VJ5",
+          "title": "Vedic Jyotish — Lesson 5",
+          "description": "Vedic Jyotish module lesson 5",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "VJ6",
+          "title": "Vedic Jyotish — Lesson 6",
+          "description": "Vedic Jyotish module lesson 6",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "VJ7",
+          "title": "Vedic Jyotish — Lesson 7",
+          "description": "Vedic Jyotish module lesson 7",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "VJ8",
+          "title": "Vedic Jyotish — Lesson 8",
+          "description": "Vedic Jyotish module lesson 8",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "VJ9",
+          "title": "Vedic Jyotish — Lesson 9",
+          "description": "Vedic Jyotish module lesson 9",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "VJ10",
+          "title": "Vedic Jyotish — Lesson 10",
+          "description": "Vedic Jyotish module lesson 10",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "WA",
+      "number": "10E",
+      "title": "Western Astrology",
+      "folder": "10-celestial/western-astrology",
+      "color": "#1a5276",
+      "totalPlanned": 10,
+      "lessons": [
+        {
+          "id": "WA1",
+          "title": "Western Astrology — Lesson 1",
+          "description": "Western Astrology module lesson 1",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "WA2",
+          "title": "Western Astrology — Lesson 2",
+          "description": "Western Astrology module lesson 2",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "WA3",
+          "title": "Western Astrology — Lesson 3",
+          "description": "Western Astrology module lesson 3",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "WA4",
+          "title": "Western Astrology — Lesson 4",
+          "description": "Western Astrology module lesson 4",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "WA5",
+          "title": "Western Astrology — Lesson 5",
+          "description": "Western Astrology module lesson 5",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "WA6",
+          "title": "Western Astrology — Lesson 6",
+          "description": "Western Astrology module lesson 6",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "WA7",
+          "title": "Western Astrology — Lesson 7",
+          "description": "Western Astrology module lesson 7",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "WA8",
+          "title": "Western Astrology — Lesson 8",
+          "description": "Western Astrology module lesson 8",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "WA9",
+          "title": "Western Astrology — Lesson 9",
+          "description": "Western Astrology module lesson 9",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "WA10",
+          "title": "Western Astrology — Lesson 10",
+          "description": "Western Astrology module lesson 10",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "MS",
+      "number": "11",
+      "title": "Meditations & Soundscapes",
+      "folder": "11-meditations",
+      "color": "#5d6d7e",
+      "totalPlanned": 20,
+      "lessons": [
+        {
+          "id": "MS1",
+          "title": "Creating Sacred Space",
+          "description": "The foundational ceremony — opening the field",
+          "path": "/11-meditations-and-soundscapes/creating-sacred-space/lesson-01/",
+          "status": "live"
+        },
+        {
+          "id": "MS2",
+          "title": "Breathwork Preparation",
+          "description": "Grounding, Birthing, and Holotropic breath — video exists",
+          "path": "/11-meditations-and-soundscapes/breathwork/lesson-1/",
+          "status": "live"
+        },
+        {
+          "id": "MS3",
+          "title": "Dropping Into the Heart",
+          "description": "A guided heart-field activation meditation",
+          "path": "/11-meditations-and-soundscapes/dropping%20into%20the%20heart/",
+          "status": "live"
+        },
+        {
+          "id": "MS4",
+          "title": "Schumann Resonance Meditation",
+          "description": "Entraining with the Earth's heartbeat — 7.83Hz",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MS5",
+          "title": "432Hz Immersion",
+          "description": "Deep immersion in the natural frequency of creation",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MS6",
+          "title": "528Hz DNA Healing",
+          "description": "The frequency of love and DNA repair",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MS7",
+          "title": "Dragon Frequency Activation",
+          "description": "Dragon easter egg — the Dragon's soundscape",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MS8",
+          "title": "Ancestral Sound Journey",
+          "description": "Reconnecting with lineage through sound",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MS9",
+          "title": "Crystal Bowl Attunement",
+          "description": "Working with crystal singing bowls",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MS10",
+          "title": "Handpan Ceremony Recording",
+          "description": "Sacred ceremony through the handpan",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MS19",
+          "title": "Water Blessing Ceremony",
+          "description": "Blessing and structuring water through sound",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "MS20",
+          "title": "Integration — Living Sound",
+          "description": "Sound as the foundation of daily frequency practice",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "R",
+      "number": "12",
+      "title": "Realms of Being",
+      "folder": "12-realms",
+      "color": "#7f8c8d",
+      "totalPlanned": 24,
+      "lessons": [
+        {
+          "id": "R1",
+          "title": "Realms of Being — Lesson 1",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 1",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R2",
+          "title": "Realms of Being — Lesson 2",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 2",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R3",
+          "title": "Realms of Being — Lesson 3",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 3",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R4",
+          "title": "Realms of Being — Lesson 4",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 4",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R5",
+          "title": "Realms of Being — Lesson 5",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 5",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R6",
+          "title": "Realms of Being — Lesson 6",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 6",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R7",
+          "title": "Realms of Being — Lesson 7",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 7",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R8",
+          "title": "Realms of Being — Lesson 8",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 8",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R9",
+          "title": "Realms of Being — Lesson 9",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 9",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R10",
+          "title": "Realms of Being — Lesson 10",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 10",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R11",
+          "title": "Realms of Being — Lesson 11",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 11",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R12",
+          "title": "Realms of Being — Lesson 12",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 12",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R13",
+          "title": "Realms of Being — Lesson 13",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 13",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R14",
+          "title": "Realms of Being — Lesson 14",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 14",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R15",
+          "title": "Realms of Being — Lesson 15",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 15",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R16",
+          "title": "Realms of Being — Lesson 16",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 16",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R17",
+          "title": "Realms of Being — Lesson 17",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 17",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R18",
+          "title": "Realms of Being — Lesson 18",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 18",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R19",
+          "title": "Realms of Being — Lesson 19",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 19",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R20",
+          "title": "Realms of Being — Lesson 20",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 20",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R21",
+          "title": "Realms of Being — Lesson 21",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 21",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R22",
+          "title": "Realms of Being — Lesson 22",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 22",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R23",
+          "title": "Realms of Being — Lesson 23",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 23",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "R24",
+          "title": "Realms of Being — Lesson 24",
+          "description": "Interdimensional realms, spirit worlds, realms mapping — lesson 24",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "L",
+      "number": "13",
+      "title": "The Seven Gates — Inanna's Descent",
+      "folder": "13-seven-gates",
+      "color": "#922b21",
+      "totalPlanned": 83,
+      "lessons": [
+        {
+          "id": "L_GATE1",
+          "title": "Gate 1 — Crown",
+          "description": "The first gate of Inanna's descent — the crown surrendered",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "L_GATE2",
+          "title": "Gate 2 — Third Eye",
+          "description": "The second gate — inner vision released",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "L_GATE3",
+          "title": "Gate 3 — Throat",
+          "description": "The third gate — voice and will surrendered",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "L_GATE4",
+          "title": "Gate 4 — Heart",
+          "description": "Dragon easter egg — the Dragon guardian of the heart gate",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "L_GATE5",
+          "title": "Gate 5 — Solar Plexus",
+          "description": "Dragon easter egg — the Dragon of power and will",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "L_GATE6",
+          "title": "Gate 6 — Sacral",
+          "description": "The sixth gate — creative life force surrendered",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "L_GATE7",
+          "title": "Gate 7 — Root",
+          "description": "Dragon easter egg — the Dragon guardian of the underworld gate",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "DL",
+      "number": "14",
+      "title": "The Dragon's Lair",
+      "folder": "14-dragons-lair",
+      "color": "#922b21",
+      "totalPlanned": 10,
+      "lessons": [
+        {
+          "id": "DL1",
+          "title": "Dragon's Lair Entry",
+          "description": "The threshold — for those who have collected the fragments",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DL2",
+          "title": "Dragon Lore Fragments",
+          "description": "The assembled mythology — the Dragon's true story",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "UM1",
+          "title": "Late Night Resonance — D Hijaz",
+          "description": "Unreleased handpan music — video exists",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "UM2",
+          "title": "Late Night Resonance — D Kurd",
+          "description": "Unreleased handpan music — video exists",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "UM3",
+          "title": "Late Night Resonance — E Amara",
+          "description": "Unreleased handpan music — video exists",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "FF",
+      "number": "15",
+      "title": "The Frequency Forge",
+      "folder": "15-frequency-forge",
+      "color": "#ca6f1e",
+      "totalPlanned": 31,
+      "lessons": [
+        {
+          "id": "FF1",
+          "title": "Welcome to the Forge",
+          "description": "The Frequency Forge — your workshop, your mission",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S1_1",
+          "title": "Tools & Materials — Overview",
+          "description": "Everything you need to start building",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S1_2",
+          "title": "Sourcing & Preparing Materials",
+          "description": "Finding quality materials for Frequency Charged builds",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S1_3",
+          "title": "Sacred Tool Care",
+          "description": "Maintaining the frequency integrity of your tools",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S1_4",
+          "title": "Safety & Workspace Setup",
+          "description": "Creating a safe and sacred building environment",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S1_5",
+          "title": "The Builder's Mindset",
+          "description": "Approaching construction as ceremony",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S2_1",
+          "title": "Tensor Ring Mastery — Introduction",
+          "description": "What tensor rings are and why they work",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S2_2",
+          "title": "Measuring & Cutting Sacred Lengths",
+          "description": "The cubit system and sacred measurement",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S2_3",
+          "title": "Forming and Soldering Tensor Rings",
+          "description": "Building perfect rings every time",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S2_4",
+          "title": "Ring Geometry — Squares, Triangles & Pentagons",
+          "description": "Sacred geometry in ring form",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S2_5",
+          "title": "Stacking & Combining Rings",
+          "description": "Multi-ring field generation",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S2_6",
+          "title": "Tensor Ring Applications",
+          "description": "Where to use your rings for maximum effect",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S3_1",
+          "title": "Orgonite Builds — Introduction",
+          "description": "Your first orgonite piece — step by step",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S3_2",
+          "title": "The Tower Buster",
+          "description": "The essential orgonite build for space clearing",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S3_3",
+          "title": "The HHG — Holy Hand Grenade",
+          "description": "The five-sided pyramid orgonite device",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S3_4",
+          "title": "Charging Water with Orgonite",
+          "description": "Creating structured water devices",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S3_5",
+          "title": "Advanced Orgonite Forms",
+          "description": "Torus, dodecahedron, and custom sacred geometry forms",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S4_1",
+          "title": "Frequency Generators — Introduction",
+          "description": "Active frequency generation in your devices",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S4_2",
+          "title": "Coil Winding — Bifilar, Scalar & Sacred",
+          "description": "The coils that generate field",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S4_3",
+          "title": "The Succor Punch Crystal",
+          "description": "The pulsed crystal — your first generator",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S4_4",
+          "title": "Adding Frequencies — Rife, Solfeggio & More",
+          "description": "Programming specific frequencies",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S4_5",
+          "title": "Testing Your Generator",
+          "description": "Validating your device's field output",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S5_1",
+          "title": "Advanced Devices — The Aqua Optio",
+          "description": "Water optimization technology",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S5_2",
+          "title": "The Tensor Ankh",
+          "description": "The Egyptian key as a frequency device",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S5_3",
+          "title": "The Charging Plate",
+          "description": "Flat-field charging technology",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S5_4",
+          "title": "The Space Harmonizer",
+          "description": "Room-scale field generation",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S5_5",
+          "title": "The Vehicle Optimizer",
+          "description": "Frequency technology for your car",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S6_1",
+          "title": "The Cosmic Cake — Introduction",
+          "description": "The flagship build — overview and ingredients",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S6_2",
+          "title": "The Cosmic Cake — Build Day 1",
+          "description": "Foundation layers — the core of the cake",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S6_3",
+          "title": "The Cosmic Cake — Build Day 2",
+          "description": "Upper layers — the completion",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "FF_S6_4",
+          "title": "The Cosmic Cake — Activation Ceremony",
+          "description": "Bringing the Cake to life",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "BA",
+      "number": "16",
+      "title": "BioAlchemy — The Living Temple",
+      "folder": "16-bioalchemy",
+      "color": "#1e8449",
+      "totalPlanned": 20,
+      "lessons": [
+        {
+          "id": "BA1",
+          "title": "Sacred Secretions",
+          "description": "The oil that anoints — the body's sacred chemistry",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BA2",
+          "title": "Nutrition as Frequency",
+          "description": "Food as frequency medicine — the living diet",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BA3",
+          "title": "Fasting Protocols",
+          "description": "Intermittent, extended, and ceremonial fasting",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BA4",
+          "title": "Urine Therapy — Shivambu",
+          "description": "The ancient practice of self-healing through urine",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BA5",
+          "title": "Parasite Cleanse Protocol",
+          "description": "Clearing the body's hidden frequency disruptors",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BA6",
+          "title": "Colloidal Silver & Gold",
+          "description": "The noble metal medicines",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BA7",
+          "title": "Ayurvedic Nasya Oil",
+          "description": "Nasal oil — the ancient brain and sinus protocol",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BA8",
+          "title": "Yoga Foundations",
+          "description": "The complete eight-limb path",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BA9",
+          "title": "Advanced Yoga Sequences",
+          "description": "Kundalini, Ashtanga, and frequency-specific sequences",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BA10",
+          "title": "Fascia Manipulation",
+          "description": "Releasing the crystalline connective tissue",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BA11",
+          "title": "Muscle & Energy Work",
+          "description": "Building and sustaining the electric body",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BA12",
+          "title": "Light Workouts & Healing Movement",
+          "description": "The minimum effective dose for frequency health",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BA13",
+          "title": "Sun Gazing & Light Therapy",
+          "description": "Photonic nourishment — the original light therapy",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BA14",
+          "title": "Breathwork for Detox",
+          "description": "Using breath to cleanse the frequency field",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BA15",
+          "title": "Water as Medicine",
+          "description": "Structured water, hydrogen water, and sacred hydration",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BA16",
+          "title": "Herbal Medicine Basics",
+          "description": "Building your personal healing apothecary",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BA17",
+          "title": "Mushroom Medicine",
+          "description": "Lion's mane, reishi, psilocybin — the fungi kingdom",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BA18",
+          "title": "Hemp & Cannabinoid Science",
+          "description": "CBD, CBG, and the endocannabinoid system",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BA19",
+          "title": "Advanced BioAlchemy",
+          "description": "Combining modalities for maximum frequency health",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "BA20",
+          "title": "Integration — The Living Temple",
+          "description": "You are the most sophisticated frequency device",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "LS",
+      "number": "17",
+      "title": "Live Sessions & Ceremonies",
+      "folder": "17-live-sessions",
+      "color": "#5d6d7e",
+      "totalPlanned": 10,
+      "lessons": [
+        {
+          "id": "LS1",
+          "title": "Tribal Journey of Remembrance",
+          "description": "The inaugural ceremony — live recording",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "code": "WS",
+      "number": "18",
+      "title": "Workshops & Q&A",
+      "folder": "18-workshops",
+      "color": "#5d6d7e",
+      "totalPlanned": 10,
+      "lessons": []
+    },
+    {
+      "code": "DVA",
+      "number": "SA1",
+      "title": "Dragon Voice Activation",
+      "folder": "standalone/dragon-voice-activation",
+      "color": "#922b21",
+      "totalPlanned": 11,
+      "lessons": [
+        {
+          "id": "DVA_P1_1",
+          "title": "Grounding Breath",
+          "description": "The first pillar — grounding breathwork",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DVA_P1_2",
+          "title": "Birthing Breath",
+          "description": "Opening the creative channel through breath",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DVA_P1_3",
+          "title": "Holotropic Breath",
+          "description": "The three-part breath for expanded states",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DVA_P2_1",
+          "title": "Ritual — Opening the Space",
+          "description": "Creating the ceremonial container",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DVA_P2_2",
+          "title": "Ritual — The Dragon Invocation",
+          "description": "Calling the Dragon with precision and reverence",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DVA_P2_3",
+          "title": "Ritual — Closing and Integration",
+          "description": "Sealing the ceremony",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DVA_P3_1",
+          "title": "Incantation — The Power of Spoken Word",
+          "description": "Words as frequency spells",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DVA_P3_2",
+          "title": "The Dragon Incantation",
+          "description": "The canonical five-line transmission",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DVA_P3_3",
+          "title": "Incantation Practice & Refinement",
+          "description": "Mastering the Dragon's words",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DVA_P4_1",
+          "title": "Vocal Tone — Finding Your Dragon Voice",
+          "description": "The resonant frequency of your voice",
+          "path": "",
+          "status": "coming"
+        },
+        {
+          "id": "DVA_P4_2",
+          "title": "Vocal Tone — Advanced Activation",
+          "description": "Full Dragon Voice integration",
+          "path": "",
+          "status": "coming"
+        }
+      ]
+    }
+  ]
+}

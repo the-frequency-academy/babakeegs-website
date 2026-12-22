@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N14: Numerology & Your Purpose — The Frequency Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1a3a;--accent:#c9a84c;--accent2:#dfc472;
+  --text:#f0ede6;--dim:rgba(240,237,230,0.60);
+  --card:rgba(0,0,0,0.28);--border:rgba(201,168,76,0.14);--glow:rgba(201,168,76,0.20);
+  --r:12px;--rl:18px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);background-image:radial-gradient(ellipse at 15% 10%,rgba(201,168,76,0.09) 0%,transparent 55%),radial-gradient(ellipse at 85% 90%,rgba(13,26,58,0.8) 0%,transparent 50%);color:var(--text);font-family:'Raleway',sans-serif;font-weight:400;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(1px 1px at 8% 12%,rgba(255,255,255,.65) 0%,transparent 100%),radial-gradient(1px 1px at 23% 39%,rgba(255,255,255,.45) 0%,transparent 100%),radial-gradient(1px 1px at 45% 7%,rgba(255,255,255,.7) 0%,transparent 100%),radial-gradient(1px 1px at 67% 26%,rgba(255,255,255,.5) 0%,transparent 100%),radial-gradient(1px 1px at 82% 15%,rgba(255,255,255,.6) 0%,transparent 100%),radial-gradient(1.5px 1.5px at 35% 64%,rgba(201,168,76,.38) 0%,transparent 100%),radial-gradient(1.5px 1.5px at 87% 37%,rgba(201,168,76,.26) 0%,transparent 100%)}
+#prog-wrap{position:fixed;top:0;left:0;right:0;z-index:200;height:3px;background:rgba(5,10,28,.9)}
+#prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s ease;box-shadow:0 0 10px var(--glow)}
+.top-nav{position:fixed;top:3px;left:0;right:0;z-index:199;display:flex;align-items:center;justify-content:space-between;padding:13px 32px;background:rgba(8,14,42,.93);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,168,76,.1)}
+.nav-brand{font-family:'Cinzel',serif;font-size:10px;letter-spacing:4px;color:var(--accent);opacity:.8}
+.nav-crumb{font-size:10px;color:var(--dim);letter-spacing:2px}
+.nav-xp{font-family:'Cinzel',serif;font-size:11px;color:var(--accent);letter-spacing:2px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);border-radius:20px;padding:4px 14px}
+main{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:88px 24px 140px}
+.ls{margin-bottom:68px;opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.ls.visible{opacity:1;transform:translateY(0)}
+.hero{text-align:center;padding:76px 0 56px}
+.hero-eye{font-family:'Cinzel',serif;font-size:10px;letter-spacing:5px;color:var(--accent);opacity:.6;margin-bottom:18px}
+.hero-code{font-family:'Cinzel',serif;font-size:88px;font-weight:900;line-height:1;color:transparent;background:linear-gradient(145deg,var(--accent2) 0%,var(--accent) 55%,rgba(201,168,76,.3) 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 40px rgba(201,168,76,.2));margin-bottom:10px}
+.hero-title{font-family:'Cinzel',serif;font-size:24px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--text);margin-bottom:8px}
+.hero-sub{font-size:15px;font-weight:300;font-style:italic;color:var(--dim);letter-spacing:2px;margin-bottom:36px}
+.hero-rule{width:180px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);margin:0 auto 36px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,.09);border:1px solid rgba(201,168,76,.22);border-radius:30px;padding:7px 22px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:var(--accent)}
+.sh{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.sh-tag{font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:var(--accent);opacity:.6;white-space:nowrap}
+.sh-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--glow),transparent)}
+.st{font-family:'Cinzel',serif;font-size:19px;font-weight:700;color:var(--text);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+.tx{background:linear-gradient(135deg,rgba(0,0,0,.36),rgba(201,168,76,.04));border:1px solid rgba(201,168,76,.18);border-left:3px solid var(--accent);border-radius:var(--r);padding:38px 44px;position:relative;overflow:hidden}
+.tx::after{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(201,168,76,.05) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+.tx-lbl{font-family:'Cinzel',serif;font-size:9px;letter-spacing:5px;color:var(--accent);opacity:.6;margin-bottom:18px}
+.tx p{font-size:16px;line-height:1.95;color:rgba(240,237,230,.78);font-style:italic;font-weight:300}
+.tx p+p{margin-top:14px}
+.tx strong{color:var(--accent2);font-style:normal;font-weight:600}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px 34px;margin-bottom:18px}
+.card p{font-size:15px;line-height:1.9;color:var(--text);margin-bottom:14px}
+.card p:last-child{margin-bottom:0}
+.callout{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.25);border-radius:var(--r);padding:24px 32px;margin:22px 0;text-align:center}
+.callout p{font-family:'Cinzel',serif;font-size:14px;line-height:1.8;color:var(--accent2);letter-spacing:.5px}
+.defs-t{width:100%;border-collapse:separate;border-spacing:0;border-radius:var(--r);overflow:hidden;margin:18px 0}
+.defs-t th{background:rgba(201,168,76,.12);font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--accent);padding:12px 18px;text-align:left;border-right:1px solid rgba(201,168,76,.1);border-bottom:1px solid rgba(201,168,76,.12)}
+.defs-t th:last-child{border-right:none}
+.defs-t td{background:rgba(0,0,0,.2);padding:13px 18px;font-size:13px;color:var(--text);border-right:1px solid rgba(255,255,255,.04);border-top:1px solid rgba(255,255,255,.04);line-height:1.65}
+.defs-t td:last-child{border-right:none}
+.defs-t td:first-child{color:var(--accent);font-style:italic;font-weight:500;white-space:nowrap}
+
+/* ── PURPOSE THEMES ── */
+.purpose-grid{display:flex;flex-direction:column;gap:12px;margin:20px 0}
+.pt-card{border-radius:var(--r);border:1px solid rgba(201,168,76,.1);background:var(--card);cursor:pointer;transition:all .25s;overflow:hidden}
+.pt-card:hover,.pt-card.open{border-color:rgba(201,168,76,.35);background:rgba(0,0,0,.36)}
+.pt-hd{display:flex;align-items:stretch;min-height:60px}
+.pt-num{min-width:60px;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:28px;font-weight:900;color:transparent;background:linear-gradient(135deg,var(--accent2),var(--accent));-webkit-background-clip:text;background-clip:text;border-right:1px solid rgba(201,168,76,.1);flex-shrink:0}
+.pt-mid{padding:14px 18px;flex:1;background:rgba(0,0,0,.18)}
+.pt-arch{font-family:'Cinzel',serif;font-size:12px;color:var(--accent);letter-spacing:1px;margin-bottom:3px}
+.pt-snap{font-size:12px;color:var(--dim);line-height:1.5}
+.pt-arr{display:flex;align-items:center;padding:0 16px;font-size:16px;color:var(--accent);opacity:.4;transition:transform .3s;flex-shrink:0;background:rgba(0,0,0,.18)}
+.pt-card.open .pt-arr{transform:rotate(90deg)}
+.pt-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.pt-card.open .pt-body{max-height:200px}
+.pt-content{padding:16px 20px;background:rgba(0,0,0,.18);border-top:1px solid rgba(201,168,76,.07);font-size:13px;color:var(--dim);line-height:1.8}
+
+/* ── PURPOSE CALCULATOR ── */
+.purpose-calc{background:rgba(5,10,28,.6);border:1px solid rgba(201,168,76,.18);border-radius:var(--rl);overflow:hidden;margin:24px 0}
+.calc-hd{background:rgba(201,168,76,.07);border-bottom:1px solid rgba(201,168,76,.12);padding:16px 26px}
+.calc-hd-title{font-family:'Cinzel',serif;font-size:13px;letter-spacing:3px;color:var(--accent)}
+.calc-body{padding:28px}
+.calc-row{margin-bottom:18px}
+.calc-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.calc-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:18px}
+.cf-label{display:block;font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;color:var(--accent);opacity:.7;margin-bottom:6px}
+.cf-input{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.12);border-radius:8px;padding:10px 14px;color:var(--text);font-family:'Raleway',sans-serif;font-size:14px;outline:none;transition:border-color .2s}
+.cf-input:focus{border-color:rgba(201,168,76,.4)}
+.cf-input[type=number]{-moz-appearance:textfield}
+.cf-input[type=number]::-webkit-inner-spin-button,.cf-input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
+.calc-btn{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:30px;padding:14px 32px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;color:#0a1025;font-weight:700;cursor:pointer;transition:all .3s;text-transform:uppercase}
+.calc-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,168,76,.25)}
+.purpose-result{display:none;margin-top:24px;animation:fadeUp .4s ease}
+.purpose-result.show{display:block}
+/* Core 3 numbers */
+.core3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.c3-card{background:rgba(0,0,0,.3);border:1px solid rgba(201,168,76,.12);border-radius:var(--r);padding:18px;text-align:center}
+.c3-lbl{font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;color:var(--accent);opacity:.65;margin-bottom:6px}
+.c3-val{font-family:'Cinzel',serif;font-size:32px;color:var(--accent2);line-height:1;margin-bottom:4px}
+.c3-role{font-size:11px;color:var(--dim)}
+/* Purpose statement display */
+.purpose-statement-box{background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.2);border-radius:var(--r);padding:24px 28px;margin-bottom:16px}
+.ps-lbl{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--accent);margin-bottom:14px}
+.ps-layer{font-size:14px;color:var(--dim);line-height:1.9;margin-bottom:8px;padding-left:16px;border-left:2px solid rgba(201,168,76,.25)}
+.ps-layer:last-child{margin-bottom:0}
+.ps-layer strong{color:var(--accent2)}
+.ps-full{margin-top:18px;padding-top:18px;border-top:1px solid rgba(201,168,76,.12)}
+.ps-full-lbl{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--accent);margin-bottom:10px}
+.ps-full-text{font-size:15px;color:var(--text);line-height:1.85;font-style:italic}
+/* Karmic lessons */
+.karmic-panel{background:rgba(0,0,0,.22);border:1px solid rgba(201,168,76,.1);border-radius:var(--r);padding:20px 24px}
+.karmic-lbl{font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:var(--accent);margin-bottom:12px}
+.karmic-none{font-size:13px;color:var(--dim);font-style:italic}
+.karmic-list{display:flex;flex-direction:column;gap:10px}
+.karmic-item{background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.1);border-radius:8px;padding:12px 16px}
+.karmic-num{font-family:'Cinzel',serif;font-size:16px;color:var(--accent);margin-bottom:4px}
+.karmic-desc{font-size:13px;color:var(--dim);line-height:1.65}
+
+/* ── QUIZ ── */
+.quiz-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px 26px;margin-bottom:14px;transition:border-color .3s}
+.quiz-item.correct{border-color:rgba(90,184,122,.45);background:rgba(90,184,122,.06)}
+.quiz-item.wrong{border-color:rgba(200,80,80,.4);background:rgba(200,80,80,.05)}
+.quiz-q{font-size:14px;line-height:1.7;color:var(--text);margin-bottom:14px}
+.quiz-opts{display:flex;flex-direction:column;gap:8px}
+.quiz-opt{background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:11px 16px;font-size:13px;color:var(--dim);cursor:pointer;transition:all .2s;text-align:left}
+.quiz-opt:hover{border-color:rgba(201,168,76,.25);color:var(--text);background:rgba(201,168,76,.07)}
+.quiz-opt.ok{border-color:rgba(90,184,122,.5);background:rgba(90,184,122,.1);color:#6fda9a}
+.quiz-opt.no{border-color:rgba(200,80,80,.5);background:rgba(200,80,80,.08);color:#e07070}
+.quiz-opt.show-ok{border-color:rgba(90,184,122,.35);color:#6fda9a}
+.quiz-fb{margin-top:12px;font-size:13px;line-height:1.6;padding:10px 14px;border-radius:8px;display:none}
+.quiz-fb.show{display:block}
+.quiz-fb.correct{background:rgba(90,184,122,.08);color:#6fda9a}
+.quiz-fb.wrong{background:rgba(200,80,80,.06);color:#e07070}
+.quiz-score{text-align:center;font-family:'Cinzel',serif;font-size:14px;letter-spacing:2px;color:var(--accent);padding:20px;display:none}
+.quiz-score.show{display:block}
+
+/* ── ACCORDION ── */
+.acc-item{margin-bottom:10px;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.acc-hd{width:100%;background:var(--card);border:none;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left;transition:background .2s}
+.acc-hd:hover{background:rgba(0,0,0,.38)}
+.acc-ht{font-family:'Cinzel',serif;font-size:13px;color:var(--text);letter-spacing:1px}
+.acc-ic{font-size:18px;color:var(--accent);transition:transform .3s;flex-shrink:0}
+.acc-item.open .acc-ic{transform:rotate(45deg)}
+.acc-bd{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.acc-item.open .acc-bd{max-height:600px}
+.acc-ct{padding:20px 22px;font-size:13px;line-height:1.85;color:var(--dim);border-top:1px solid rgba(255,255,255,.04)}
+.acc-ct strong{color:var(--accent2)}
+
+/* ── REFLECTION ── */
+.ref-q{font-family:'Cinzel',serif;font-size:14px;color:var(--accent2);line-height:1.75;margin-bottom:14px;letter-spacing:.5px}
+.ref-ta{width:100%;background:rgba(0,0,0,.25);border:1px solid rgba(201,168,76,.12);border-radius:var(--r);padding:18px 22px;color:var(--text);font-family:'Raleway',sans-serif;font-size:14px;line-height:1.85;resize:vertical;min-height:110px;outline:none;transition:border-color .25s;margin-bottom:26px}
+.ref-ta:focus{border-color:rgba(201,168,76,.3);background:rgba(0,0,0,.32)}
+.ref-ta::placeholder{color:rgba(240,237,230,.2)}
+
+/* ── PRACTICE ── */
+.prac-step{display:flex;gap:20px;padding:18px 0;border-bottom:1px solid rgba(201,168,76,.07)}
+.prac-step:last-child{border-bottom:none}
+.prac-n{font-family:'Cinzel',serif;font-size:28px;font-weight:900;color:var(--accent);opacity:.3;flex-shrink:0;line-height:1.1;width:36px}
+.prac-content strong{display:block;font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--text);margin-bottom:7px}
+.prac-content p{font-size:14px;color:var(--dim);line-height:1.8;margin:0}
+
+/* ── RESOURCES ── */
+.res-list{display:flex;flex-direction:column;gap:10px}
+.res-item{display:flex;align-items:flex-start;gap:14px;padding:14px 18px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);transition:border-color .2s}
+.res-item:hover{border-color:rgba(201,168,76,.28)}
+.res-icon{color:var(--accent);font-size:1rem;flex-shrink:0;margin-top:2px}
+.res-info strong{display:block;font-size:14px;color:var(--text);margin-bottom:3px}
+.res-info span{font-size:12px;color:var(--dim)}
+
+/* ── NAV / WORKSHOP / COMP ── */
+.nav-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.nav-card{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,rgba(0,0,0,.4),rgba(201,168,76,.05));border:1px solid rgba(201,168,76,.2);border-radius:var(--rl);padding:22px 26px;cursor:pointer;transition:all .3s;text-decoration:none}
+.nav-card:hover{border-color:rgba(201,168,76,.4);transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.nav-card.prev{flex-direction:row-reverse}
+.nav-lbl{font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:var(--accent);opacity:.65;margin-bottom:6px}
+.nav-title{font-family:'Cinzel',serif;font-size:15px;color:var(--text);letter-spacing:1px}
+.nav-arr{font-size:26px;color:var(--accent);opacity:.5;flex-shrink:0}
+.ws{background:rgba(0,0,0,.3);border:1px dashed rgba(201,168,76,.2);border-radius:var(--rl);padding:40px;text-align:center}
+.ws-ic{font-size:34px;margin-bottom:14px;opacity:.45}
+.ws-t{font-family:'Cinzel',serif;font-size:14px;letter-spacing:3px;color:var(--accent);margin-bottom:8px;opacity:.6}
+.ws-s{font-size:13px;color:var(--dim)}
+.comp-wrap{background:linear-gradient(135deg,rgba(201,168,76,.07),rgba(0,0,0,.4));border:1px solid rgba(201,168,76,.2);border-radius:var(--rl);padding:48px;text-align:center}
+.comp-t{font-family:'Cinzel',serif;font-size:15px;letter-spacing:3px;color:var(--text);margin-bottom:8px}
+.comp-s{font-size:13px;color:var(--dim);margin-bottom:28px}
+.comp-btn{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:40px;padding:17px 44px;font-family:'Cinzel',serif;font-size:12px;letter-spacing:3px;color:#0a1025;font-weight:700;cursor:pointer;transition:all .3s;text-transform:uppercase}
+.comp-btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(201,168,76,.28)}
+.comp-btn.done{background:linear-gradient(135deg,#5ab87a,#7de09a)}
+.xp-pop{display:none;font-family:'Cinzel',serif;font-size:14px;color:var(--accent);margin-top:22px;letter-spacing:2px}
+.xp-pop.show{display:block;animation:fadeUp .7s ease}
+#save-bar{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(5,10,28,.96);backdrop-filter:blur(16px);border-top:1px solid rgba(201,168,76,.12);padding:13px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.sv-status{font-size:11px;color:var(--dim);letter-spacing:1px}.sv-status span{color:var(--accent);font-family:'Cinzel',serif}
+.sv-actions{display:flex;gap:10px}
+.sv-btn{font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;padding:8px 18px;border-radius:20px;border:1px solid;cursor:pointer;transition:all .2s;text-transform:uppercase}
+.sv-btn.pri{background:rgba(201,168,76,.12);border-color:rgba(201,168,76,.3);color:var(--accent)}.sv-btn.pri:hover{background:rgba(201,168,76,.2)}
+.sv-btn.sec{background:transparent;border-color:rgba(255,255,255,.1);color:var(--dim)}.sv-btn.sec:hover{border-color:rgba(255,255,255,.2);color:var(--text)}
+#imp-file{display:none}
+.toast{position:fixed;bottom:72px;left:50%;transform:translateX(-50%) translateY(16px);background:rgba(8,14,42,.96);border:1px solid rgba(201,168,76,.28);border-radius:30px;padding:11px 26px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--accent);z-index:300;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.cf{position:fixed;top:-20px;z-index:9999;border-radius:2px;pointer-events:none;animation:fall 2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:660px){.hero-code{font-size:60px}.hero-title{font-size:17px}.core3{grid-template-columns:1fr}.calc-grid-2{grid-template-columns:1fr}.calc-grid-3{grid-template-columns:1fr}.nav-cards{grid-template-columns:1fr}.top-nav{padding:12px 16px}.nav-crumb{display:none}main{padding-left:16px;padding-right:16px}.tx{padding:26px 22px}}
+</style>
+</head>
+<body>
+<div id="prog-wrap"><div id="prog-fill"></div></div>
+<div class="top-nav">
+  <div class="nav-brand">THE FREQUENCY ACADEMY</div>
+  <div class="nav-crumb">NUMEROLOGY · N14</div>
+  <div class="nav-xp" id="xp-display">0 XP</div>
+</div>
+<div class="toast" id="toast"></div>
+<main>
+
+  <!-- HERO -->
+  <div class="ls hero visible">
+    <div class="hero-eye">Symbolic Sciences · Numerology</div>
+    <div class="hero-code">N14</div>
+    <div class="hero-title">Numerology &amp; Your Purpose</div>
+    <div class="hero-sub">Life Path, Destiny &amp; the Numbers That Point You Home</div>
+    <div class="hero-rule"></div>
+    <div class="hero-tag">⟡ ~25 Min · Soul Contract Work</div>
+  </div>
+
+  <!-- TRANSMISSION -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">TRANSMISSION</div><div class="sh-rule"></div></div>
+    <div class="tx">
+      <div class="tx-lbl">Opening Transmission · N14</div>
+      <p>There is a particular quality of tiredness that has nothing to do with sleep. It comes from spending years being competent at things that are not yours to do. From showing up, delivering, and still feeling somehow absent from your own life. <strong>That tiredness is a compass.</strong> It points away from what is not you, and toward what is.</p>
+      <p>Your purpose is not something you have to construct from scratch. It was encoded before you arrived — in the specific convergence of numbers that make up your chart. The Life Path says what you are here to do. The Expression says how you are built to do it. The Soul Urge says why, at the deepest level, you chose to come and do it at all.</p>
+      <p>This lesson does not tell you what your purpose is. It gives you the map that was already yours. <em>You have been reading it all along without the legend.</em></p>
+    </div>
+  </div>
+
+  <!-- CORE CONCEPT -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">01</div><div class="sh-rule"></div></div>
+    <div class="st">Purpose Is Not Found — It Is Remembered</div>
+    <div class="card">
+      <p>The distinction between Life Path and Life Purpose is subtle and important. Your <strong style="color:var(--accent2)">Life Path</strong> is the frequency of the journey — the characteristic way you move through the world, the themes that repeat, the gifts and challenges that define your experience. It is the way you walk.</p>
+      <p>Your <strong style="color:var(--accent2)">Life Purpose</strong> is where the path is leading. It is the specific contribution, the particular form of service, the irreplaceable thing that only someone with your exact configuration of numbers can bring to the world. The Life Path is the road. The Life Purpose is the destination it has been aiming at all along.</p>
+      <p>The purpose is not revealed in a single number. It emerges from the convergence of three: Life Path (the mission), Expression (the method), and Soul Urge (the motivation). Together, these three numbers form what this lesson calls the <em>soul contract statement</em> — the single sentence that holds the complete picture of why you are here.</p>
+    </div>
+    <div class="callout"><p>"Your purpose is not something you find.<br>It is something you remember.<br>And the numbers in your chart are the memory."</p></div>
+    <div class="card">
+      <p style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--accent);margin-bottom:14px">KEY DEFINITIONS</p>
+      <table class="defs-t">
+        <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+        <tbody>
+          <tr><td>Life Purpose</td><td>The specific contribution a soul has chosen to make in this lifetime. Derived from the convergence of Life Path, Expression, and Soul Urge numbers working in synthesis.</td></tr>
+          <tr><td>Soul Contract</td><td>The agreement the soul made before incarnating about the lessons to learn, the gifts to express, and the service to render. The full numerological chart is considered a map of this agreement.</td></tr>
+          <tr><td>Karmic Lesson</td><td>A number from 1–9 that does not appear in any letter of the full birth name. Its absence indicates a quality the soul has specifically chosen to develop in this lifetime.</td></tr>
+          <tr><td>Life Path Phases</td><td>The three major phases of a Life Path, each governed by a specific number derived from the birth month, day, and year respectively. Each phase activates a different aspect of the overall Life Path theme.</td></tr>
+          <tr><td>Purpose Statement</td><td>A single sentence synthesising the Life Path, Expression, and Soul Urge into a declaration of what the person is here to do, be, and contribute.</td></tr>
+          <tr><td>Alignment Check</td><td>A regular practice of comparing current life activities and choices against the numerological purpose map to identify where you are in flow and where you are in resistance.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LIFE PATH PURPOSE THEMES -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">02</div><div class="sh-rule"></div></div>
+    <div class="st">Life Path Purpose Themes</div>
+    <div class="card"><p>Each Life Path carries a specific purpose theme — not a job description, but a frequency of contribution the soul is here to express. These are not ceilings. They are invitations. Find yours and read it as a statement of what you are already, at your best, in the process of becoming.</p></div>
+    <div class="purpose-grid" id="purpose-grid"></div>
+  </div>
+
+  <!-- SOUL CONTRACT -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">03</div><div class="sh-rule"></div></div>
+    <div class="st">The Soul Contract — 3-Layer Purpose Statement</div>
+    <div class="card">
+      <p>Your soul contract is the convergence of three numbers. Each one adds a layer to the complete picture. Together they form a purpose statement precise enough to be immediately recognisable — and expansive enough to orient an entire lifetime.</p>
+    </div>
+    <div class="card" style="border-left:3px solid var(--accent)">
+      <p style="font-family:'Cinzel',serif;font-size:12px;color:var(--accent);margin-bottom:10px;letter-spacing:2px">LAYER 1 · LIFE PATH — THE MISSION</p>
+      <p>What you are here to do. The primary frequency of your life's contribution. This is the most visible layer — the recurring theme that shows up across every domain of your life regardless of what career or role you occupy. The Life Path doesn't change when you change jobs. It is the pattern beneath all the patterns.</p>
+    </div>
+    <div class="card" style="border-left:3px solid var(--accent)">
+      <p style="font-family:'Cinzel',serif;font-size:12px;color:var(--accent);margin-bottom:10px;letter-spacing:2px">LAYER 2 · EXPRESSION — THE METHOD</p>
+      <p>How you are built to fulfil the mission. The specific gifts, talents, and modes of engagement that are natural to you. Two people with the same Life Path can express it in completely different ways because their Expression numbers are different. Expression is not what you do — it is how you do everything, and what comes most naturally when you are at your best.</p>
+    </div>
+    <div class="card" style="border-left:3px solid var(--accent)">
+      <p style="font-family:'Cinzel',serif;font-size:12px;color:var(--accent);margin-bottom:10px;letter-spacing:2px">LAYER 3 · SOUL URGE — THE MOTIVATION</p>
+      <p>Why, at the deepest level, you are doing any of this. The Soul Urge is the heart's deepest desire — the thing that, when honoured, makes all the effort feel worth it. When the Soul Urge is not being fed, even the most successful Life Path expression can feel hollow. The Soul Urge is what makes the mission personally meaningful rather than just cosmically assigned.</p>
+    </div>
+  </div>
+
+  <!-- KARMIC LESSONS -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">04</div><div class="sh-rule"></div></div>
+    <div class="st">Karmic Lessons — The Absent Numbers</div>
+    <div class="card">
+      <p>A karmic lesson is a number from 1–9 that does not appear in any letter of your full birth name. Its absence is not a deficiency — it is a deliberate curriculum. The soul chose to arrive without the natural attunement of that number, specifically so it would have to develop that quality consciously and thoroughly in this lifetime.</p>
+      <p>Karmic lessons typically show up as the areas of life where you experience the most persistent difficulty, confusion, or resistance. They are not evidence that something is wrong with you. They are evidence that something is being intentionally developed. Looking at your karmic lessons as chosen learning rather than personal failing changes the entire relationship with those patterns.</p>
+    </div>
+    <div class="card">
+      <p style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--accent);margin-bottom:14px">KARMIC LESSON REFERENCE</p>
+      <table class="defs-t">
+        <thead><tr><th>#</th><th>Karmic Lesson to Develop</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Independence and self-assertion. Learning to trust your own judgment, take initiative, and lead from your own centre.</td></tr>
+          <tr><td>2</td><td>Cooperation, sensitivity, and relational depth. Learning to receive, to listen, and to value the intelligence of connection.</td></tr>
+          <tr><td>3</td><td>Creative expression and joy. Learning to express yourself freely, to play, and to trust the value of what you create.</td></tr>
+          <tr><td>4</td><td>Discipline, structure, and sustained effort. Learning to commit, to build systematically, and to trust the process of long-term work.</td></tr>
+          <tr><td>5</td><td>Freedom, adaptability, and sensory aliveness. Learning to embrace change, take risks, and experience the full spectrum of life.</td></tr>
+          <tr><td>6</td><td>Responsibility, love, and service. Learning to be a genuine source of care without controlling the outcomes of that care.</td></tr>
+          <tr><td>7</td><td>Inner depth, solitude, and spiritual inquiry. Learning to trust your own knowing and to value the wisdom that comes from going inward.</td></tr>
+          <tr><td>8</td><td>Power, authority, and material mastery. Learning to claim your full capacity, lead without apology, and manage material reality with confidence.</td></tr>
+          <tr><td>9</td><td>Completion, release, and universal compassion. Learning to serve the larger whole and to let go of personal attachments to outcomes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE: PURPOSE STATEMENT GENERATOR -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">INTERACTIVE</div><div class="sh-rule"></div></div>
+    <div class="st">Soul Contract Purpose Generator</div>
+    <div class="card"><p>Enter your full birth name and birthdate to generate your complete 3-layer soul contract purpose statement — mission, method, and motivation — plus your karmic lesson analysis showing which qualities your soul chose to develop in this lifetime.</p></div>
+    <div class="purpose-calc">
+      <div class="calc-hd"><div class="calc-hd-title">GENERATE YOUR SOUL CONTRACT</div></div>
+      <div class="calc-body">
+        <div class="calc-row">
+          <label class="cf-label">Full Birth Name (as on birth certificate)</label>
+          <input class="cf-input" type="text" id="c-name" placeholder="e.g. Sarah Jane Thompson">
+        </div>
+        <div class="calc-grid-3">
+          <div><label class="cf-label">Birth Day</label><input class="cf-input" type="number" id="c-day" placeholder="DD" min="1" max="31"></div>
+          <div><label class="cf-label">Birth Month</label><input class="cf-input" type="number" id="c-month" placeholder="MM" min="1" max="12"></div>
+          <div><label class="cf-label">Birth Year</label><input class="cf-input" type="number" id="c-year" placeholder="YYYY"></div>
+        </div>
+        <button class="calc-btn" onclick="runPurpose()">Generate My Soul Contract</button>
+
+        <div class="purpose-result" id="purpose-result">
+          <div class="core3" id="core3-display"></div>
+          <div class="purpose-statement-box" id="purpose-statement"></div>
+          <div class="karmic-panel" id="karmic-panel"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KNOWLEDGE CHECK -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">KNOWLEDGE CHECK</div><div class="sh-rule"></div></div>
+    <div class="st">Test Your Understanding</div>
+    <div id="quiz-wrap"></div>
+    <div class="quiz-score" id="quiz-score"></div>
+  </div>
+
+  <!-- QUICK REF -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">QUICK REF</div><div class="sh-rule"></div></div>
+    <div class="st">Purpose Work Reference Guide</div>
+    <div id="acc-wrap"></div>
+  </div>
+
+  <!-- PRACTICE -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">PRACTICE</div><div class="sh-rule"></div></div>
+    <div class="st">This Week in the Physical World</div>
+    <div class="card">
+      <div class="prac-step">
+        <div class="prac-n">1</div>
+        <div class="prac-content"><strong>WRITE YOUR SOUL CONTRACT STATEMENT</strong><p>Use the generator above to produce your three-layer purpose statement. Then handwrite it — the act of writing activates a different quality of commitment than typing. Place it somewhere visible. Read it every morning for 7 days before doing anything else. Notice what it feels like to start each day with this as your operating frequency.</p></div>
+      </div>
+      <div class="prac-step">
+        <div class="prac-n">2</div>
+        <div class="prac-content"><strong>IDENTIFY YOUR KARMIC LESSONS IN ACTION</strong><p>Using the generator or the reference table, identify your karmic lesson numbers. For each one, write a single specific example from the last three months where you encountered the challenge that number represents. Reframe each example: not "I failed at X" but "I am developing the quality of X." Notice the difference in how that reframe feels in the body.</p></div>
+      </div>
+      <div class="prac-step">
+        <div class="prac-n">3</div>
+        <div class="prac-content"><strong>SEVEN-DAY ALIGNMENT CHECK PRACTICE</strong><p>Each day this week, rate your sense of alignment with your purpose on a scale of 1–10. Record what you did that felt on-purpose, what felt off-purpose, and what your numbers say about it. By day 7, patterns will be visible that would otherwise remain invisible. The alignment check is not a judgment — it is a calibration instrument.</p></div>
+      </div>
+      <div class="prac-step">
+        <div class="prac-n">4</div>
+        <div class="prac-content"><strong>ONE PURPOSE-ALIGNED ACTION THIS WEEK</strong><p>Based on your soul contract statement, identify one specific action you could take this week that is unambiguously aligned with your mission, uses your natural method (Expression), and feeds your deepest motivation (Soul Urge). Take that action. Notice the quality of energy available when all three layers are engaged simultaneously.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REFLECTION -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">REFLECTION</div><div class="sh-rule"></div></div>
+    <div class="st">Purpose as a Lived Practice</div>
+    <div class="card">
+      <div class="ref-q">1. Write out your full soul contract purpose statement. Then look at your actual life — your work, your relationships, your daily practices. Where is your life already in alignment with your statement? Where is the gap, and what has been filling it?</div>
+      <textarea class="ref-ta" id="ref-1" placeholder="Begin writing here..." oninput="autoSave()"></textarea>
+      <div class="ref-q">2. What are your karmic lesson numbers? Looking at them now as qualities your soul specifically chose to develop rather than personal deficiencies — what changes in how you relate to the areas of life where these numbers have been most challenging?</div>
+      <textarea class="ref-ta" id="ref-2" placeholder="Begin writing here..." oninput="autoSave()"></textarea>
+      <div class="ref-q">3. The lesson's opening transmission says your purpose is something you remember, not something you find. Write about a moment — early or recent — when you had a felt sense of remembering something essential about who you are. What was present in that moment? What does your numerological chart say about it?</div>
+      <textarea class="ref-ta" id="ref-3" placeholder="Begin writing here..." oninput="autoSave()"></textarea>
+    </div>
+  </div>
+
+  <!-- GO DEEPER -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">GO DEEPER</div><div class="sh-rule"></div></div>
+    <div class="st">Extended Study Resources</div>
+    <div class="res-list">
+      <div class="res-item"><div class="res-icon">📖</div><div class="res-info"><strong>The Life You Were Born to Live — Dan Millman</strong><span>A life-purpose numerology system based on full birthdate synthesis that maps specific soul lessons and purpose themes — directly aligned with the mission/method/motivation framework taught in this lesson.</span></div></div>
+      <div class="res-item"><div class="res-icon">📖</div><div class="res-info"><strong>The Complete Book of Numerology — David A. Phillips</strong><span>Includes detailed treatment of karmic lessons, Life Path purpose themes, and the convergence reading this lesson uses to construct the soul contract statement.</span></div></div>
+      <div class="res-item"><div class="res-icon">📖</div><div class="res-info"><strong>Soul Contracts — Finding Your Purpose — Linda Baker</strong><span>A dedicated text on pre-incarnation soul agreements as maps of purpose — directly mirrors the soul contract framework taught in this lesson.</span></div></div>
+      <div class="res-item"><div class="res-icon">🌐</div><div class="res-info"><strong>Greater Good Science Center — Purpose Research · greatergood.berkeley.edu</strong><span>UC Berkeley's research centre on positive psychology and wellbeing, with evidence-based articles on purpose, meaning, and alignment — provides scientific grounding for this lesson's concepts.</span></div></div>
+      <div class="res-item"><div class="res-icon">🎧</div><div class="res-info"><strong>TFA Audio: Soul Contract and Purpose Statement Construction</strong><span>TFA-produced audio sessions walking through the soul contract concept with worked examples — the direct audio companion to this lesson, available in the Member Library.</span></div></div>
+    </div>
+  </div>
+
+  <!-- LIVE WORKSHOP -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">LIVE WORKSHOP</div><div class="sh-rule"></div></div>
+    <div class="ws">
+      <div class="ws-ic">◈</div>
+      <div class="ws-t">Live Workshop: Numerology &amp; Your Purpose</div>
+      <div class="ws-s">A live deep-dive on this topic is coming soon. Recordings and supplemental materials will appear here once available. Members will be notified via the Academy portal.</div>
+    </div>
+  </div>
+
+  <!-- COMPLETION -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">COMPLETE</div><div class="sh-rule"></div></div>
+    <div class="comp-wrap">
+      <div class="comp-t">Seal This Lesson</div>
+      <div class="comp-s">When you have generated your soul contract statement, identified your karmic lessons, and written your purpose reflection — seal this lesson complete.</div>
+      <button class="comp-btn" id="comp-btn" onclick="markComplete()">⟡ Mark Complete · +10 XP</button>
+      <div class="xp-pop" id="xp-pop">✦ +10 XP Awarded · N14 Complete ✦</div>
+    </div>
+  </div>
+
+  <!-- NAVIGATE -->
+  <div class="ls">
+    <div class="sh"><div class="sh-tag">NAVIGATE</div><div class="sh-rule"></div></div>
+    <div class="nav-cards">
+      <a class="nav-card prev" href="../lesson-13/">
+        <div class="nav-arr">←</div>
+        <div><div class="nav-lbl">PREVIOUS · N13</div><div class="nav-title">Advanced Chart Reading</div></div>
+      </a>
+      <a class="nav-card" href="../lesson-15/">
+        <div><div class="nav-lbl">NEXT · N15</div><div class="nav-title">Putting It All Together</div></div>
+        <div class="nav-arr">→</div>
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<div id="save-bar">
+  <div class="sv-status">Auto-save: <span id="save-time">—</span></div>
+  <div class="sv-actions">
+    <input type="file" id="imp-file" accept=".json" onchange="importData(event)">
+    <button class="sv-btn sec" onclick="document.getElementById('imp-file').click()">Import</button>
+    <button class="sv-btn sec" onclick="exportData()">Export</button>
+    <button class="sv-btn pri" onclick="saveData();toast('Saved ✦')">Save</button>
+  </div>
+</div>
+
+<script>
+var KEY='tfa_lesson_N14',xp=0,saveT,qA=0,qC=0;
+
+// ── DATA ──
+var PURPOSE_DATA=[
+  {n:1,arch:'Pioneer & Initiator',snap:'To courageously initiate new beginnings and demonstrate the power of individual will.',full:'To courageously initiate new beginnings and demonstrate the power of individual will. The 1 is here to show what is possible when a person trusts their own vision and acts on it first. Their purpose is always in some way about leadership by example — going first so that others know it is possible to follow.'},
+  {n:2,arch:'Bridge Builder',snap:'To create harmony, facilitate connection, and hold the relational space in which others flourish.',full:'To create harmony, facilitate connection, and hold the relational space in which others can flourish. The 2 is here to demonstrate that sensitivity is strength and that true power comes through cooperation rather than domination. Their purpose is lived in the quality of their relationships and the spaces they create between people.'},
+  {n:3,arch:'Creative Channel',snap:'To express the joy of creation and inspire others through art, communication, and beauty.',full:'To express the joy of creation and inspire others through art, communication, and the elevation of consciousness through beauty. The 3 is here to be a conduit for the creative force of the universe and to remind others of their own creative capacity. Their purpose is in the transmission — making the invisible visible through expression.'},
+  {n:4,arch:'Master Builder',snap:'To bring stability, order, and lasting structure to the world.',full:'To bring stability, order, and lasting structure to the world. The 4 is here to demonstrate that dedicated, patient, systematic work creates the foundations on which everything else is built. Their legacy is always in what they leave behind — the structures, systems, and organisations that outlast their own involvement.'},
+  {n:5,arch:'Freedom Teacher',snap:'To demonstrate what authentic freedom looks like and to inspire others to break free from limitations.',full:'To demonstrate what authentic freedom looks like and to inspire others to break free from limitations. The 5 is here to experience the full breadth of human life and to transmit that expansiveness to others through their example and their story. Their purpose is in the living — in being a demonstration that the full spectrum of experience is available.'},
+  {n:6,arch:'Heart Teacher',snap:'To embody and demonstrate unconditional love, responsibility, and the healing power of genuine care.',full:'To embody and demonstrate unconditional love, responsibility, and the healing power of genuine care. The 6 is here to create beauty and nurture life in all its forms, and to show what it means to build a life founded on love rather than fear. Their purpose is in the quality of presence they bring to every relationship and space.'},
+  {n:7,arch:'Seeker & Revealer',snap:'To seek, find, and transmit deep truth.',full:'To seek, find, and transmit deep truth. The 7 is here to go inward further than most are willing to go, to emerge with wisdom that can only come from genuine depth of inquiry, and to bring that wisdom into the world with precision and integrity. Their purpose is in the depth — in being a living demonstration that going all the way in is always worth it.'},
+  {n:8,arch:'Abundance Demonstrator',snap:'To demonstrate what is possible when a person claims their full power, authority, and material mastery.',full:'To demonstrate what is possible when a person claims their full power, authority, and capacity for material mastery. The 8 is here to show that abundance is not the enemy of spirituality but its highest expression in the material world. Their purpose is in the full claiming — in being a demonstration that power wielded with integrity creates extraordinary good.'},
+  {n:9,arch:'Completion & Service',snap:'To embody universal love and to serve the healing and completion of the world.',full:'To embody universal love and to serve the healing and completion of the world. The 9 is here to hold the broadest possible compassion, to release attachment to personal outcomes, and to give freely in the knowledge that their contribution is part of a cycle that always returns. Their purpose is in the breadth — in being a vessel through which the world\'s healing moves.'}
+];
+
+var PV={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,I:9,J:1,K:2,L:3,M:4,N:5,O:6,P:7,Q:8,R:9,S:1,T:2,U:3,V:4,W:5,X:6,Y:7,Z:8};
+var VOWELS={A:1,E:1,I:1,O:1,U:1};
+var KARMIC_DESC={
+  1:'Independence and self-assertion. Learning to trust your own judgment, take initiative, and lead from your own centre.',
+  2:'Cooperation, sensitivity, and relational depth. Learning to receive, to listen, and to value the intelligence of connection.',
+  3:'Creative expression and joy. Learning to express yourself freely, to play, and to trust the value of what you create.',
+  4:'Discipline, structure, and sustained effort. Learning to commit, to build systematically, and to trust the process of long-term work.',
+  5:'Freedom, adaptability, and sensory aliveness. Learning to embrace change, take risks, and experience the full spectrum of life.',
+  6:'Responsibility, love, and service. Learning to be a genuine source of care without controlling the outcomes of that care.',
+  7:'Inner depth, solitude, and spiritual inquiry. Learning to trust your own knowing and to value the wisdom that comes from going inward.',
+  8:'Power, authority, and material mastery. Learning to claim your full capacity, lead without apology, and manage material reality with confidence.',
+  9:'Completion, release, and universal compassion. Learning to serve the larger whole and to let go of personal attachments to outcomes.'
+};
+var MISSION_PHRASES={1:'courageously initiate new beginnings and demonstrate the power of individual will',2:'create harmony, facilitate connection, and hold the relational space in which others flourish',3:'express the joy of creation and inspire others through art, communication, and beauty',4:'bring stability, order, and lasting structure that outlasts your own involvement',5:'demonstrate what authentic freedom looks like and inspire others to break free from limitations',6:'embody unconditional love, responsibility, and the healing power of genuine care',7:'seek, find, and transmit deep truth that can only come from genuine depth of inquiry',8:'demonstrate what is possible when a person claims their full power and material mastery',9:'embody universal love and serve the healing and completion of the world'};
+var METHOD_PHRASES={1:'initiating, pioneering, and leading by courageous example',2:'creating harmony, facilitating connection, and holding relational space',3:'creative expression, communication, and bringing joy and light into every space',4:'building lasting systems, structures, and foundations with patient dedication',5:'adventuring, adapting, and demonstrating the full spectrum of human experience',6:'nurturing, caring, and creating beauty and harmony for others',7:'deep inquiry, expertise, and transmitting wisdom with precision and integrity',8:'claiming authority, directing resources, and exercising material mastery with integrity',9:'serving with unconditional compassion and holding the broadest possible perspective'};
+var MOTIVATION_PHRASES={1:'see what becomes possible when one person fully trusts their own vision',2:'create a world where sensitivity is recognised as strength and cooperation as power',3:'remind others of their own creative capacity and the joy that lives in full expression',4:'leave behind structures that stand and serve long after the builder has moved on',5:'demonstrate that the full breadth of human experience is available and worth embracing',6:'show what it means to build a life and a world founded on love rather than fear',7:'prove that going all the way inward is always worth it and always serves the whole',8:'demonstrate that abundance and integrity are not in conflict but are the same frequency',9:'contribute to the healing and completion of cycles in service of the whole'};
+
+function isMaster(n){return n===11||n===22||n===33;}
+function digitReduce(n){while(n>9&&!isMaster(n)){var s=0;while(n>0){s+=n%10;n=Math.floor(n/10);}n=s;}return n;}
+function digitReduceSimple(n){while(n>9){var s=0;while(n>0){s+=n%10;n=Math.floor(n/10);}n=s;}return n;}
+function calcLP(day,month,year){var d=String(day)+String(month)+String(year),s=0;for(var i=0;i<d.length;i++)s+=parseInt(d[i]);return digitReduce(s);}
+function calcExpression(name){var c=name.toUpperCase().replace(/[^A-Z]/g,''),s=0;for(var i=0;i<c.length;i++)s+=PV[c[i]]||0;return digitReduce(s);}
+function calcSoulUrge(name){var c=name.toUpperCase().replace(/[^A-Z]/g,''),s=0;for(var i=0;i<c.length;i++)if(VOWELS[c[i]])s+=PV[c[i]]||0;return digitReduce(s);}
+function calcKarmicLessons(name){
+  var c=name.toUpperCase().replace(/[^A-Z]/g,'');
+  var present={};
+  for(var i=0;i<c.length;i++){var v=PV[c[i]];if(v)present[v]=true;}
+  var absent=[];
+  for(var n=1;n<=9;n++)if(!present[n])absent.push(n);
+  return absent;
+}
+function baseLp(n){return n>9?(n===11?2:n===22?4:n===33?6:n):n;}
+
+// ── BUILD PURPOSE GRID ──
+function buildPurposeGrid(){
+  var g=document.getElementById('purpose-grid');
+  PURPOSE_DATA.forEach(function(p){
+    var d=document.createElement('div');d.className='pt-card';
+    d.innerHTML='<div class="pt-hd"><div class="pt-num">'+p.n+'</div><div class="pt-mid"><div class="pt-arch">'+p.arch+'</div><div class="pt-snap">'+p.snap+'</div></div><div class="pt-arr">▶</div></div><div class="pt-body"><div class="pt-content">'+p.full+'</div></div>';
+    d.querySelector('.pt-hd').addEventListener('click',function(){
+      var was=d.classList.contains('open');
+      document.querySelectorAll('.pt-card').forEach(function(c){c.classList.remove('open');});
+      if(!was)d.classList.add('open');
+    });
+    g.appendChild(d);
+  });
+}
+
+// ── PURPOSE GENERATOR ──
+function runPurpose(){
+  var name=document.getElementById('c-name').value.trim();
+  var day=parseInt(document.getElementById('c-day').value);
+  var month=parseInt(document.getElementById('c-month').value);
+  var year=parseInt(document.getElementById('c-year').value);
+  if(!name||!day||!month||!year){alert('Please enter your full birth name and complete birthdate.');return;}
+
+  var lp=calcLP(day,month,year);
+  var ex=calcExpression(name);
+  var su=calcSoulUrge(name);
+  var karmic=calcKarmicLessons(name);
+  var lpb=baseLp(lp); var exb=baseLp(ex); var sub=baseLp(su);
+
+  // Core 3 display
+  var c3=document.getElementById('core3-display');
+  c3.innerHTML='<div class="c3-card"><div class="c3-lbl">LIFE PATH · MISSION</div><div class="c3-val">'+lp+'</div><div class="c3-role">'+((PURPOSE_DATA[lpb-1]||PURPOSE_DATA[0]).arch)+'</div></div>'+
+    '<div class="c3-card"><div class="c3-lbl">EXPRESSION · METHOD</div><div class="c3-val">'+ex+'</div><div class="c3-role">Natural Gifts</div></div>'+
+    '<div class="c3-card"><div class="c3-lbl">SOUL URGE · MOTIVATION</div><div class="c3-val">'+su+'</div><div class="c3-role">Heart\'s Desire</div></div>';
+
+  // Purpose statement
+  var mission=MISSION_PHRASES[lpb]||MISSION_PHRASES[1];
+  var method=METHOD_PHRASES[exb]||METHOD_PHRASES[1];
+  var motivation=MOTIVATION_PHRASES[sub]||MOTIVATION_PHRASES[1];
+  var ps=document.getElementById('purpose-statement');
+  ps.innerHTML='<div class="ps-lbl">YOUR SOUL CONTRACT — 3-LAYER PURPOSE STATEMENT</div>'+
+    '<div class="ps-layer"><strong>Life Path '+lp+' — Mission:</strong> I am here to '+mission+'</div>'+
+    '<div class="ps-layer"><strong>Expression '+ex+' — Method:</strong> ...through the gift of '+method+'</div>'+
+    '<div class="ps-layer"><strong>Soul Urge '+su+' — Motivation:</strong> ...motivated by the deep desire to '+motivation+'</div>'+
+    '<div class="ps-full"><div class="ps-full-lbl">COMPLETE PURPOSE STATEMENT</div><div class="ps-full-text">I am here to '+mission+', through the gift of '+method+', motivated by the deep desire to '+motivation+'.</div></div>';
+
+  // Karmic lessons
+  var kp=document.getElementById('karmic-panel');
+  kp.innerHTML='<div class="karmic-lbl">YOUR KARMIC LESSONS'+(karmic.length===0?' — NONE IDENTIFIED':'')+'</div>';
+  if(karmic.length===0){
+    kp.innerHTML+='<div class="karmic-none">All nine base frequencies appear in your birth name. Your karmic challenge lies not in developing absent qualities but in fully integrating the complete frequency range you carry.</div>';
+  } else {
+    var list='<div class="karmic-list">';
+    karmic.forEach(function(n){
+      list+='<div class="karmic-item"><div class="karmic-num">Karmic Lesson '+n+'</div><div class="karmic-desc">'+KARMIC_DESC[n]+'</div></div>';
+    });
+    list+='</div>';
+    kp.innerHTML+=list;
+  }
+
+  document.getElementById('purpose-result').classList.add('show');
+  autoSave();
+}
+
+// ── QUIZ ──
+var QD=[
+  {q:'Your soul contract purpose statement is built from which three numbers?',opts:['Life Path, Personal Year, and Birthday','Life Path, Expression, and Soul Urge','Expression, Soul Urge, and Personality','Life Path, Personality, and Birthday'],ans:1,fb:'Life Path = the mission (what you are here to do). Expression = the method (how you are built to do it). Soul Urge = the motivation (why, at the deepest level, you are here).'},
+  {q:'A karmic lesson is determined by:',opts:['Numbers missing from your birthdate','Numbers appearing more than once in your chart','Numbers from 1-9 absent from any letter of your full birth name','The difference between your Life Path and Expression numbers'],ans:2,fb:'Karmic lessons come from the NAME, not the birthdate. Any number 1-9 that does not appear in any letter of your full birth name indicates a quality the soul has specifically chosen to develop in this lifetime.'},
+  {q:'Life Path 7 is described as the Seeker & Revealer. Their purpose is:',opts:['To build lasting structures and leave foundations behind','To seek, find, and transmit deep truth that only comes from genuine depth of inquiry','To create harmony and hold the relational space in which others flourish','To demonstrate what authentic freedom looks like'],ans:1,fb:'Life Path 7 is here to go inward further than most are willing to go, emerge with wisdom, and bring that wisdom into the world with precision and integrity. Their purpose is in the depth.'},
+  {q:'What does the Expression number contribute to the soul contract statement?',opts:['The mission — what you are here to do','The motivation — why, at the deepest level, you are here','The method — how you are built to fulfil your mission','The timeline — when your purpose will be activated'],ans:2,fb:'Expression = the method. It describes how you are naturally built to show up and express your Life Path. Two people with the same Life Path can express it in completely different ways because their Expression numbers differ.'},
+  {q:'True or False: A karmic lesson number indicates a quality the soul has already mastered in previous lifetimes.',opts:['True — mastered qualities show up as absent numbers','False — karmic lessons indicate qualities the soul has CHOSEN to develop in this lifetime, not already mastered','True — absent numbers are gifts that no longer require practice','False — karmic lessons only apply to people born before 1950'],ans:1,fb:'FALSE. Karmic lesson numbers indicate qualities the soul specifically chose to develop — not qualities already mastered. The absence is a deliberate curriculum, not evidence of prior mastery.'},
+  {q:'Life Path 9 is the Completion & Service number. Their purpose theme is:',opts:['To claim full material authority and demonstrate abundance','To initiate new beginnings and go first so others know it is possible','To embody universal love and serve the healing and completion of the world','To build lasting structures that outlast their own involvement'],ans:2,fb:'Life Path 9 is here to hold the broadest possible compassion, release attachment to personal outcomes, and give freely. Their purpose is in the breadth — being a vessel through which the world\'s healing moves.'},
+  {q:'What is an alignment check?',opts:['A daily review of all five numerological chart numbers','A regular practice of comparing current life choices against your numerological purpose map','A quarterly recalculation of your Personal Year number','A comparison of your Life Path with your partner\'s chart'],ans:1,fb:'An alignment check is a regular practice of comparing current life activities and choices against your numerological purpose map — identifying where you are in flow and where you are in resistance. It is a calibration instrument, not a judgment.'}
+];
+
+function buildQuiz(){
+  var w=document.getElementById('quiz-wrap');
+  QD.forEach(function(q,qi){
+    var opts='';
+    q.opts.forEach(function(o,oi){opts+='<button class="quiz-opt" onclick="ansQ('+qi+','+oi+',this)">'+o+'</button>';});
+    var d=document.createElement('div');d.className='quiz-item';d.id='qi-'+qi;
+    d.innerHTML='<div class="quiz-q">Q'+(qi+1)+'. '+q.q+'</div><div class="quiz-opts">'+opts+'</div><div class="quiz-fb" id="qf-'+qi+'"></div>';
+    w.appendChild(d);
+  });
+}
+function ansQ(qi,chosen,btn){
+  var item=document.getElementById('qi-'+qi);if(item.dataset.done)return;item.dataset.done='1';
+  var q=QD[qi];item.querySelectorAll('.quiz-opt').forEach(function(o){o.disabled=true;});
+  var fb=document.getElementById('qf-'+qi);
+  if(chosen===q.ans){item.classList.add('correct');btn.classList.add('ok');fb.className='quiz-fb correct show';fb.textContent='✓ '+q.fb;qC++;}
+  else{item.classList.add('wrong');btn.classList.add('no');item.querySelectorAll('.quiz-opt')[q.ans].classList.add('show-ok');fb.className='quiz-fb wrong show';fb.textContent='✗ '+q.fb;}
+  qA++;
+  if(qA===QD.length){var s=document.getElementById('quiz-score');s.className='quiz-score show';var p=Math.round(qC/QD.length*100);s.innerHTML='You answered <strong style="color:var(--accent)">'+qC+' of '+QD.length+'</strong> correctly ('+p+'%).'+(p>=80?' Your soul contract is now readable in the language of number.':' Return to the purpose themes above and revisit the karmic lesson framework.');}
+  autoSave();
+}
+
+// ── ACCORDION ──
+var ACCD=[
+  {t:'The Soul Contract Formula',b:'<strong>Layer 1 — Life Path (Mission):</strong> "I am here to [LP purpose theme]"<br><strong>Layer 2 — Expression (Method):</strong> "...through the gift of [Expression natural mode]"<br><strong>Layer 3 — Soul Urge (Motivation):</strong> "...motivated by the deep desire to [SU heart desire]"<br><br>A well-formed purpose statement names all three layers in a single sentence. It should be specific enough to be immediately recognisable but expansive enough to orient an entire lifetime. If the statement could apply to anyone, it is not yet specific enough. If it can only apply to you, it is exactly right.'},
+  {t:'How to Identify Karmic Lessons Manually',b:'Write your full birth name in all capital letters. Under each letter, write its Pythagorean value (A=1, B=2, C=3... I=9, J=1... Z=8). Circle every unique number that appears. Any number from 1–9 that <strong>never appears</strong> in the entire name is a karmic lesson. Most people have 1–3 karmic lessons. Having no karmic lessons (all 9 numbers present) is unusual and indicates the challenge is integration rather than development.'},
+  {t:'Life Path Phases — The Three Chapters',b:'Each Life Path unfolds in three major phases. <strong>Phase 1 (0–approx. 28):</strong> governed by the birth month, digit-reduced. This phase governs formative experiences and early life themes. <strong>Phase 2 (approx. 28–56):</strong> governed by the birth day, digit-reduced. This phase is the primary productive chapter — the Life Path\'s fullest expression. <strong>Phase 3 (approx. 56+):</strong> governed by the birth year, digit-reduced. This phase brings completion, harvest, and the deepest integration. Knowing which phase you are currently in helps contextualise what the Life Path is emphasising right now.'},
+  {t:'When the Purpose Statement Doesn\'t Feel True',b:'If your generated purpose statement doesn\'t immediately resonate, there are two possible explanations: (1) You are currently living primarily through your foundation number or shadow rather than the elevated expression of your chart — the statement describes not where you are but where you are being called. (2) The statement is accurate but unfamiliar — you have not yet spent enough time in the elevated expression of these numbers to recognise them as your natural register. Sit with the statement for 7 days before deciding it doesn\'t fit. Most dissonance resolves with time.'},
+  {t:'The Alignment Check Practice',b:'The alignment check is a daily 60-second practice: rate your alignment with your purpose (1–10), identify one thing you did that felt on-purpose, one thing that felt off-purpose, and what your numbers say about both. Over 7 days, clear patterns emerge. The check is not a judgment — it is a calibration. Even a 4/10 day contains information. The goal is not constant 10/10 alignment but increasing awareness of <strong>when you are in your frequency and what supports that state.</strong>'},
+  {t:'Master Number Life Paths and Purpose',b:'Life Path 11, 22, and 33 carry amplified purpose assignments. <strong>LP 11:</strong> purpose involves visionary transmission — being a channel for elevated frequency information into the world. <strong>LP 22:</strong> purpose involves civilisational-scale building — structures that fundamentally change how humans organise themselves. <strong>LP 33:</strong> purpose involves unconditional love as a teaching frequency — being a living demonstration of what love made fully conscious looks like. All three carry the additional challenge of learning to hold the elevated assignment without collapsing to the foundation number\'s more limited expression.'}
+];
+function buildAcc(){
+  var w=document.getElementById('acc-wrap');
+  ACCD.forEach(function(item){
+    var d=document.createElement('div');d.className='acc-item';
+    d.innerHTML='<button class="acc-hd"><span class="acc-ht">'+item.t+'</span><span class="acc-ic">+</span></button><div class="acc-bd"><div class="acc-ct">'+item.b+'</div></div>';
+    d.querySelector('.acc-hd').addEventListener('click',function(){d.classList.toggle('open');});
+    w.appendChild(d);
+  });
+}
+
+// ── COMPLETION ──
+function markComplete(){
+  if(document.getElementById('comp-btn').classList.contains('done'))return;
+  xp+=10;updXP();applyDone();saveData();confetti();toast('✦ +10 XP · N14 Sealed ✦');
+}
+function applyDone(){var b=document.getElementById('comp-btn');b.classList.add('done');b.textContent='✦ Lesson Sealed';document.getElementById('xp-pop').classList.add('show');}
+function updXP(){document.getElementById('xp-display').textContent=xp+' XP';}
+function confetti(){
+  var cols=['#c9a84c','#dfc472','#f0ede6','#9aa0c8'];
+  for(var i=0;i<60;i++){var el=document.createElement('div');el.className='cf';el.style.cssText='left:'+Math.random()*100+'%;top:-20px;background:'+cols[Math.floor(Math.random()*cols.length)]+';animation-delay:'+Math.random()*.8+'s;animation-duration:'+(1.5+Math.random())+'s;transform:rotate('+Math.random()*360+'deg);width:'+(4+Math.random()*8)+'px;height:'+(4+Math.random()*8)+'px;border-radius:'+(Math.random()>.5?'50%':'2px');document.body.appendChild(el);setTimeout(function(){el.remove();},2800);}
+}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2200);}
+
+// ── SAVE / LOAD ──
+function getData(){
+  return{version:'1.0',lesson:'N14',ts:new Date().toISOString(),
+    reflections:{r1:document.getElementById('ref-1').value,r2:document.getElementById('ref-2').value,r3:document.getElementById('ref-3').value},
+    calc:{name:document.getElementById('c-name').value,day:document.getElementById('c-day').value,month:document.getElementById('c-month').value,year:document.getElementById('c-year').value},
+    xp:xp,completed:document.getElementById('comp-btn').classList.contains('done')};
+}
+function saveData(){localStorage.setItem(KEY,JSON.stringify(getData()));document.getElementById('save-time').textContent='just now';}
+function autoSave(){clearTimeout(saveT);saveT=setTimeout(function(){saveData();},90000);}
+function loadData(){
+  var raw=localStorage.getItem(KEY);if(!raw)return;
+  try{
+    var d=JSON.parse(raw);
+    if(d.reflections){document.getElementById('ref-1').value=d.reflections.r1||'';document.getElementById('ref-2').value=d.reflections.r2||'';document.getElementById('ref-3').value=d.reflections.r3||'';}
+    if(d.calc){document.getElementById('c-name').value=d.calc.name||'';document.getElementById('c-day').value=d.calc.day||'';document.getElementById('c-month').value=d.calc.month||'';document.getElementById('c-year').value=d.calc.year||'';if(d.calc.name&&d.calc.day&&d.calc.month&&d.calc.year)runPurpose();}
+    if(d.xp){xp=d.xp;updXP();}
+    if(d.completed)applyDone();
+    document.getElementById('save-time').textContent='loaded';
+  }catch(e){}
+}
+function exportData(){saveData();var b=new Blob([JSON.stringify(getData(),null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='TFA_N14_backup_'+Date.now()+'.json';a.click();}
+function importData(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){try{var d=JSON.parse(ev.target.result);localStorage.setItem(KEY,JSON.stringify(d));loadData();toast('Session restored ✦');}catch(err){toast('Invalid file');}};r.readAsText(f);e.target.value='';}
+
+// ── PROGRESS ──
+window.addEventListener('scroll',function(){var doc=document.documentElement,sc=window.scrollY||doc.scrollTop,sh=doc.scrollHeight-doc.clientHeight;document.getElementById('prog-fill').style.width=(sh>0?Math.min(100,sc/sh*100):0)+'%';},{passive:true});
+function initReveal(){var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.08});document.querySelectorAll('.ls').forEach(function(el){obs.observe(el);});}
+document.addEventListener('DOMContentLoaded',function(){buildPurposeGrid();buildQuiz();buildAcc();loadData();initReveal();});
+</script>
+</body>
+</html>

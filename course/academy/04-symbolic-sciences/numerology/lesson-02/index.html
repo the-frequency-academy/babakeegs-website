@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q2: Wave-Particle Duality — The Frequency Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:wght@300;400;500;600&family=Raleway+Dots&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0D1240;
+  --navy-light: #131a5a;
+  --navy-mid: #1a2270;
+  --gold: #C9A84C;
+  --gold-light: #e8c96a;
+  --gold-pale: rgba(201,168,76,0.12);
+  --gold-glow: rgba(201,168,76,0.3);
+  --cream: #FDFAF4;
+  --cream-dim: rgba(253,250,244,0.7);
+  --white: #ffffff;
+  --cyan: #4fc3f7;
+  --cyan-dim: rgba(79,195,247,0.2);
+  --purple: #7c4dff;
+  --text: #e8e0d0;
+  --muted: rgba(232,224,208,0.55);
+  --radius: 12px;
+  --radius-lg: 20px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── STAR FIELD ── */
+.starfield {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 20% 30%, #1a1060 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 70%, #0a2040 0%, transparent 60%),
+              var(--navy);
+}
+.starfield::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 15% 20%, rgba(255,255,255,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 60%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 15%, rgba(255,255,255,0.9) 0%, transparent 100%),
+    radial-gradient(1px 1px at 72% 45%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 88% 25%, rgba(255,255,255,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 10% 75%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 48% 85%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 92% 80%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(2px 2px at 25% 40%, rgba(201,168,76,0.6) 0%, transparent 100%),
+    radial-gradient(2px 2px at 65% 70%, rgba(79,195,247,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 78% 10%, rgba(255,255,255,0.9) 0%, transparent 100%),
+    radial-gradient(1px 1px at 5% 50%, rgba(255,255,255,0.4) 0%, transparent 100%);
+}
+
+/* ── PROGRESS BAR ── */
+#progress-bar-container {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 4px;
+  background: rgba(13,18,64,0.95);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+#progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--cyan));
+  width: 0%;
+  transition: width 0.4s ease;
+  box-shadow: 0 0 8px var(--gold-glow);
+}
+#progress-label {
+  position: absolute; top: 6px; right: 12px;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  opacity: 0.7;
+}
+
+/* ── TOP NAV ── */
+.top-nav {
+  position: fixed; top: 4px; left: 0; right: 0; z-index: 99;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 32px;
+  background: rgba(13,18,64,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201,168,76,0.12);
+}
+.nav-brand {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  opacity: 0.85;
+}
+.nav-meta {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+.xp-badge {
+  display: flex; align-items: center; gap: 6px;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+.xp-badge span {
+  background: var(--gold-pale);
+  border: 1px solid var(--gold-glow);
+  border-radius: 20px;
+  padding: 3px 10px;
+}
+
+/* ── MAIN LAYOUT ── */
+main {
+  position: relative; z-index: 1;
+  padding-top: 80px;
+  padding-bottom: 120px;
+  max-width: 860px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* ── SECTION BLOCKS ── */
+.section {
+  margin-bottom: 64px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── HERO ── */
+.hero {
+  text-align: center;
+  padding: 80px 0 60px;
+  position: relative;
+}
+.hero-module-tag {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  opacity: 0.7;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+.hero-lesson-code {
+  font-family: 'Cinzel', serif;
+  font-size: 72px;
+  font-weight: 900;
+  color: transparent;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, rgba(201,168,76,0.4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 12px;
+  text-shadow: none;
+  filter: drop-shadow(0 0 30px rgba(201,168,76,0.25));
+}
+.hero-title {
+  font-family: 'Cinzel', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.hero-subtitle {
+  font-family: 'Raleway', sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 2px;
+  font-style: italic;
+  margin-bottom: 40px;
+}
+.hero-divider {
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 40px;
+}
+.gate-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold-pale);
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 30px;
+  padding: 6px 20px;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+/* ── WAVE CANVAS HERO ── */
+.wave-hero-canvas {
+  width: 100%;
+  height: 140px;
+  margin: 40px 0;
+  border-radius: var(--radius);
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(79,195,247,0.15);
+  overflow: hidden;
+}
+
+/* ── TRANSMISSION BOX ── */
+.transmission {
+  background: linear-gradient(135deg, rgba(13,18,64,0.9) 0%, rgba(20,28,100,0.7) 100%);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 40px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.transmission::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.transmission-label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  opacity: 0.7;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+.transmission p {
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--cream-dim);
+  font-weight: 300;
+  font-style: italic;
+}
+.transmission p + p { margin-top: 16px; }
+.transmission strong {
+  color: var(--gold);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ── SECTION HEADERS ── */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.section-number {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  opacity: 0.6;
+  white-space: nowrap;
+}
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-glow), transparent);
+}
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+/* ── CONTENT BLOCKS ── */
+.content-block {
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(201,168,76,0.1);
+  border-radius: var(--radius);
+  padding: 32px 36px;
+  margin-bottom: 24px;
+}
+.content-block p {
+  line-height: 1.9;
+  font-size: 15px;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.content-block p:last-child { margin-bottom: 0; }
+
+/* ── CALLOUT ── */
+.callout {
+  background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(201,168,76,0.04) 100%);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: var(--radius);
+  padding: 28px 36px;
+  margin: 28px 0;
+  text-align: center;
+}
+.callout p {
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--gold-light);
+  letter-spacing: 1px;
+}
+
+/* ── TIMELINE ── */
+.timeline {
+  position: relative;
+  padding-left: 32px;
+}
+.timeline::before {
+  content: '';
+  position: absolute; left: 0; top: 8px; bottom: 8px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--gold-glow), var(--gold-glow), transparent);
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 28px;
+  padding: 20px 24px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(201,168,76,0.08);
+  border-radius: var(--radius);
+  transition: border-color 0.3s, background 0.3s;
+}
+.timeline-item:hover {
+  border-color: rgba(201,168,76,0.2);
+  background: rgba(255,255,255,0.04);
+}
+.timeline-item::before {
+  content: '';
+  position: absolute; left: -40px; top: 24px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold-glow);
+}
+.timeline-year {
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+.timeline-scientist {
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  color: var(--cream);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.timeline-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ── DOUBLE SLIT INTERACTIVE ── */
+.lab-container {
+  background: #050d20;
+  border: 1px solid rgba(79,195,247,0.2);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin: 32px 0;
+}
+.lab-header {
+  background: rgba(79,195,247,0.06);
+  border-bottom: 1px solid rgba(79,195,247,0.1);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.lab-title {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+.lab-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.lab-btn {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding: 8px 18px;
+  border-radius: 30px;
+  border: 1px solid;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-transform: uppercase;
+}
+.lab-btn.active-observe {
+  background: rgba(201,168,76,0.15);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.lab-btn.active-observe.on {
+  background: rgba(201,168,76,0.3);
+  box-shadow: 0 0 12px rgba(201,168,76,0.3);
+}
+.lab-btn.reset-btn {
+  background: transparent;
+  border-color: rgba(79,195,247,0.3);
+  color: var(--cyan);
+}
+.lab-btn.reset-btn:hover {
+  background: rgba(79,195,247,0.1);
+}
+canvas#dbl-slit {
+  display: block;
+  width: 100%;
+  background: #030810;
+}
+.lab-status {
+  padding: 14px 24px;
+  background: rgba(0,0,0,0.3);
+  border-top: 1px solid rgba(79,195,247,0.08);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-align: center;
+}
+.lab-status span {
+  color: var(--cyan);
+  font-family: 'Cinzel', serif;
+}
+
+/* ── EQUATION BLOCK ── */
+.equation-card {
+  background: linear-gradient(135deg, rgba(13,18,64,0.95), rgba(26,34,112,0.6));
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.equation-card::before {
+  content: 'λ';
+  position: absolute;
+  right: -20px; top: -20px;
+  font-family: 'Cinzel', serif;
+  font-size: 160px;
+  color: rgba(201,168,76,0.04);
+  pointer-events: none;
+}
+.equation-display {
+  font-family: 'Cinzel', serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin: 20px 0;
+  filter: drop-shadow(0 0 20px rgba(201,168,76,0.3));
+  letter-spacing: 4px;
+}
+.equation-legend {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.eq-item {
+  text-align: center;
+}
+.eq-symbol {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+.eq-name {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  line-height: 1.5;
+}
+
+/* ── DE BROGLIE CALCULATOR ── */
+.calculator {
+  background: rgba(5,13,32,0.8);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.calc-header {
+  background: rgba(201,168,76,0.06);
+  border-bottom: 1px solid rgba(201,168,76,0.12);
+  padding: 16px 24px;
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+.calc-body { padding: 28px; }
+.calc-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.calc-field label {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.calc-field input, .calc-field select {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--cream);
+  font-family: 'Raleway', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.calc-field input:focus, .calc-field select:focus {
+  border-color: rgba(201,168,76,0.4);
+}
+.calc-field select option { background: var(--navy); }
+.calc-result {
+  background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03));
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+}
+.calc-result-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  opacity: 0.7;
+  margin-bottom: 10px;
+}
+.calc-result-value {
+  font-family: 'Cinzel', serif;
+  font-size: 28px;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 10px rgba(201,168,76,0.25));
+}
+.calc-result-context {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.calc-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.preset-btn {
+  font-family: 'Raleway', sans-serif;
+  font-size: 11px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(201,168,76,0.2);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 1px;
+}
+.preset-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--gold-pale);
+}
+
+/* ── DUALITY TABLE ── */
+.duality-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 24px 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.duality-table th {
+  background: rgba(201,168,76,0.1);
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  padding: 16px 20px;
+  text-align: left;
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+}
+.duality-table td {
+  padding: 14px 20px;
+  font-size: 13px;
+  color: var(--text);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  line-height: 1.6;
+}
+.duality-table tr:last-child td { border-bottom: none; }
+.duality-table tr:hover td { background: rgba(255,255,255,0.02); }
+.duality-table td:first-child {
+  color: var(--cyan);
+  font-weight: 500;
+}
+
+/* ── WISDOM TABLE ── */
+.wisdom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.12);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 24px 0;
+}
+.wisdom-cell {
+  background: rgba(13,18,64,0.9);
+  padding: 18px 20px;
+}
+.wisdom-cell.header {
+  background: rgba(201,168,76,0.08);
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.wisdom-cell p {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.7;
+}
+.wisdom-cell.ancient p { color: var(--cream-dim); font-style: italic; }
+.wisdom-cell.science p { color: var(--cyan); }
+
+/* ── REFLECTION ── */
+.reflection-prompt {
+  margin-bottom: 32px;
+}
+.reflection-q {
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  color: var(--gold-light);
+  line-height: 1.7;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+.reflection-field {
+  width: 100%;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(201,168,76,0.12);
+  border-radius: var(--radius);
+  padding: 20px;
+  color: var(--text);
+  font-family: 'Raleway', sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  resize: vertical;
+  min-height: 120px;
+  outline: none;
+  transition: border-color 0.25s, background 0.25s;
+}
+.reflection-field:focus {
+  border-color: rgba(201,168,76,0.3);
+  background: rgba(255,255,255,0.035);
+}
+.reflection-field::placeholder { color: rgba(232,224,208,0.25); }
+
+/* ── NEXT LESSON ── */
+.next-lesson-card {
+  background: linear-gradient(135deg, rgba(79,195,247,0.06) 0%, rgba(13,18,64,0.8) 100%);
+  border: 1px solid rgba(79,195,247,0.2);
+  border-radius: var(--radius-lg);
+  padding: 36px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  text-decoration: none;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.next-lesson-card:hover {
+  border-color: rgba(79,195,247,0.4);
+  background: linear-gradient(135deg, rgba(79,195,247,0.1) 0%, rgba(13,18,64,0.9) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(79,195,247,0.1);
+}
+.next-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--cyan);
+  opacity: 0.7;
+  margin-bottom: 8px;
+}
+.next-title {
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  color: var(--cream);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+.next-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+}
+.next-arrow {
+  font-size: 28px;
+  color: var(--cyan);
+  opacity: 0.6;
+}
+
+/* ── COMPLETION BLOCK ── */
+.completion-block {
+  background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(13,18,64,0.9) 100%);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  text-align: center;
+  margin-bottom: 40px;
+}
+.completion-title {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  letter-spacing: 3px;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+.completion-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+.complete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border: none;
+  border-radius: 40px;
+  padding: 16px 40px;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--navy);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+}
+.complete-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(201,168,76,0.3);
+}
+.complete-btn.completed {
+  background: linear-gradient(135deg, #4caf50, #66bb6a);
+  box-shadow: 0 0 30px rgba(76,175,80,0.3);
+}
+.xp-awarded {
+  display: none;
+  margin-top: 20px;
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  animation: fadeInUp 0.6s ease;
+}
+.xp-awarded.show { display: block; }
+
+/* ── SAVE BAR ── */
+#save-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(9,13,48,0.96);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(201,168,76,0.15);
+  padding: 12px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.save-status {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+.save-status span {
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+}
+.save-actions {
+  display: flex;
+  gap: 10px;
+}
+.save-btn {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: 1px solid;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+.save-btn.export {
+  background: transparent;
+  border-color: rgba(201,168,76,0.3);
+  color: var(--gold);
+}
+.save-btn.export:hover {
+  background: var(--gold-pale);
+}
+.save-btn.import {
+  background: transparent;
+  border-color: rgba(255,255,255,0.1);
+  color: var(--muted);
+}
+.save-btn.import:hover {
+  border-color: rgba(255,255,255,0.2);
+  color: var(--cream);
+}
+#import-file { display: none; }
+
+/* ── KEY TAKEAWAYS ── */
+.takeaways {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.takeaways li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text);
+}
+.takeaways li:last-child { border-bottom: none; }
+.takeaway-mark {
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  color: var(--gold);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0); }
+  50% { box-shadow: 0 0 20px 4px rgba(201,168,76,0.15); }
+}
+@keyframes wave-travel {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(13,18,64,0.95);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 30px;
+  padding: 12px 28px;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  z-index: 200;
+  opacity: 0;
+  transition: all 0.35s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .hero-lesson-code { font-size: 48px; }
+  .hero-title { font-size: 20px; }
+  .transmission { padding: 28px 24px; }
+  .calc-inputs { grid-template-columns: 1fr; }
+  .wisdom-grid { grid-template-columns: 1fr; }
+  .top-nav { padding: 12px 16px; }
+  .nav-meta { display: none; }
+  main { padding-left: 16px; padding-right: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="starfield"></div>
+
+<!-- Progress Bar -->
+<div id="progress-bar-container">
+  <div id="progress-fill"></div>
+  <div id="progress-label">Q2 · WAVE-PARTICLE DUALITY</div>
+</div>
+
+<!-- Top Nav -->
+<div class="top-nav">
+  <div class="nav-brand">THE FREQUENCY ACADEMY</div>
+  <div class="nav-meta">QUANTUM PHYSICS · Q2</div>
+  <div class="xp-badge">⟡ <span id="xp-display">0 XP</span></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<main>
+
+  <!-- HERO -->
+  <div class="section hero visible">
+    <div class="hero-module-tag">Quantum Physics &amp; Sciences</div>
+    <div class="hero-lesson-code">Q2</div>
+    <div class="hero-title">Wave-Particle Duality</div>
+    <div class="hero-subtitle">Everything is Both</div>
+    <div class="hero-divider"></div>
+    <div class="gate-tag">⟡ Foundation · ~10 Min</div>
+
+    <canvas class="wave-hero-canvas" id="wave-hero" height="140"></canvas>
+  </div>
+
+  <!-- OPENING TRANSMISSION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">TRANSMISSION</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="transmission">
+      <div class="transmission-label">Opening Transmission</div>
+      <p>Before you were told you were solid, you were a song.</p>
+      <p>Before the name, the body, the story — there was a <strong>frequency</strong>. A probability. A vast shimmering field of <em>could-be</em>, held in the hands of no one and everything at once.</p>
+      <p>Quantum physics didn't discover this. It <strong>remembered</strong> it. In the language of mathematics and light, it handed us back what the mystery schools encoded in stone: <em>you are not a thing. You are a process. You are not a noun. You are a verb.</em></p>
+      <p>Today we enter the double-slit — the single experiment that cracked physics open at its seams and revealed something the ancient initiates already knew: <strong>the observer does not watch reality. The observer creates it.</strong></p>
+    </div>
+  </div>
+
+  <!-- CORE CONCEPT -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">01</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="section-title">The Foundation</div>
+
+    <div class="content-block">
+      <p>All matter and energy exist simultaneously as both <strong style="color:var(--cyan)">waves</strong> and <strong style="color:var(--gold)">particles</strong>. Not one or the other depending on what it is — both, always, at the same time. This is not metaphor. It is the experimentally verified, rigorously tested, mathematically ironclad foundation of quantum mechanics.</p>
+      <p>What determines which nature manifests? Observation. The act of looking, measuring, knowing — collapses infinite potential into a single, definite reality. Before the measurement: a spread of possibility. After: one truth.</p>
+    </div>
+
+    <div class="callout">
+      <p>"You are not a passive observer of reality.<br>You are a participant in its creation."</p>
+    </div>
+  </div>
+
+  <!-- DOUBLE SLIT LAB -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">02</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="section-title">The Experiment</div>
+
+    <div class="content-block">
+      <p>In 1801, Thomas Young fired light through two narrow slits and watched it land on a screen behind. Instead of two bright bands — one behind each slit — he saw a pattern of many alternating bright and dark stripes. <em>Waves were interfering with each other.</em> Light was behaving as a wave.</p>
+      <p>A century later, scientists repeated the experiment with single electrons — one at a time, so they could not interfere with each other. Impossibly, the interference pattern still emerged. Each electron seemed to go through <em>both slits simultaneously</em>, interfering with its own wave function.</p>
+      <p>Then they added a detector to observe which slit each electron used. The moment they looked — <strong style="color:var(--gold)">the interference pattern vanished</strong>. Observation itself had collapsed the wave into a particle.</p>
+    </div>
+
+    <!-- INTERACTIVE DOUBLE SLIT -->
+    <div class="lab-container">
+      <div class="lab-header">
+        <div class="lab-title">⚛ Double-Slit Laboratory</div>
+        <div class="lab-controls">
+          <button class="lab-btn active-observe" id="observe-toggle" onclick="toggleObservation()">OBSERVER: OFF</button>
+          <button class="lab-btn reset-btn" onclick="resetLab()">RESET</button>
+        </div>
+      </div>
+      <canvas id="dbl-slit" height="280"></canvas>
+      <div class="lab-status" id="lab-status">
+        <span>UNOBSERVED</span> — Particles are behaving as waves. Interference pattern forming.
+      </div>
+    </div>
+
+    <div class="content-block">
+      <table class="duality-table">
+        <thead>
+          <tr>
+            <th>Condition</th>
+            <th>Behavior</th>
+            <th>Pattern on Screen</th>
+            <th>Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>NOT Observed</td>
+            <td>Wave</td>
+            <td>Many bands — interference</td>
+            <td>Quantum superposition</td>
+          </tr>
+          <tr>
+            <td>Observed</td>
+            <td>Particle</td>
+            <td>Two bands — no interference</td>
+            <td>Wave function collapsed</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- DE BROGLIE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">03</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="section-title">The Matter Wave</div>
+
+    <div class="content-block">
+      <p>In 1924, a French physics doctoral student named Louis de Broglie made a proposal so audacious his thesis committee didn't know what to do with it. He sent the paper to Einstein, who read it and wrote back: <em>"This is not crazy. This is real."</em></p>
+      <p>De Broglie's insight: if light (a wave) can behave as particles, then particles must also behave as waves. Every piece of matter — every electron, every atom, every human body — has an associated wavelength. You are a wave function. You have a frequency.</p>
+    </div>
+
+    <div class="equation-card">
+      <div class="transmission-label">De Broglie Matter Wave Equation · 1924</div>
+      <div class="equation-display">λ = h / p</div>
+      <div class="equation-legend">
+        <div class="eq-item">
+          <div class="eq-symbol">λ</div>
+          <div class="eq-name">Wavelength<br>(meters)</div>
+        </div>
+        <div class="eq-item">
+          <div class="eq-symbol">=</div>
+          <div class="eq-name">&nbsp;</div>
+        </div>
+        <div class="eq-item">
+          <div class="eq-symbol">h</div>
+          <div class="eq-name">Planck's Constant<br>6.626 × 10⁻³⁴ J·s</div>
+        </div>
+        <div class="eq-item">
+          <div class="eq-symbol">/</div>
+          <div class="eq-name">&nbsp;</div>
+        </div>
+        <div class="eq-item">
+          <div class="eq-symbol">p</div>
+          <div class="eq-name">Momentum<br>(mass × velocity)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CALCULATOR -->
+    <div class="calculator">
+      <div class="calc-header">⟡ De Broglie Wavelength Calculator</div>
+      <div class="calc-body">
+        <div class="calc-presets">
+          <button class="preset-btn" onclick="loadPreset('electron')">Electron</button>
+          <button class="preset-btn" onclick="loadPreset('proton')">Proton</button>
+          <button class="preset-btn" onclick="loadPreset('baseball')">Baseball</button>
+          <button class="preset-btn" onclick="loadPreset('human')">Human</button>
+          <button class="preset-btn" onclick="loadPreset('photon')">Photon (500nm)</button>
+        </div>
+        <div class="calc-inputs">
+          <div class="calc-field">
+            <label>MASS (kg)</label>
+            <input type="number" id="calc-mass" value="9.109e-31" step="any" oninput="calculate()">
+          </div>
+          <div class="calc-field">
+            <label>VELOCITY (m/s)</label>
+            <input type="number" id="calc-velocity" value="2.187e6" step="any" oninput="calculate()">
+          </div>
+        </div>
+        <div class="calc-result">
+          <div class="calc-result-label">MATTER WAVELENGTH</div>
+          <div class="calc-result-value" id="calc-output">—</div>
+          <div class="calc-result-context" id="calc-context"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">04</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="section-title">Those Who Remembered</div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">1801</div>
+        <div class="timeline-scientist">Thomas Young</div>
+        <div class="timeline-desc">Double-slit experiment proves light behaves as a wave, creating interference patterns no particle theory could explain.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1900</div>
+        <div class="timeline-scientist">Max Planck</div>
+        <div class="timeline-desc">Energy comes in discrete packets — quanta. The birth of quantum theory, solving the blackbody radiation problem that classical physics could not.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1905</div>
+        <div class="timeline-scientist">Albert Einstein</div>
+        <div class="timeline-desc">The photoelectric effect proves light is made of particle-like photons. Light is both wave and particle. Nobel Prize, 1921.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1924</div>
+        <div class="timeline-scientist">Louis de Broglie</div>
+        <div class="timeline-desc">All matter has wave properties. Every particle has a wavelength. Einstein calls it "not crazy — real." Nobel Prize, 1929.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1927</div>
+        <div class="timeline-scientist">Niels Bohr</div>
+        <div class="timeline-desc">Complementarity: wave and particle are mutually exclusive descriptions, yet together they form a complete truth. Both are needed. Neither alone is sufficient.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1927</div>
+        <div class="timeline-scientist">Davisson & Germer</div>
+        <div class="timeline-desc">Experimentally confirm electron diffraction. Matter waves are not theory — they are measurement. De Broglie is proven correct.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANCIENT WISDOM -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">05</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="section-title">Ancient Knowing · Modern Proof</div>
+
+    <div class="content-block">
+      <p>The mystery schools did not lack the science. They held the science in a different vessel — encoded in ritual, in geometry, in the names of gods. What physics calls a wave function, the Egyptians called the <em>Ka</em>. What quantum mechanics calls superposition, the Vedic traditions called <em>Brahman</em> — all possibility, undifferentiated. What observation calls collapse, the initiates called <em>manifestation</em>.</p>
+    </div>
+
+    <div class="wisdom-grid">
+      <div class="wisdom-cell header">ANCIENT TEACHING</div>
+      <div class="wisdom-cell header">QUANTUM PHYSICS</div>
+      <div class="wisdom-cell ancient"><p>Everything is energy and vibration</p></div>
+      <div class="wisdom-cell science"><p>All matter is wave functions with measurable frequency</p></div>
+      <div class="wisdom-cell ancient"><p>Consciousness creates reality</p></div>
+      <div class="wisdom-cell science"><p>Observer effect collapses wave functions into definite states</p></div>
+      <div class="wisdom-cell ancient"><p>The light body / Ka / aura</p></div>
+      <div class="wisdom-cell science"><p>De Broglie wavelength extending around matter</p></div>
+      <div class="wisdom-cell ancient"><p>Intention shapes manifestation</p></div>
+      <div class="wisdom-cell science"><p>Measurement determines which quantum state materializes</p></div>
+      <div class="wisdom-cell ancient"><p>All is One — the interconnected web</p></div>
+      <div class="wisdom-cell science"><p>Quantum entanglement and non-locality</p></div>
+      <div class="wisdom-cell ancient"><p>Sound and light heal the body</p></div>
+      <div class="wisdom-cell science"><p>Frequency-specific bioeffects on matter waves</p></div>
+    </div>
+  </div>
+
+  <!-- PRACTICAL APPLICATION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">06</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="section-title">The Observer Meditation</div>
+
+    <div class="content-block">
+      <p>This is not visualization. This is <strong style="color:var(--gold)">physics in the body</strong>. You are a wave function — spread across probability. The moment you place your attention anywhere, you are collapsing potential into experience. Every act of focused awareness is an act of creation.</p>
+    </div>
+
+    <div class="transmission">
+      <div class="transmission-label">Practice · Do This Now</div>
+      <p><strong>Step 1 — Become the Field.</strong> Settle into stillness. Close your eyes. Instead of feeling solid flesh, sense yourself as a field of vibrating frequency — probability waves extending outward in all directions. Your edges are not where your skin ends.</p>
+      <p><strong>Step 2 — Notice Your Attention.</strong> Where you place awareness, you are collapsing potential into experience. Feel this as a physical sensation — a concentration of energy behind the eyes.</p>
+      <p><strong>Step 3 — Choose Your Focus.</strong> Select something you wish to understand or manifest. Don't grasp it. Don't force it. Simply <em>observe</em> it with steady, neutral attention. Let the wave function collapse naturally.</p>
+      <p><strong>Step 4 — Record.</strong> Open your eyes. Write what arose in the journal below.</p>
+    </div>
+  </div>
+
+  <!-- REFLECTIONS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">07</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="section-title">Reflection</div>
+
+    <div class="reflection-prompt">
+      <div class="reflection-q">1 — How does knowing you are a wave function — not solid matter, but localized probability — change how you understand yourself and your body?</div>
+      <textarea class="reflection-field" id="reflect-1" placeholder="Write freely. There is no wrong answer here..." oninput="autoSave()"></textarea>
+    </div>
+
+    <div class="reflection-prompt">
+      <div class="reflection-q">2 — If observation collapses quantum potential into reality, what does this reveal about the power of your attention? Where have you been placing yours?</div>
+      <textarea class="reflection-field" id="reflect-2" placeholder="Let the question settle before you answer..." oninput="autoSave()"></textarea>
+    </div>
+
+    <div class="reflection-prompt">
+      <div class="reflection-q">3 — Observer Meditation Notes — What arose during the practice? Insights, images, sensations, clarity?</div>
+      <textarea class="reflection-field" id="reflect-3" placeholder="Record what emerged..." oninput="autoSave()"></textarea>
+    </div>
+  </div>
+
+  <!-- KEY TAKEAWAYS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">08</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="section-title">Key Takeaways</div>
+
+    <div class="content-block">
+      <ul class="takeaways">
+        <li><span class="takeaway-mark">✓</span>Wave-particle duality is not theory — it is experimentally verified fact, replicated thousands of times worldwide.</li>
+        <li><span class="takeaway-mark">✓</span>Light behaves as a wave when traveling and as a particle when interacting. Both are simultaneously true.</li>
+        <li><span class="takeaway-mark">✓</span>De Broglie proved that all matter has wave properties. You have a wavelength. You are a frequency.</li>
+        <li><span class="takeaway-mark">✓</span>The observer effect demonstrates consciousness fundamentally influences physical reality at the quantum level.</li>
+        <li><span class="takeaway-mark">✓</span>You are not separate from the experiment — you are the one who collapses the potential into form.</li>
+        <li><span class="takeaway-mark">✓</span>Ancient wisdom traditions encoded these truths. Quantum physics provides the mathematical framework.</li>
+        <li><span class="takeaway-mark">✓</span>Intention in frequency work matters because your focused awareness collapses quantum potential into physical reality.</li>
+      </ul>
+    </div>
+
+    <div class="callout">
+      <p>"Everything is both wave and particle.<br>Everything is potential waiting for observation.<br>And you — right now — are the observer."</p>
+    </div>
+  </div>
+
+  <!-- COMPLETION -->
+  <div class="section">
+    <div class="completion-block">
+      <div class="completion-title">MARK THIS LESSON COMPLETE</div>
+      <div class="completion-subtitle">Complete all reflections above, then seal your intention.</div>
+      <button class="complete-btn" id="complete-btn" onclick="markComplete()">
+        ⟡ Mark Complete · +10 XP
+      </button>
+      <div class="xp-awarded" id="xp-message">
+        ✦ +10 XP Awarded · Q2 Complete ✦
+      </div>
+    </div>
+  </div>
+
+  <!-- NEXT LESSON -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">NEXT</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="section-title">What Comes Next</div>
+    <div class="next-lesson-card" onclick="showToast('Q3 — Superposition coming soon')">
+      <div>
+        <div class="next-label">UP NEXT · Q3</div>
+        <div class="next-title">Superposition</div>
+        <div class="next-subtitle">Existing in Multiple States — how quantum systems hold all possibilities simultaneously until the moment of observation</div>
+      </div>
+      <div class="next-arrow">→</div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Save Bar -->
+<div id="save-bar">
+  <div class="save-status">Auto-save: <span id="save-time">—</span></div>
+  <div class="save-actions">
+    <input type="file" id="import-file" accept=".json" onchange="importData(event)">
+    <button class="save-btn import" onclick="document.getElementById('import-file').click()">IMPORT</button>
+    <button class="save-btn export" onclick="exportData()">EXPORT JSON</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════
+// WAVE HERO ANIMATION
+// ══════════════════════════════════════
+const heroCanvas = document.getElementById('wave-hero');
+const hCtx = heroCanvas.getContext('2d');
+let hTime = 0;
+
+function resizeHero() {
+  heroCanvas.width = heroCanvas.offsetWidth * window.devicePixelRatio;
+  heroCanvas.height = heroCanvas.offsetHeight * window.devicePixelRatio;
+  hCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
+}
+resizeHero();
+window.addEventListener('resize', resizeHero);
+
+function animateHero() {
+  const w = heroCanvas.offsetWidth, h = heroCanvas.offsetHeight;
+  hCtx.clearRect(0, 0, w, h);
+  hTime += 0.018;
+
+  const numWaves = 4;
+  for (let wv = 0; wv < numWaves; wv++) {
+    const offset = (wv / numWaves) * Math.PI * 2;
+    const amp = 18 + wv * 5;
+    const freq = 0.018 - wv * 0.003;
+    const speed = 1 + wv * 0.4;
+    const alpha = 0.12 + wv * 0.07;
+
+    hCtx.beginPath();
+    hCtx.moveTo(0, h / 2);
+    for (let x = 0; x <= w; x += 2) {
+      const y = h / 2 + Math.sin(x * freq + hTime * speed + offset) * amp
+                       + Math.sin(x * freq * 1.7 + hTime * (speed * 0.6) + offset * 1.3) * (amp * 0.4);
+      x === 0 ? hCtx.moveTo(x, y) : hCtx.lineTo(x, y);
+    }
+
+    const grad = hCtx.createLinearGradient(0, 0, w, 0);
+    if (wv % 2 === 0) {
+      grad.addColorStop(0, `rgba(79,195,247,0)`);
+      grad.addColorStop(0.5, `rgba(79,195,247,${alpha})`);
+      grad.addColorStop(1, `rgba(79,195,247,0)`);
+    } else {
+      grad.addColorStop(0, `rgba(201,168,76,0)`);
+      grad.addColorStop(0.5, `rgba(201,168,76,${alpha * 0.7})`);
+      grad.addColorStop(1, `rgba(201,168,76,0)`);
+    }
+    hCtx.strokeStyle = grad;
+    hCtx.lineWidth = 1.5;
+    hCtx.stroke();
+  }
+
+  // Particles
+  for (let i = 0; i < 12; i++) {
+    const px = ((i / 12) * w + hTime * 25 * (i % 3 === 0 ? 1 : -0.7)) % w;
+    const py = h / 2 + Math.sin(px * 0.018 + hTime + i) * 22;
+    hCtx.beginPath();
+    hCtx.arc(px, py, 1.5, 0, Math.PI * 2);
+    hCtx.fillStyle = i % 3 === 0 ? 'rgba(201,168,76,0.6)' : 'rgba(79,195,247,0.5)';
+    hCtx.fill();
+  }
+
+  requestAnimationFrame(animateHero);
+}
+animateHero();
+
+// ══════════════════════════════════════
+// DOUBLE SLIT EXPERIMENT
+// ══════════════════════════════════════
+const slitCanvas = document.getElementById('dbl-slit');
+const sCtx = slitCanvas.getContext('2d');
+let observed = false;
+let particles = [];
+let pattern = [];
+let frameCount = 0;
+let animId;
+
+function setupSlit() {
+  slitCanvas.width = slitCanvas.offsetWidth * Math.min(window.devicePixelRatio, 2);
+  slitCanvas.height = 280 * Math.min(window.devicePixelRatio, 2);
+  sCtx.scale(Math.min(window.devicePixelRatio, 2), Math.min(window.devicePixelRatio, 2));
+  particles = [];
+  pattern = [];
+  frameCount = 0;
+}
+setupSlit();
+window.addEventListener('resize', setupSlit);
+
+function getSlitDims() {
+  const w = slitCanvas.offsetWidth, h = 280;
+  return {
+    w, h,
+    sourceX: 40,
+    barrierX: w * 0.38,
+    screenX: w - 30,
+    slitY1: h * 0.38,
+    slitY2: h * 0.62,
+    slitH: 18
+  };
+}
+
+function fireParticle() {
+  const d = getSlitDims();
+  particles.push({
+    x: d.sourceX,
+    y: d.h / 2,
+    targetY: null,
+    speed: 2.5 + Math.random() * 1.5,
+    phase: Math.random() * Math.PI * 2,
+    passed: false,
+    done: false
+  });
+}
+
+function getTargetY(p) {
+  const d = getSlitDims();
+  if (observed) {
+    // Two bands behavior
+    const slit = Math.random() < 0.5 ? 1 : 2;
+    const center = slit === 1 ? d.slitY1 : d.slitY2;
+    return center + (Math.random() - 0.5) * 40;
+  } else {
+    // Interference pattern
+    const centerY = d.h / 2;
+    const maxAmp = d.h * 0.42;
+    const r = Math.random();
+    // Gaussian envelope with interference fringes
+    const gaussian = () => {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+    };
+    const spread = gaussian() * maxAmp * 0.35;
+    // Quantize to fringes
+    const fringeSpacing = d.h * 0.09;
+    const fringe = Math.round(spread / fringeSpacing);
+    return centerY + fringe * fringeSpacing + (Math.random() - 0.5) * (fringeSpacing * 0.4);
+  }
+}
+
+function drawSlit() {
+  const d = getSlitDims();
+  sCtx.clearRect(0, 0, d.w, d.h);
+
+  // Background
+  sCtx.fillStyle = '#030810';
+  sCtx.fillRect(0, 0, d.w, d.h);
+
+  // Grid lines
+  sCtx.strokeStyle = 'rgba(255,255,255,0.02)';
+  sCtx.lineWidth = 0.5;
+  for (let y = 0; y < d.h; y += 20) {
+    sCtx.beginPath(); sCtx.moveTo(0, y); sCtx.lineTo(d.w, y); sCtx.stroke();
+  }
+
+  // Screen accumulated pattern
+  if (pattern.length > 0) {
+    const maxHits = Math.max(...pattern.map(p => p.hits || 0), 1);
+    for (const p of pattern) {
+      const intensity = (p.hits || 0) / maxHits;
+      const color = observed ? `rgba(201,168,76,${intensity * 0.85})` : `rgba(79,195,247,${intensity * 0.85})`;
+      sCtx.fillStyle = color;
+      sCtx.fillRect(d.screenX - 3, p.y - 1.5, 6, 3);
+    }
+  }
+
+  // Screen
+  sCtx.strokeStyle = 'rgba(255,255,255,0.12)';
+  sCtx.lineWidth = 2;
+  sCtx.beginPath(); sCtx.moveTo(d.screenX, 0); sCtx.lineTo(d.screenX, d.h); sCtx.stroke();
+
+  // Barrier
+  sCtx.fillStyle = 'rgba(255,255,255,0.15)';
+  sCtx.fillRect(d.barrierX - 3, 0, 6, d.slitY1 - d.slitH / 2);
+  sCtx.fillRect(d.barrierX - 3, d.slitY1 + d.slitH / 2, 6, d.slitY2 - d.slitH / 2 - (d.slitY1 + d.slitH / 2));
+  sCtx.fillRect(d.barrierX - 3, d.slitY2 + d.slitH / 2, 6, d.h - (d.slitY2 + d.slitH / 2));
+
+  // Slit labels
+  sCtx.fillStyle = 'rgba(79,195,247,0.4)';
+  sCtx.font = '9px Courier';
+  sCtx.fillText('SLIT A', d.barrierX + 6, d.slitY1);
+  sCtx.fillText('SLIT B', d.barrierX + 6, d.slitY2);
+
+  // Source
+  const srcPulse = 0.6 + 0.4 * Math.sin(frameCount * 0.12);
+  sCtx.beginPath();
+  sCtx.arc(d.sourceX, d.h / 2, 5 * srcPulse, 0, Math.PI * 2);
+  sCtx.fillStyle = observed ? 'rgba(201,168,76,0.9)' : 'rgba(79,195,247,0.9)';
+  sCtx.fill();
+
+  // Observer eye icon
+  if (observed) {
+    sCtx.fillStyle = 'rgba(201,168,76,0.7)';
+    sCtx.font = '14px serif';
+    sCtx.fillText('👁', d.barrierX - 7, d.slitY1 - d.slitH / 2 - 5);
+    sCtx.fillText('👁', d.barrierX - 7, d.slitY2 - d.slitH / 2 - 5);
+  }
+
+  // Moving particles
+  for (const p of particles) {
+    if (p.done) continue;
+    const alpha = p.passed ? 0.7 : 0.9;
+    sCtx.beginPath();
+    sCtx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+    sCtx.fillStyle = observed ? `rgba(201,168,76,${alpha})` : `rgba(79,195,247,${alpha})`;
+    sCtx.fill();
+
+    if (!observed && p.passed) {
+      // Draw wave trail
+      sCtx.strokeStyle = `rgba(79,195,247,0.08)`;
+      sCtx.lineWidth = 0.5;
+      sCtx.beginPath();
+      sCtx.arc(p.x - 10, p.targetY, 12, -Math.PI / 2, Math.PI / 2);
+      sCtx.stroke();
+    }
+  }
+
+  // Labels
+  sCtx.fillStyle = 'rgba(255,255,255,0.25)';
+  sCtx.font = '9px Courier';
+  sCtx.fillText('SOURCE', d.sourceX - 18, d.h - 8);
+  sCtx.fillText('BARRIER', d.barrierX - 18, d.h - 8);
+  sCtx.fillText('SCREEN', d.screenX - 18, d.h - 8);
+}
+
+function getPatternIndex(y) {
+  return pattern.findIndex(p => Math.abs(p.y - y) < 3);
+}
+
+function recordHit(y) {
+  const idx = getPatternIndex(y);
+  if (idx >= 0) {
+    pattern[idx].hits = (pattern[idx].hits || 0) + 1;
+  } else {
+    pattern.push({ y, hits: 1 });
+  }
+}
+
+function animateSlit() {
+  frameCount++;
+
+  if (frameCount % 4 === 0) fireParticle();
+
+  const d = getSlitDims();
+  for (const p of particles) {
+    if (p.done) continue;
+
+    if (!p.passed) {
+      p.x += p.speed;
+      if (p.x >= d.barrierX) {
+        // Determine if passes through a slit
+        const inSlit1 = Math.abs(p.y - d.slitY1) < d.slitH / 2;
+        const inSlit2 = Math.abs(p.y - d.slitY2) < d.slitH / 2;
+        if (!inSlit1 && !inSlit2) {
+          p.done = true;
+          continue;
+        }
+        p.passed = true;
+        p.targetY = getTargetY(p);
+      } else {
+        // Approach barrier
+        const distToBarrier = d.barrierX - p.x;
+        const t = 1 - distToBarrier / (d.barrierX - d.sourceX);
+        // Slight undulation approaching
+        p.y = d.h / 2 + Math.sin(p.x * 0.08 + p.phase + frameCount * 0.05) * (t * 15);
+      }
+    } else {
+      // Move toward target Y while traveling right
+      const dyToTarget = p.targetY - p.y;
+      p.y += dyToTarget * 0.05;
+      p.x += p.speed;
+      if (p.x >= d.screenX) {
+        recordHit(p.y);
+        p.done = true;
+      }
+    }
+  }
+
+  // Cleanup
+  particles = particles.filter(p => !p.done || p.x < d.screenX + 10).slice(-60);
+
+  drawSlit();
+  animId = requestAnimationFrame(animateSlit);
+}
+animateSlit();
+
+function toggleObservation() {
+  observed = !observed;
+  const btn = document.getElementById('observe-toggle');
+  btn.textContent = `OBSERVER: ${observed ? 'ON' : 'OFF'}`;
+  btn.classList.toggle('on', observed);
+
+  const status = document.getElementById('lab-status');
+  if (observed) {
+    status.innerHTML = '<span>OBSERVED</span> — Particles behave as particles. Two bands forming. Interference pattern destroyed.';
+  } else {
+    status.innerHTML = '<span>UNOBSERVED</span> — Particles are behaving as waves. Interference pattern forming.';
+  }
+  pattern = [];
+  particles = [];
+}
+
+function resetLab() {
+  pattern = [];
+  particles = [];
+  frameCount = 0;
+}
+
+// ══════════════════════════════════════
+// DE BROGLIE CALCULATOR
+// ══════════════════════════════════════
+const PLANCK = 6.626e-34;
+const PRESETS = {
+  electron: { mass: 9.109e-31, velocity: 2.187e6, label: 'electron at Bohr orbit speed' },
+  proton: { mass: 1.673e-27, velocity: 2187.0, label: 'slow proton' },
+  baseball: { mass: 0.145, velocity: 40, label: '145g baseball at 40 m/s (~90mph)' },
+  human: { mass: 70, velocity: 1.4, label: '70kg person walking' },
+  photon: { mass: null, velocity: null, label: 'photon at 500nm (visible green light)' }
+};
+
+function loadPreset(key) {
+  const p = PRESETS[key];
+  if (key === 'photon') {
+    document.getElementById('calc-mass').value = '0';
+    document.getElementById('calc-velocity').value = '3e8';
+    document.getElementById('calc-output').textContent = '500 nm';
+    document.getElementById('calc-context').textContent = 'Visible green light. The wavelength of a photon is directly measurable with a prism or diffraction grating. This is why you can see color.';
+    return;
+  }
+  document.getElementById('calc-mass').value = p.mass;
+  document.getElementById('calc-velocity').value = p.velocity;
+  calculate();
+}
+
+function calculate() {
+  const mass = parseFloat(document.getElementById('calc-mass').value);
+  const vel = parseFloat(document.getElementById('calc-velocity').value);
+  if (!mass || !vel || mass <= 0 || vel <= 0) {
+    document.getElementById('calc-output').textContent = '—';
+    document.getElementById('calc-context').textContent = '';
+    return;
+  }
+  const momentum = mass * vel;
+  const wavelength = PLANCK / momentum;
+
+  let display, context;
+  if (wavelength < 1e-15) {
+    display = `${(wavelength * 1e15).toExponential(2)} fm`;
+    context = 'Femtometer scale — smaller than an atomic nucleus. Unmeasurable by any current technology. The wave nature is physically real but practically undetectable.';
+  } else if (wavelength < 1e-12) {
+    display = `${(wavelength * 1e12).toExponential(2)} pm`;
+    context = 'Picometer scale — atomic bond length range. Wave properties are measurable using X-ray crystallography techniques.';
+  } else if (wavelength < 1e-9) {
+    display = `${(wavelength * 1e9).toFixed(3)} nm`;
+    context = 'Nanometer scale — within the range of electron microscopes. Wave behavior is directly observable and experimentally verified.';
+  } else if (wavelength < 1e-6) {
+    display = `${(wavelength * 1e9).toFixed(1)} nm`;
+    context = 'Nanometer scale. This is the realm where matter waves become detectable in laboratory conditions.';
+  } else if (wavelength < 1e-3) {
+    display = `${(wavelength * 1e6).toExponential(2)} μm`;
+    context = 'Micrometer scale. This wavelength, while technically real, is extraordinarily difficult to measure for objects of this mass.';
+  } else {
+    display = `${wavelength.toExponential(2)} m`;
+    context = 'This wavelength is far smaller than any atom. For macroscopic objects, the de Broglie wavelength exists but is physically unmeasurable — yet the mathematics are exact.';
+  }
+
+  document.getElementById('calc-output').textContent = display;
+  document.getElementById('calc-context').textContent = context;
+}
+calculate();
+
+// ══════════════════════════════════════
+// PROGRESS BAR
+// ══════════════════════════════════════
+function updateProgress() {
+  const scrollTop = window.scrollY;
+  const docH = document.body.scrollHeight - window.innerHeight;
+  const pct = Math.min((scrollTop / docH) * 100, 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+window.addEventListener('scroll', updateProgress, { passive: true });
+
+// ══════════════════════════════════════
+// INTERSECTION OBSERVER (Reveal)
+// ══════════════════════════════════════
+const sections = document.querySelectorAll('.section');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.08 });
+sections.forEach(s => io.observe(s));
+
+// ══════════════════════════════════════
+// LOCALSTORAGE SAVE/LOAD
+// ══════════════════════════════════════
+const SAVE_KEY = 'tfa_lesson_Q2';
+let xp = 0;
+let saveTimeout;
+
+function getData() {
+  return {
+    version: '1.0',
+    lesson: 'Q2',
+    timestamp: new Date().toISOString(),
+    reflections: {
+      r1: document.getElementById('reflect-1').value,
+      r2: document.getElementById('reflect-2').value,
+      r3: document.getElementById('reflect-3').value
+    },
+    xp: xp,
+    completed: document.getElementById('complete-btn').classList.contains('completed')
+  };
+}
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (d.reflections) {
+      document.getElementById('reflect-1').value = d.reflections.r1 || '';
+      document.getElementById('reflect-2').value = d.reflections.r2 || '';
+      document.getElementById('reflect-3').value = d.reflections.r3 || '';
+    }
+    if (d.xp) { xp = d.xp; updateXP(); }
+    if (d.completed) applyCompleted();
+    document.getElementById('save-time').textContent = formatTime(d.timestamp);
+  } catch (e) {}
+}
+
+function saveData() {
+  const d = getData();
+  localStorage.setItem(SAVE_KEY, JSON.stringify(d));
+  document.getElementById('save-time').textContent = 'just now';
+}
+
+function autoSave() {
+  clearTimeout(saveTimeout);
+  saveTimeout = setTimeout(saveData, 900);
+}
+
+function exportData() {
+  const d = getData();
+  const blob = new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `tfa_Q2_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  showToast('Journal exported ✦');
+}
+
+function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const d = JSON.parse(ev.target.result);
+      if (d.reflections) {
+        document.getElementById('reflect-1').value = d.reflections.r1 || '';
+        document.getElementById('reflect-2').value = d.reflections.r2 || '';
+        document.getElementById('reflect-3').value = d.reflections.r3 || '';
+      }
+      if (d.xp) { xp = d.xp; updateXP(); }
+      if (d.completed) applyCompleted();
+      saveData();
+      showToast('Journal imported ✦');
+    } catch {
+      showToast('Invalid file format');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+function formatTime(iso) {
+  if (!iso) return '—';
+  try {
+    return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  } catch { return '—'; }
+}
+
+// ══════════════════════════════════════
+// XP / COMPLETION
+// ══════════════════════════════════════
+function updateXP() {
+  document.getElementById('xp-display').textContent = `${xp} XP`;
+}
+
+function applyCompleted() {
+  const btn = document.getElementById('complete-btn');
+  btn.classList.add('completed');
+  btn.textContent = '✦ LESSON SEALED ✦';
+  document.getElementById('xp-message').classList.add('show');
+}
+
+function markComplete() {
+  if (document.getElementById('complete-btn').classList.contains('completed')) return;
+  xp += 10;
+  updateXP();
+  applyCompleted();
+  saveData();
+  showToast('✦ +10 XP · Q2 Sealed ✦');
+}
+
+// ══════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+loadData();
+updateProgress();
+</script>
+</body>
+</html>

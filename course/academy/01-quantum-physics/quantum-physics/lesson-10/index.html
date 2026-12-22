@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q10 — Cymatics | The Frequency Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0a1628;--n2:#0d1e38;--n3:#102040;--g:#4a9edd;--g2:#78b8ee;--gb:rgba(74,158,221,0.22);--gf:rgba(74,158,221,0.08);--w:#e8f0f8;--w2:rgba(232,240,248,0.72);--w3:rgba(232,240,248,0.38);--w4:rgba(232,240,248,0.06);--ok:#2a8a7a;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--n);color:var(--w);font-family:'Raleway',sans-serif;scroll-behavior:smooth}
+body{min-height:100vh;padding-bottom:80px}
+.progress-bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--w4);z-index:200}
+.progress-fill{height:100%;background:var(--g);transition:width .4s;width:0%}
+header{background:rgba(10,22,40,0.95);border-bottom:1px solid var(--gb);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:3px;z-index:100;backdrop-filter:blur(8px)}
+.hd-left{font-family:'Cinzel',serif;font-size:11px;color:var(--w3);letter-spacing:0.12em}
+.hd-right{font-family:'Cinzel',serif;font-size:11px;color:var(--g);letter-spacing:0.1em}
+.hero{text-align:center;padding:60px 24px 40px;max-width:800px;margin:0 auto}
+.eyebrow{font-family:'Cinzel',serif;font-size:11px;letter-spacing:0.22em;color:var(--g);margin-bottom:18px;opacity:0.8}
+.hero h1{font-family:'Cinzel',serif;font-size:44px;font-weight:700;color:var(--w);line-height:1.12;margin-bottom:12px}
+.hero h1 span{color:var(--g)}
+.gold-rule{width:80px;height:2px;background:var(--g);margin:24px auto;opacity:0.6}
+.hero-sub{font-size:16px;color:var(--w3);line-height:1.7;max-width:560px;margin:0 auto}
+.content{max-width:780px;margin:0 auto;padding:0 24px}
+.section{background:var(--n2);border:1px solid var(--gb);border-radius:12px;padding:28px;margin-bottom:20px}
+.section h2{font-family:'Cinzel',serif;font-size:15px;color:var(--g);letter-spacing:0.1em;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--gb)}
+.section p{font-size:14px;color:var(--w2);line-height:1.8;margin-bottom:12px}
+.section p:last-child{margin:0}
+.section p strong{color:var(--g2);font-weight:600}
+.section p em{color:var(--g);font-style:normal;font-weight:500}
+
+/* TABLES */
+.data-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+.data-table th{font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.1em;color:var(--g);padding:10px 14px;background:var(--gf);border:1px solid var(--gb);text-align:left}
+.data-table td{padding:10px 14px;border:1px solid rgba(74,158,221,0.1);color:var(--w2);line-height:1.6;vertical-align:top}
+.data-table tr:nth-child(even) td{background:rgba(0,0,0,0.15)}
+.data-table td:first-child{color:var(--g2);font-weight:600}
+
+/* CYMATIC VISUALIZER */
+.viz-section{background:var(--n2);border:1px solid var(--gb);border-radius:12px;padding:28px;margin-bottom:20px}
+.viz-section h2{font-family:'Cinzel',serif;font-size:15px;color:var(--g);letter-spacing:0.1em;margin-bottom:6px}
+.viz-sub{font-size:12px;color:var(--w3);margin-bottom:22px;line-height:1.6}
+.viz-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.viz-tab{padding:8px 18px;border-radius:6px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:0.08em;cursor:pointer;transition:all .18s;border:1px solid var(--gb);background:var(--gf);color:var(--w3)}
+.viz-tab.active{background:var(--g);color:#080e30;border-color:var(--g)}
+.viz-panel{display:none}.viz-panel.active{display:block}
+
+/* CHLADNI CANVAS */
+.canvas-wrap{background:rgba(0,0,0,0.35);border:1px solid var(--gb);border-radius:10px;padding:16px;margin-bottom:16px;text-align:center}
+#chladniCanvas{width:100%;max-width:440px;height:auto;display:block;margin:0 auto;border-radius:6px}
+.ctrl-group{margin-bottom:14px}
+.ctrl-group label{font-family:'Cinzel',serif;font-size:10px;color:var(--g);letter-spacing:0.1em;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ctrl-group label span{font-size:14px;color:var(--g2)}
+.ctrl-group input[type=range]{width:100%;accent-color:var(--g);cursor:pointer}
+.freq-ticks{display:flex;justify-content:space-between;font-size:10px;color:var(--w3);letter-spacing:0.04em;margin-top:4px}
+#patternNote{font-size:12px;color:var(--w3);line-height:1.6;margin-top:12px;padding:10px 14px;background:var(--gf);border-radius:8px;border-left:2px solid var(--g)}
+
+/* FREQ REFERENCE TABLE */
+.freq-ref-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px}
+.freq-ref-table th{font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.08em;color:var(--g);padding:8px 12px;background:var(--gf);border:1px solid var(--gb);text-align:left}
+.freq-ref-table td{padding:8px 12px;border:1px solid rgba(74,158,221,0.1);color:var(--w2)}
+.freq-ref-table td:first-child{color:var(--g2);font-weight:600;font-family:'Cinzel',serif}
+.freq-ref-table tr:nth-child(even) td{background:rgba(0,0,0,0.12)}
+.complexity-badge{display:inline-block;padding:2px 7px;border-radius:10px;font-size:10px;letter-spacing:0.05em}
+.c-low{background:rgba(74,158,221,0.1);color:var(--g2);border:1px solid var(--gb)}
+.c-med{background:rgba(201,168,76,0.1);color:rgba(220,190,100,0.9);border:1px solid rgba(201,168,76,0.3)}
+.c-high{background:rgba(150,100,220,0.1);color:rgba(180,140,240,0.9);border:1px solid rgba(150,100,220,0.3)}
+
+/* EXPLORER - TAB 2 */
+.explorer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+@media(max-width:540px){.explorer-grid{grid-template-columns:1fr 1fr}}
+.exp-card{background:var(--n3);border:1px solid var(--gb);border-radius:8px;padding:14px 12px;cursor:pointer;transition:all .18s;text-align:center}
+.exp-card:hover{border-color:var(--g);background:var(--gf)}
+.exp-card.active{border-color:var(--g);background:rgba(74,158,221,0.12)}
+.exp-icon{font-size:22px;margin-bottom:6px}
+.exp-title{font-family:'Cinzel',serif;font-size:10px;color:var(--g);letter-spacing:0.08em}
+.exp-detail{background:var(--n3);border:1px solid var(--gb);border-radius:10px;padding:18px;display:none;margin-top:4px}
+.exp-detail.show{display:block}
+.exp-detail h4{font-family:'Cinzel',serif;font-size:12px;color:var(--g2);margin-bottom:8px;letter-spacing:0.06em}
+.exp-detail p{font-size:13px;color:var(--w2);line-height:1.7;margin-bottom:8px}
+.exp-detail p:last-child{margin:0}
+
+/* ACCORDION */
+.accordion{margin-top:8px}
+.acc-item{border:1px solid var(--gb);border-radius:8px;margin-bottom:7px;overflow:hidden}
+.acc-head{padding:12px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:'Cinzel',serif;font-size:12px;color:var(--g);letter-spacing:0.06em;background:var(--gf);transition:background .15s}
+.acc-head:hover{background:rgba(255,255,255,0.04)}
+.acc-body{display:none;padding:14px 16px;font-size:13px;color:var(--w2);line-height:1.75;border-top:1px solid var(--gb)}
+.acc-body.open{display:block}
+.acc-arrow{transition:transform .2s;font-size:11px}
+.acc-arrow.open{transform:rotate(180deg)}
+.acc-body strong{color:var(--g2)}
+
+/* CONCEPT GRID */
+.concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+@media(max-width:580px){.concept-grid{grid-template-columns:1fr}}
+.concept-card{background:var(--n3);border:1px solid var(--gb);border-radius:10px;padding:16px}
+.concept-card h4{font-family:'Cinzel',serif;font-size:11px;color:var(--g);letter-spacing:0.08em;margin-bottom:8px}
+.concept-card p{font-size:12px;color:var(--w3);line-height:1.65;margin:0}
+.concept-card .tfa{font-size:11px;color:var(--g2);margin-top:7px;padding-top:7px;border-top:1px solid var(--gb);display:block;line-height:1.5}
+
+/* PRACTICE STEPS */
+.practice-steps{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.ps{display:flex;gap:14px;padding:14px;background:var(--gf);border:1px solid var(--gb);border-radius:8px}
+.ps-n{font-family:'Cinzel',serif;font-size:13px;color:var(--g);min-width:28px;font-weight:700;padding-top:1px}
+.ps-t{font-size:13px;color:var(--w2);line-height:1.65}
+.ps-t strong{color:var(--g2);font-weight:600}
+
+/* RESOURCES */
+.res-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(232,240,248,0.05)}
+.res-item:last-child{border:none}
+.res-icon{font-size:15px;flex-shrink:0;padding-top:2px}
+.res-title{font-size:13px;color:var(--w);font-weight:500;margin-bottom:2px}
+.res-auth{font-size:11px;color:var(--g2);margin-bottom:3px}
+.res-desc{font-size:11px;color:var(--w3);line-height:1.5}
+
+/* REFLECTION */
+.reflection-prompt{background:var(--n3);border-left:3px solid var(--g);border-radius:0 8px 8px 0;padding:16px 18px;margin-bottom:12px}
+.reflection-prompt p{font-size:13px;color:var(--w2);line-height:1.65;font-style:italic;margin:0}
+textarea{width:100%;background:var(--w4);border:1px solid var(--gb);border-radius:8px;padding:12px;color:var(--w);font-family:'Raleway',sans-serif;font-size:13px;resize:vertical;min-height:88px;outline:none;line-height:1.6;transition:border-color .2s;margin-top:8px}
+textarea:focus{border-color:var(--g)}
+textarea::placeholder{color:var(--w3)}
+
+/* WORKSHOP */
+.workshop{background:var(--gf);border:1px dashed var(--gb);border-radius:12px;padding:22px;text-align:center;margin-bottom:20px}
+.workshop h3{font-family:'Cinzel',serif;font-size:13px;color:var(--g);letter-spacing:0.08em;margin-bottom:8px}
+.workshop p{font-size:12px;color:var(--w3);line-height:1.65}
+
+/* COMPLETION */
+.completion-box{background:var(--gf);border:1px solid var(--gb);border-radius:12px;padding:24px;text-align:center;margin-top:20px}
+.completion-box h3{font-family:'Cinzel',serif;font-size:14px;color:var(--g);letter-spacing:0.08em;margin-bottom:10px}
+.completion-box p{font-size:13px;color:var(--w3);margin-bottom:16px;line-height:1.6}
+.complete-btn{padding:12px 28px;border-radius:8px;background:var(--g);border:none;cursor:pointer;font-family:'Cinzel',serif;font-size:12px;font-weight:700;letter-spacing:0.1em;color:#080e30;transition:all .15s}
+.complete-btn:hover{background:var(--g2)}
+.complete-btn.done{background:var(--ok);cursor:default}
+.xp-flash{display:none;margin-top:12px;font-family:'Cinzel',serif;font-size:12px;color:var(--g);letter-spacing:0.08em}
+.xp-flash.show{display:block}
+
+/* NAV */
+.nav-lessons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:480px){.nav-lessons{grid-template-columns:1fr}}
+.nav-lesson{background:var(--n3);border:1px solid var(--gb);border-radius:12px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;text-decoration:none;transition:all .18s}
+.nav-lesson:hover{background:var(--gf);border-color:var(--g)}
+.nav-lesson.prev{flex-direction:row-reverse}
+.nav-label{font-size:10px;color:var(--w3);font-family:'Cinzel',serif;letter-spacing:0.12em;margin-bottom:4px;text-transform:uppercase}
+.nav-title{font-size:13px;color:var(--w);font-family:'Cinzel',serif}
+.nav-arrow{font-size:20px;color:var(--g)}
+
+/* SAVE BAR */
+.save-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(10,22,40,0.97);border-top:1px solid var(--gb);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;z-index:100;backdrop-filter:blur(8px)}
+.save-status{font-size:11px;color:var(--w3);font-family:'Cinzel',serif;letter-spacing:0.08em}
+.save-btns{display:flex;gap:8px}
+.save-btn{padding:7px 14px;border-radius:6px;font-family:'Cinzel',serif;font-size:10px;font-weight:600;letter-spacing:0.08em;cursor:pointer;transition:all .15s;border:1px solid var(--gb)}
+.save-btn.primary{background:var(--g);color:#080e30;border-color:var(--g)}.save-btn.primary:hover{background:var(--g2)}
+.save-btn.ghost{background:var(--gf);color:var(--g)}.save-btn.ghost:hover{background:rgba(255,255,255,0.06)}
+#importFile{display:none}
+</style>
+</head>
+<body>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<header>
+  <div class="hd-left">THE FREQUENCY ACADEMY · QUANTUM PHYSICS & SCIENCES</div>
+  <div class="hd-right">Q10 · LESSON 10 OF 16</div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">QUANTUM PHYSICS & SCIENCES · Q10</div>
+  <h1>Cymatics — <span>Sound Made Visible</span></h1>
+  <div class="gold-rule"></div>
+  <p class="hero-sub">When frequency passes through matter, it does not simply travel through it — it organizes it. Sand arranges itself into perfect geometry. Water holds the shape of a tone. The patterns you see in nature are not decoration. They are the visible signature of vibration.</p>
+</div>
+
+<div style="max-width:840px;margin:0 auto 32px;padding:0 24px">
+  <div style="background:var(--n2);border:1px solid var(--gb);border-radius:12px;padding:20px 24px;display:flex;align-items:center;gap:14px">
+    <div style="font-size:24px">🎬</div>
+    <div>
+      <div style="font-family:Cinzel,serif;font-size:11px;color:var(--g);letter-spacing:0.1em;margin-bottom:4px">VIDEO LESSON</div>
+      <div style="font-size:13px;color:var(--w3);line-height:1.5">A video transmission for this lesson is coming soon. The interactive lesson below contains the full teaching content — explore it now and the video will be added here when available.</div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- TRANSMISSION -->
+  <div class="section">
+    <h2>The Transmission</h2>
+    <p>In 1787, a German physicist ran a violin bow along the edge of a metal plate dusted with sand. What happened next could not be explained by any science of the time. The sand moved — not randomly, not chaotically — but into precise geometric patterns. Stars. Mandalas. Forms that looked like snowflakes and flowers and sacred diagrams drawn in ancient temples.</p>
+    <p>The sand had simply gone where the vibration wasn't. The still points of the plate — the places where sound waves interfered and cancelled — became the architecture. Vibration did the building.</p>
+    <p>This is cymatics: the study of visible sound. The proof that frequency does not merely travel through matter. It <em>shapes</em> matter. And once you see this, you cannot look at a snowflake, a nautilus shell, or a galaxy arm without understanding that you are looking at a frozen frequency — matter that has been organized by vibration into form.</p>
+  </div>
+
+  <!-- HOW CYMATICS WORKS -->
+  <div class="section">
+    <h2>The Mechanics: How Sound Becomes Form</h2>
+    <p>The classic demonstration uses a flat metal plate, fine sand, and a tone generator. A pure frequency is played through a speaker attached beneath the plate. The plate vibrates at that frequency. Some areas move intensely — the antinodes. Other areas remain completely still — the nodal lines. Sand bounces away from movement and collects at stillness, revealing the wave pattern as visible geometry.</p>
+    <p>The result is a Chladni figure: a geometric pattern that is a direct map of the standing wave inside the plate. Same frequency, same plate, same pattern — every time. The relationship between frequency and form is <strong>consistent and reproducible</strong>. This is physics, not art. And the patterns it produces look extraordinarily like the forms nature builds everywhere.</p>
+
+    <table class="data-table" style="margin-top:20px">
+      <thead><tr><th>Observation</th><th>What It Reveals</th></tr></thead>
+      <tbody>
+        <tr><td>Low frequencies → simple patterns</td><td>Fundamental vibrations create fundamental forms — basic symmetries and divisions</td></tr>
+        <tr><td>Higher frequencies → more complexity</td><td>Complexity in vibration produces complexity in form — more nodal lines, more geometry</td></tr>
+        <tr><td>Same frequency always creates same pattern</td><td>The frequency-form relationship is a physical law, not a probability — it is reproducible</td></tr>
+        <tr><td>Patterns mirror forms found in nature</td><td>Natural forms may emerge from the same vibrational templates cymatics reveals</td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:16px">Hans Jenny, the Swiss scientist who coined the term cymatics in the 1960s, spent 14 years documenting these patterns across sand, powder, paste, and liquid. His conclusion: <strong>sound is the creative principle</strong>. Not a metaphor for creation — a mechanism of it. His complete photographic documentation is available at archive.org.</p>
+  </div>
+
+  <!-- THE HISTORY -->
+  <div class="section">
+    <h2>A History of Seeing Sound</h2>
+    <table class="data-table">
+      <thead><tr><th>Year</th><th>Researcher</th><th>Contribution</th></tr></thead>
+      <tbody>
+        <tr><td>1680</td><td>Robert Hooke (England)</td><td>First observed nodal patterns on vibrating glass plates covered with flour — the forgotten predecessor</td></tr>
+        <tr><td>1787</td><td>Ernst Chladni (Germany)</td><td>Bow on metal plate creates geometric sand patterns. Named "Father of Acoustics." Demonstrated for Napoleon. Chladni figures are named for him.</td></tr>
+        <tr><td>1815</td><td>Sophie Germain (France)</td><td>Developed the mathematical theory explaining Chladni patterns. Won the Paris Academy prize three times before being accepted.</td></tr>
+        <tr><td>1967–74</td><td>Hans Jenny (Switzerland)</td><td>Coined "cymatics." 14 years of systematic documentation across multiple media. Published over 350 photographs. Available at archive.org.</td></tr>
+        <tr><td>Contemporary</td><td>Alexander Lauterwasser</td><td><em>Water Sound Images</em> — extended cymatics into water as medium, from sine waves to Beethoven compositions</td></tr>
+        <tr><td>1990s–2014</td><td>Masaru Emoto (Japan)</td><td>Photographed water crystals after exposure to words, music, and intention. Widely read, but scientifically contested — see note below.</td></tr>
+      </tbody>
+    </table>
+
+    <div style="background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.22);border-radius:8px;padding:14px 16px;margin-top:16px">
+      <div style="font-family:'Cinzel',serif;font-size:10px;color:rgba(220,190,100,0.9);letter-spacing:0.12em;margin-bottom:6px">NOTE ON EMOTO'S RESEARCH</div>
+      <p style="font-size:13px;margin:0">Emoto's water crystal work is culturally significant but <strong style="color:rgba(220,190,100,0.8)">not scientifically validated</strong>. His methodology has been criticized for small sample sizes and subjective crystal selection. A triple-blind replication study failed to reproduce results under controlled conditions. What rigorous science does confirm: water structure is affected by electromagnetic fields; sound waves create measurable patterns in water; water can hold temporary molecular structure. Hold the specific claims lightly. Engage the underlying principle seriously.</p>
+    </div>
+  </div>
+
+  <!-- PATTERNS IN NATURE -->
+  <div class="section">
+    <h2>Nature as Cymatic Phenomenon</h2>
+    <p>The patterns that appear on a Chladni plate are not unique to the laboratory. They appear at every scale of nature — from the molecular to the galactic. The same mathematics that governs wave interference governs the architecture of living form.</p>
+    <p>Snowflakes have six-fold symmetry because water's molecular bonding angle creates hexagonal geometry when crystallizing — the same hexagonal pattern that appears in cymatics at specific frequencies. Flower petals occur in Fibonacci numbers (3, 5, 8, 13) because phyllotaxis — the arrangement of plant structures — follows the same mathematical ratios that emerge in standing wave interference patterns. Sunflower seeds spiral in 34 and 55 — consecutive Fibonacci numbers. Nautilus shells follow a logarithmic spiral at ratios closely approximating φ, the golden ratio. Galaxy arms follow logarithmic spirals at approximately 12 degrees. Hurricane structure follows the same spiral from atmospheric pressure differentials.</p>
+    <p>The same pattern at every scale. From sand particles on a plate to the arms of galaxies. This is the question cymatics forces into focus: <strong>is nature a cymatic phenomenon?</strong> Are the forms of biology not arbitrary — but the natural geometry of the frequencies at which matter organizes? Rupert Sheldrake's controversial but seriously argued morphogenetic field hypothesis suggests exactly this: that organisms tune into resonant frequency patterns that guide their development. Cymatics offers a visible mechanism for how that might work.</p>
+
+    <table class="data-table" style="margin-top:16px">
+      <thead><tr><th>Natural Form</th><th>Mathematical Pattern</th><th>Cymatic Connection</th></tr></thead>
+      <tbody>
+        <tr><td>Snowflakes</td><td>6-fold symmetry</td><td>Hexagonal patterns appear in cymatics at specific frequencies; water's molecular geometry</td></tr>
+        <tr><td>Flower petals</td><td>Fibonacci numbers 3, 5, 8, 13</td><td>Fibonacci ratios emerge consistently in standing wave interference patterns</td></tr>
+        <tr><td>Sunflower spirals</td><td>34 and 55 (Fibonacci)</td><td>Optimal packing follows the same math as wave interference — maximum efficiency</td></tr>
+        <tr><td>Nautilus shell</td><td>Logarithmic spiral ≈ φ</td><td>The same spiral appears in cymatics, galaxies, hurricanes, and cochlear geometry</td></tr>
+        <tr><td>DNA double helix</td><td>34 × 21 ångströms per cycle</td><td>Both 34 and 21 are consecutive Fibonacci numbers; the golden angle governs the helix</td></tr>
+        <tr><td>Galaxy arms</td><td>Logarithmic spiral ~12°</td><td>Same mathematics as shells and cymatics at cosmic scale — as above, so below</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SOUND, WATER, YOU -->
+  <div class="section">
+    <h2>Sound, Water, and the Body</h2>
+    <p>The human body is not solid. It is approximately <strong>70% water</strong>. The brain is 75% water. Blood is 83% water. You are a liquid medium — the ideal environment for cymatics. If sound waves create measurable geometric patterns in a shallow dish of water on a speaker, what is happening to the water inside you when you are bathed in specific frequencies?</p>
+    <p>This is not a rhetorical question. It is the applied physics of the body. When you sustain a tone — humming, chanting OM, or toning vowel sounds — you create standing waves in your tissues. The areas of maximum resonance change with pitch. Your chest, skull, and abdomen each have natural resonant frequencies. Sustained tonal practice is cymatic medicine: you are reorganizing fluid systems from the inside using sound as the organizing force.</p>
+    <p>The choice of what you listen to, what you speak, what tones you sustain in your body — these are not merely aesthetic preferences. They are frequency decisions. And cymatics shows precisely what frequency does to matter.</p>
+
+    <div style="background:var(--gf);border-left:2px solid var(--g);border-radius:0 8px 8px 0;padding:14px 16px;margin-top:16px">
+      <p style="font-size:13px;margin:0;color:var(--w2)"><strong style="color:var(--g2)">On water structuring:</strong> When you charge water with frequency devices, you are applying cymatics. You are introducing coherent frequencies into a water medium and allowing the water's molecular structure to reorganize around those frequencies. Structured water is cymatically organized water. This gives a physical mechanism to practices that otherwise remain abstract. Cymatics is the explanation.</p>
+    </div>
+  </div>
+
+  <!-- CYMATICS AND QUANTUM -->
+  <div class="section">
+    <h2>Cymatics and the Quantum Foundations</h2>
+    <p>Cymatics is where every principle covered in the Q series becomes visually demonstrable. You can watch the quantum on a Chladni plate.</p>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <h4>Wave-Particle Duality</h4>
+        <p>Sound is wave; the geometric pattern is form — particle-like organization. Vibration manifests as both simultaneously. The duality is not abstract here. It is visible.</p>
+        <span class="tfa">→ The Chladni plate is duality made literal: invisible wave creates visible structure. One phenomenon, two expressions.</span>
+      </div>
+      <div class="concept-card">
+        <h4>Superposition</h4>
+        <p>All possible patterns exist in potential until a specific frequency is applied — collapsing the infinite possibilities into one precise geometric form.</p>
+        <span class="tfa">→ The plate holds all its possible nodal patterns simultaneously until observation (frequency) selects one. This is superposition as physics you can see.</span>
+      </div>
+      <div class="concept-card">
+        <h4>Coherence</h4>
+        <p>Coherent frequencies create coherent patterns. Incoherent — mixed, noisy — frequencies produce chaos. The geometry is only as organized as the signal.</p>
+        <span class="tfa">→ This is why frequency precision matters. A coherent single tone creates a clean Chladni figure. Noise creates disorder. Your field is only as coherent as your signal.</span>
+      </div>
+      <div class="concept-card">
+        <h4>Zero Point Field</h4>
+        <p>The sea of energy from which vibration draws matter into organized form. Cymatics makes visible the moment potential energy becomes structured matter.</p>
+        <span class="tfa">→ Before the tone plays, the sand is in potential. When frequency is applied, form emerges from that potential. This is the ZPF-to-form transition, visible.</span>
+      </div>
+      <div class="concept-card">
+        <h4>Resonance (Q11)</h4>
+        <p>Cymatic patterns form most powerfully at the plate's natural resonant frequencies. Resonance is the mechanism by which frequency produces maximum pattern clarity.</p>
+        <span class="tfa">→ The most beautiful, complex Chladni patterns form at resonant frequencies — not arbitrary frequencies. Resonance selects which patterns emerge most fully.</span>
+      </div>
+      <div class="concept-card">
+        <h4>Entanglement / Field</h4>
+        <p>Cymatic patterns may propagate through connected fields instantaneously. Morphogenetic fields are theorized to work on this principle — resonance at a distance.</p>
+        <span class="tfa">→ Sympathetic vibration without contact is the acoustic version of entanglement. The tuned system responds to the signal without being touched by it.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE VISUALIZER -->
+  <div class="viz-section">
+    <h2>Cymatics Explorer</h2>
+    <p class="viz-sub">Two tools to make cymatic principles tangible. The pattern visualizer simulates Chladni nodal geometry across the frequency range. The nature explorer connects cymatic mathematics to the forms you see in the living world.</p>
+
+    <div class="viz-tabs">
+      <button class="viz-tab active" onclick="switchVizTab('pattern', this)">Pattern Visualizer</button>
+      <button class="viz-tab" onclick="switchVizTab('nature', this)">Cymatics in Nature</button>
+    </div>
+
+    <!-- TAB 1: CHLADNI VISUALIZER -->
+    <div class="viz-panel active" id="tab-pattern">
+      <p style="font-size:13px;color:var(--w3);line-height:1.6;margin-bottom:18px">Drag the slider to see how different frequencies produce different nodal patterns. The sand in a real Chladni experiment moves to the still points of the plate — the nodal lines — creating the geometry you see here. Lower frequencies produce simpler patterns; higher frequencies produce complex, mandala-like geometry.</p>
+
+      <div class="canvas-wrap">
+        <canvas id="chladniCanvas" width="440" height="440"></canvas>
+      </div>
+
+      <div class="ctrl-group">
+        <label>FREQUENCY &nbsp;<span id="freqVal">155</span> Hz</label>
+        <input type="range" id="freqSlider" min="0" max="100" value="0" oninput="updateChladni()">
+        <div class="freq-ticks"><span>100 Hz</span><span>500 Hz</span><span>1500 Hz</span><span>3500 Hz</span><span>6500 Hz</span></div>
+      </div>
+
+      <div id="patternNote">4-segment division — one of the simplest Chladni patterns. Low frequencies produce basic symmetry: few nodal lines, large resonant areas. This is the geometry that emerges from fundamental vibration.</div>
+
+      <h2 style="margin-top:24px;margin-bottom:12px">Reference Frequencies</h2>
+      <p style="font-size:12px;color:var(--w3);line-height:1.6;margin-bottom:10px">These are documented resonant frequencies for standard Chladni plate experiments (Harvard/UCSB physics demonstrations). Patterns vary by plate size and material — these are guidelines, not absolutes.</p>
+      <table class="freq-ref-table">
+        <thead><tr><th>Frequency</th><th>Pattern Type</th><th>Complexity</th></tr></thead>
+        <tbody>
+          <tr><td>155 Hz</td><td>4-segment division — good first demonstration</td><td><span class="complexity-badge c-low">Low</span></td></tr>
+          <tr><td>334 Hz</td><td>Basic grid — clear, clean nodal lines</td><td><span class="complexity-badge c-low">Low</span></td></tr>
+          <tr><td>467 Hz</td><td>Star pattern — aesthetically striking</td><td><span class="complexity-badge c-low">Low-Med</span></td></tr>
+          <tr><td>801 Hz</td><td>Complex star — beautiful symmetry</td><td><span class="complexity-badge c-med">Medium</span></td></tr>
+          <tr><td>839 Hz</td><td>Bowtie — distinctive formation</td><td><span class="complexity-badge c-med">Medium</span></td></tr>
+          <tr><td>1452 Hz</td><td>Multi-ring — intricate radial detail</td><td><span class="complexity-badge c-med">Med-High</span></td></tr>
+          <tr><td>3154 Hz</td><td>Flower / mandala — sacred geometry emerges</td><td><span class="complexity-badge c-high">High</span></td></tr>
+          <tr><td>4338 Hz</td><td>Diagonal squares — grid-like complexity</td><td><span class="complexity-badge c-high">High</span></td></tr>
+          <tr><td>6500 Hz</td><td>Ultra-complex — maximum intricacy visible</td><td><span class="complexity-badge c-high">Very High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TAB 2: NATURE EXPLORER -->
+    <div class="viz-panel" id="tab-nature">
+      <p style="font-size:13px;color:var(--w3);line-height:1.6;margin-bottom:18px">The same mathematical patterns that appear on a Chladni plate appear throughout nature at every scale. This is not coincidence — or it may not be. Select a form to explore the cymatic connection.</p>
+
+      <div class="explorer-grid">
+        <div class="exp-card" onclick="showExplorer('snow')"><div class="exp-icon">❄️</div><div class="exp-title">Snowflakes</div></div>
+        <div class="exp-card" onclick="showExplorer('flower')"><div class="exp-icon">🌸</div><div class="exp-title">Flowers</div></div>
+        <div class="exp-card" onclick="showExplorer('shell')"><div class="exp-icon">🐚</div><div class="exp-title">Shells</div></div>
+        <div class="exp-card" onclick="showExplorer('galaxy')"><div class="exp-icon">🌌</div><div class="exp-title">Galaxies</div></div>
+        <div class="exp-card" onclick="showExplorer('dna')"><div class="exp-icon">🧬</div><div class="exp-title">DNA</div></div>
+        <div class="exp-card" onclick="showExplorer('voice')"><div class="exp-icon">〰️</div><div class="exp-title">Your Voice</div></div>
+      </div>
+
+      <div class="exp-detail" id="ex-snow">
+        <h4>Snowflakes — Six-Fold Symmetry</h4>
+        <p>Every snowflake has six-fold symmetry — not because nature is decorating but because water's molecular bonding angle of 104.5° creates hexagonal geometry when crystallizing. Hexagonal patterns appear consistently in cymatics experiments at specific frequencies. The same mathematical constraint that governs wave interference governs ice formation at the molecular scale.</p>
+        <p>The deeper question cymatics opens: is a snowflake a cymatic phenomenon — water crystallizing in resonance with its own molecular frequency signature?</p>
+      </div>
+      <div class="exp-detail" id="ex-flower">
+        <h4>Flower Petals — Fibonacci Numbers</h4>
+        <p>Flower petal counts follow Fibonacci numbers: lilies have 3, buttercups have 5, delphiniums have 8, marigolds have 13. This reflects phyllotaxis — the mathematical arrangement of plant structures for optimal packing — governed by the same ratios that emerge in standing wave interference. Sunflower seeds spiral in 34 and 55, consecutive Fibonacci numbers. Pinecones in 8 and 13.</p>
+        <p>Nature optimizes using Fibonacci ratios. Cymatics demonstrates these ratios emerging naturally from vibration. The question is whether the optimization is acoustic in origin.</p>
+      </div>
+      <div class="exp-detail" id="ex-shell">
+        <h4>The Nautilus — Logarithmic Spiral</h4>
+        <p>The nautilus shell grows by adding chambers, each approximately 1.618 times larger — the golden ratio. This logarithmic spiral appears in: spiral galaxies, hurricanes, the cochlea of the inner ear, ram horns, seed arrangement, and cymatic water experiments at specific frequencies. The same form at every scale, from millimeters to light-years.</p>
+        <p>The cochlea — the spiral structure in your ear that translates sound into neural signal — is itself a cymatic spiral. You are hearing with cymatic geometry.</p>
+      </div>
+      <div class="exp-detail" id="ex-galaxy">
+        <h4>Spiral Galaxies — Cosmic Cymatics</h4>
+        <p>Spiral galaxies follow logarithmic spirals at approximately 12 degrees. NASA's NGC 1566 "Spanish Dancer" galaxy closely matches Fibonacci proportions. Hurricanes form the same spiral structure from atmospheric pressure dynamics. The geometry that appears in Chladni experiments appears at scales billions of light-years across.</p>
+        <p>As above, so below — this is not mysticism when it describes the same mathematical structure at every scale of nature. It is a statement about how the universe organizes matter. Cymatics may be the mechanism.</p>
+      </div>
+      <div class="exp-detail" id="ex-dna">
+        <h4>DNA — Fibonacci at the Molecular Level</h4>
+        <p>The DNA double helix measures 34 ångströms long by 21 ångströms wide per full cycle. Both 34 and 21 are consecutive Fibonacci numbers. The helix turns at a golden angle. The molecule that carries all biological information is encoded in the same mathematical geometry that emerges from vibrational field organization.</p>
+        <p>If morphogenetic fields guide biological development through resonance, the Fibonacci structure of DNA may not be arbitrary — it may be the molecular signature of the organizing frequency field.</p>
+      </div>
+      <div class="exp-detail" id="ex-voice">
+        <h4>Your Voice — Living Cymatics</h4>
+        <p>When you speak, sing, or tone, you create standing waves in air and in your body's fluid systems. Sustained tones create cymatic patterns in your tissues. The frequency at which you tone determines the geometry of the standing wave you are creating internally.</p>
+        <p>This is why OM chanting, vowel toning, and Gregorian practice produce measurable physiological effects — not just relaxation responses. You are restructuring fluid systems using sound as the organizing force. You are doing cymatics on yourself from the inside out. Your voice is a frequency device.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK REFERENCE / GLOSSARY -->
+  <div class="section">
+    <h2>Quick Reference</h2>
+    <div class="accordion" id="accWrap"></div>
+  </div>
+
+  <!-- PRACTICAL APPLICATION -->
+  <div class="section">
+    <h2>This Week's Practice</h2>
+    <p style="margin-bottom:16px">Cymatics is not a concept to understand — it is a principle to <em>inhabit</em>. This week, make your voice a conscious cymatic instrument. Five minutes per day for seven days.</p>
+    <div class="practice-steps">
+      <div class="ps"><div class="ps-n">1</div><div class="ps-t"><strong>Begin with humming.</strong> Find a quiet space. Sit or stand. Place one hand on your chest. Hum a comfortable, sustained tone. Feel where the vibration concentrates in your body. Notice the warmth and the resonance. You are creating a standing wave in your tissues.</div></div>
+      <div class="ps"><div class="ps-n">2</div><div class="ps-t"><strong>Explore different pitches.</strong> Hum lower, then higher, slowly. Notice how the resonance center moves — lower tones vibrate in the chest and belly; higher tones in the throat and skull. Different pitches create different cymatic patterns in different tissue regions. You are mapping your body's resonant geography.</div></div>
+      <div class="ps"><div class="ps-n">3</div><div class="ps-t"><strong>Tone the vowel sounds.</strong> Sustain AAAAH, OOOOH, EEEEE, each for 30 seconds. Each vowel creates a different resonant shape. Feel the difference in where and how they vibrate. These are not arbitrary sounds — different vowel shapes create different cymatic geometries in the vocal tract and chest cavity.</div></div>
+      <div class="ps"><div class="ps-n">4</div><div class="ps-t"><strong>Try OM or AUM.</strong> This ancient tone moves through multiple resonances in sequence: A (chest), U (throat), M (skull). The full cycle moves a standing wave through the body's resonant regions. Sustain it for at least 2 minutes. Notice what the body does after. This is the cymatic reason OM practice produces the physiological effects it does.</div></div>
+      <div class="ps"><div class="ps-n">5</div><div class="ps-t"><strong>Record your observations.</strong> Use the reflection prompts below. Note: what frequencies felt most natural, where the resonance was strongest, and what shifted in your state after the practice. Your natural resonant frequency is information about your current physiological state. It will change as you change.</div></div>
+    </div>
+  </div>
+
+  <!-- GO DEEPER -->
+  <div class="section">
+    <h2>Go Deeper</h2>
+    <div class="res-item">
+      <div class="res-icon">📖</div>
+      <div>
+        <div class="res-title">Hans Jenny — Cymatics: A Study of Wave Phenomena & Vibration</div>
+        <div class="res-auth">archive.org/details/hans-jenny-cymatics — Free, public domain</div>
+        <div class="res-desc">The primary source. Over 350 photographs documenting 14 years of cymatic experiments across sand, powder, paste, and liquid media. The most complete visual record of frequency producing form that exists. Start here.</div>
+      </div>
+    </div>
+    <div class="res-item">
+      <div class="res-icon">📖</div>
+      <div>
+        <div class="res-title">Alexander Lauterwasser — Water Sound Images</div>
+        <div class="res-auth">MACROmedia, 2006</div>
+        <div class="res-desc">Extends Jenny's work into water as the cymatic medium — from pure sine waves to the music of Beethoven. Documents how complex music creates complex water surface patterns. The most aesthetically extraordinary cymatic photography available.</div>
+      </div>
+    </div>
+    <div class="res-item">
+      <div class="res-icon">🎬</div>
+      <div>
+        <div class="res-title">Nigel Stanford — CYMATICS Music Video (2014)</div>
+        <div class="res-auth">YouTube — search "Nigel Stanford Cymatics"</div>
+        <div class="res-desc">The most visually compelling modern demonstration: Chladni plates, ferrofluid, Ruben's tube, water speakers. The music was composed after the cymatics experiments were filmed — the frequencies determined the music, not vice versa. The mechanism is completely visible.</div>
+      </div>
+    </div>
+    <div class="res-item">
+      <div class="res-icon">🔬</div>
+      <div>
+        <div class="res-title">Biophoton Research — Fritz-Albert Popp</div>
+        <div class="res-auth">International Institute of Biophysics</div>
+        <div class="res-desc">Popp's foundational research demonstrating that living cells emit coherent ultra-weak light — establishing that biological systems are electromagnetic transmitters and receivers. The coherence of the emission distinguishes healthy from stressed cells. Directly relevant to the cymatic understanding of biological organization.</div>
+      </div>
+    </div>
+    <div class="res-item">
+      <div class="res-icon">🌐</div>
+      <div>
+        <div class="res-title">tonegenerator.net — Online Tone Generator</div>
+        <div class="res-auth">Free tool</div>
+        <div class="res-desc">Use with headphones for the practice section. Set frequencies to 155, 334, 801, and 3154 Hz and feel the difference in each in your body. Cross-reference with the reference frequency table above. Direct experimentation is more instructive than description.</div>
+      </div>
+    </div>
+    <div class="res-item">
+      <div class="res-icon">🎬</div>
+      <div>
+        <div class="res-title">Up Next: Q11 — Resonance, The Destroyer and Healer</div>
+        <div class="res-auth">The Frequency Academy · Quantum Physics & Sciences</div>
+        <div class="res-desc">Cymatics shows what frequency does to matter. Resonance explains the mechanism — why some frequencies produce dramatic effects and others do not. The same law that built the Chladni pattern also brought down the Tacoma Narrows Bridge and shatters kidney stones without surgery.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REFLECTION -->
+  <div class="section">
+    <h2>Reflection Journal</h2>
+    <div class="reflection-prompt">
+      <p>What sounds, music, or voices do you notice affecting your state most powerfully? Now that you understand that sound is physically reorganizing the water in your body — what does that change about how you understand what you have been experiencing? Where do you want to be more intentional?</p>
+    </div>
+    <textarea id="ref1" placeholder="Write here — your responses are saved locally..." oninput="autoSave()"></textarea>
+
+    <div class="reflection-prompt" style="margin-top:16px">
+      <p>Your voice is a cymatic instrument. How does knowing this change how you think about the words you speak — to others, and to yourself? What would it mean to treat your internal monologue as a frequency environment you are living inside?</p>
+    </div>
+    <textarea id="ref2" placeholder="Write here — your responses are saved locally..." oninput="autoSave()"></textarea>
+
+    <div class="reflection-prompt" style="margin-top:16px">
+      <p>Where in nature have you noticed the forms cymatics reveals — spirals, hexagons, Fibonacci patterns? And where in your own life or work do you see vibration organizing structure? What would it mean to intentionally apply cymatic awareness — choosing coherent frequencies, sustaining coherent sound — as a daily practice?</p>
+    </div>
+    <textarea id="ref3" placeholder="Write here — your responses are saved locally..." oninput="autoSave()"></textarea>
+  </div>
+
+  <!-- WORKSHOP SLOT -->
+  <div class="workshop">
+    <h3>Live Workshop: Cymatics — Sound Made Visible</h3>
+    <p>A live deep-dive on this topic is coming soon. Recordings and supplemental materials will appear here once available. Members will be notified via the Academy portal.</p>
+  </div>
+
+  <!-- COMPLETION -->
+  <div class="completion-box">
+    <h3>Mark Lesson Complete</h3>
+    <p>When you have explored the pattern visualizer, completed this week's toning practice, and written at least one reflection — mark this lesson complete.</p>
+    <button class="complete-btn" id="completeBtn" onclick="markComplete()">Mark Complete · +10 XP</button>
+    <div class="xp-flash" id="xpFlash">✦ +10 XP Awarded</div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav-lessons">
+    <a class="nav-lesson prev" href="../lesson-9/">
+      <div class="nav-arrow">←</div>
+      <div>
+        <div class="nav-label">Previous · Q9</div>
+        <div class="nav-title">Quantum Tunnelling</div>
+      </div>
+    </a>
+    <a class="nav-lesson" href="../lesson-11/">
+      <div>
+        <div class="nav-label">Next · Q11</div>
+        <div class="nav-title">Resonance — Destroyer and Healer</div>
+      </div>
+      <div class="nav-arrow">→</div>
+    </a>
+  </div>
+
+</div><!-- /content -->
+
+<div class="save-bar">
+  <div class="save-status" id="saveStatus">Auto-save active</div>
+  <div class="save-btns">
+    <input type="file" id="importFile" accept=".json" onchange="importData(event)">
+    <button class="save-btn ghost" onclick="document.getElementById('importFile').click()">Import</button>
+    <button class="save-btn ghost" onclick="exportData()">Export</button>
+    <button class="save-btn primary" onclick="saveNow()">Save</button>
+  </div>
+</div>
+
+<script>
+var KEY = 'tfa_q10';
+var saveTimer;
+
+// ── CHLADNI PATTERN VISUALIZER ──
+var PATTERNS = [
+  {hz:155,  n:2, m:2, name:'4-Segment Division',        desc:'4-segment division — one of the simplest Chladni patterns. Low frequencies produce basic symmetry: few nodal lines, large resonant areas. This is the geometry that emerges from fundamental vibration.'},
+  {hz:200,  n:3, m:1, name:'Simple Cross',               desc:'Simple cross pattern — three-fold symmetry beginning to emerge. The nodal lines are still few and widely spaced. Complexity is directly proportional to frequency.'},
+  {hz:334,  n:2, m:3, name:'Basic Grid',                 desc:'Basic grid — clear, clean nodal lines forming a 6-segment pattern. This is a good demonstration frequency: visually simple and physically reproducible with standard equipment.'},
+  {hz:467,  n:4, m:2, name:'Star Pattern',               desc:'Star pattern at 467 Hz — one of the more aesthetically striking low-complexity forms. The sand organizes into a 6-point star with distinct symmetry axes. Visible in classroom demonstrations.'},
+  {hz:600,  n:5, m:2, name:'Double Star',                desc:'Double star — complexity beginning to build. More nodal lines, smaller resonant regions, the geometry becoming more intricate. Notice how each step in frequency adds organizational complexity.'},
+  {hz:801,  n:5, m:3, name:'Complex Star',               desc:'Complex star at 801 Hz — documented as one of the most beautiful mid-range Chladni patterns. The symmetry is precise and the pattern is reliably reproducible. Good filming frequency for demonstrations.'},
+  {hz:839,  n:4, m:4, name:'Bowtie Formation',           desc:'Bowtie at 839 Hz — a distinctive formation with a characteristic elongated central symmetry. Neighboring frequencies (800–850 Hz) produce a rapid progression of pattern changes. Small frequency shifts produce large geometric changes near resonant points.'},
+  {hz:1000, n:6, m:3, name:'Radial Mandala',             desc:'Radial mandala — at 1000 Hz the patterns begin showing the complexity more commonly associated with sacred geometry. The nodal line density is increasing rapidly. More energy, more structure.'},
+  {hz:1146, n:6, m:4, name:'Hexagonal Web',              desc:'Hexagonal web — the hexagonal geometry that appears in snowflakes, honeycombs, and carbon lattices appearing here from pure vibration. No blueprint. No instruction. Just frequency organizing matter into its natural efficient geometry.'},
+  {hz:1452, n:7, m:4, name:'Multi-Ring Star',            desc:'Multi-ring star at 1452 Hz — documented by Hans Jenny as a particularly photogenic pattern. The rings are visible and the star axes are pronounced. This is the frequency range where sand cymatics patterns begin resembling cellular biology under microscopy.'},
+  {hz:1560, n:8, m:3, name:'Unusual Formation',          desc:'Unusual formation at 1560 Hz — not all resonant frequencies produce symmetrical patterns. Some produce asymmetric, transitional geometry between two dominant forms. This pattern is one of the more unusual documented formations.'},
+  {hz:2000, n:8, m:5, name:'Dense Web',                  desc:'Dense web — at 2000 Hz the nodal lines have become numerous and the resonant regions small. The overall pattern is dense and intricate. Higher frequency = more complexity = more information encoded in the geometry.'},
+  {hz:2500, n:9, m:5, name:'Intricate Mandala',          desc:'Intricate mandala — the patterns at 2000–3000 Hz begin closely resembling the sacred geometry forms found in ancient architectural traditions worldwide. These forms were not invented. They may have been discovered — through cymatics, before the word existed.'},
+  {hz:3154, n:10,m:6, name:'Flower / Sacred Geometry',   desc:'Flower pattern at 3154 Hz — documented as one of the most striking high-frequency Chladni patterns. The flower-of-life geometry that appears in ancient temples worldwide — from Egypt to India to Mexico — appears here from pure vibration. Same frequency, same plate, every time.'},
+  {hz:3406, n:11,m:5, name:'Radial-to-Circular',         desc:'Radial-to-circular transition at 3406 Hz — a pattern that bridges radial symmetry and circular forms. The plate resonance is shifting between dominant mode shapes. This transition region between patterns is itself a form of information about how frequency produces form.'},
+  {hz:4000, n:12,m:6, name:'Dense Star Web',             desc:'Dense star web — at 4000 Hz the patterns have become complex enough that the individual nodal lines begin forming nested structures. Sub-patterns within patterns. Fractal-like organization emerging from a single pure tone.'},
+  {hz:4338, n:10,m:8, name:'Diagonal Squares',           desc:'Diagonal squares at 4338 Hz — a documented frequency that produces a grid-like pattern rotated 45° relative to the plate axes. The geometry at this frequency closely matches Metatron\'s Cube and other sacred geometric forms. Not metaphor — physics.'},
+  {hz:4754, n:8, m:7, name:'Return to Simplicity',       desc:'Return to simplicity at 4754 Hz — counterintuitively, some high frequencies produce simpler patterns than lower frequencies. The resonant mode structure of the plate determines this — not frequency alone. Complexity is non-linear.'},
+  {hz:5500, n:13,m:8, name:'Ultra-Complex Web',          desc:'Ultra-complex web — at 5500 Hz the nodal geometry has reached a density that approaches the visible limit of sand cymatics. At this point, finer particles (powder, lycopodium) are required to reveal the full pattern structure.'},
+  {hz:6500, n:14,m:9, name:'Maximum Intricacy',          desc:'Maximum intricacy at 6500 Hz — the upper limit of standard Chladni plate demonstrations. The pattern is extraordinarily complex and requires ear protection (MANDATORY at this frequency) and slow frequency sweeping to achieve. The geometry approaches the complexity of organic tissue cross-sections viewed under microscopy.'}
+];
+
+var animId;
+var vizT = 0;
+
+function getPatternIdx() {
+  var v = parseInt(document.getElementById('freqSlider').value);
+  return Math.round(v / 100 * (PATTERNS.length - 1));
+}
+
+function drawChladni() {
+  vizT += 0.008;
+  var idx = getPatternIdx();
+  var pd = PATTERNS[idx];
+  var canvas = document.getElementById('chladniCanvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var W = canvas.width, H = canvas.height;
+  var CX = W / 2, CY = H / 2;
+  var R = W * 0.45;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Background
+  var bg = ctx.createRadialGradient(CX, CY, 0, CX, CY, W * 0.55);
+  bg.addColorStop(0, '#0d1e38');
+  bg.addColorStop(1, '#060f1a');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  var n = pd.n, m = pd.m;
+  var breathe = 1 + 0.006 * Math.sin(vizT * 0.4);
+  var res = 220;
+
+  ctx.save();
+  ctx.translate(CX, CY);
+  ctx.beginPath();
+  ctx.arc(0, 0, R, 0, Math.PI * 2);
+  ctx.clip();
+
+  // Particle field
+  var pts = [];
+  for (var xi = 0; xi <= res; xi++) {
+    for (var yi = 0; yi <= res; yi++) {
+      var x = (xi / res - 0.5) * W * 0.9;
+      var y = (yi / res - 0.5) * H * 0.9;
+      var r = Math.sqrt(x * x + y * y);
+      if (r > R) continue;
+      var ang = Math.atan2(y, x);
+      var rn = r / R;
+      var z = Math.cos(n * Math.PI * rn) * Math.cos(m * ang + vizT * 0.05) +
+               Math.cos(m * Math.PI * rn) * Math.cos(n * ang + vizT * 0.05);
+      var nd = Math.abs(z);
+      if (nd < 0.2) {
+        pts.push({ x: x, y: y, i: 1 - nd / 0.2 });
+      }
+    }
+  }
+
+  pts.forEach(function(p) {
+    var a = p.i * 0.9;
+    var sz = p.i * 1.8 * breathe;
+    var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, sz);
+    g.addColorStop(0, 'rgba(74,158,221,' + a + ')');
+    g.addColorStop(1, 'rgba(74,158,221,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, sz, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  ctx.restore();
+
+  // Outer ring
+  ctx.beginPath();
+  ctx.arc(CX, CY, R, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(74,158,221,0.2)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Label
+  ctx.fillStyle = 'rgba(232,240,248,0.3)';
+  ctx.font = '11px Cinzel, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(pd.name.toUpperCase() + '  ·  ' + pd.hz + ' Hz', CX, H - 14);
+
+  animId = requestAnimationFrame(drawChladni);
+}
+
+function updateChladni() {
+  var idx = getPatternIdx();
+  var pd = PATTERNS[idx];
+  document.getElementById('freqVal').textContent = pd.hz;
+  document.getElementById('patternNote').textContent = pd.desc;
+}
+
+// ── NATURE EXPLORER ──
+var activeExplorer = null;
+function showExplorer(id) {
+  document.querySelectorAll('.exp-detail').forEach(function(d) { d.classList.remove('show'); });
+  document.querySelectorAll('.exp-card').forEach(function(c) { c.classList.remove('active'); });
+  if (activeExplorer === id) { activeExplorer = null; return; }
+  document.getElementById('ex-' + id).classList.add('show');
+  event.currentTarget.classList.add('active');
+  activeExplorer = id;
+}
+
+// ── VIZ TABS ──
+function switchVizTab(id, btn) {
+  document.querySelectorAll('.viz-tab').forEach(function(t) { t.classList.remove('active'); });
+  document.querySelectorAll('.viz-panel').forEach(function(p) { p.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+// ── ACCORDION ──
+var ACC = [
+  {t:'Cymatics — Definition and Origin',
+   b:'<strong>From Greek "kyma" (wave).</strong> The study of visible sound and vibration — how wave phenomena create visible patterns in matter. Coined by Hans Jenny in 1967, based on Ernst Chladni\'s 1787 discovery. Cymatics demonstrates that sound is not merely an auditory phenomenon but a formative force that organizes physical matter into precise, reproducible geometric forms. The same frequency always produces the same pattern — this is the foundational observation.'},
+  {t:'Chladni Patterns',
+   b:'<strong>Named for Ernst Chladni (1756–1827).</strong> Geometric patterns formed when a vibrating surface causes particles (sand, salt, powder) to collect at nodal lines — the still points of the wave. The sand migrates away from maximum vibration and accumulates where the surface is not moving, revealing the wave\'s structure as visible geometry. Same frequency, same plate, same pattern every time. The relationship is a physical law, not a probability.'},
+  {t:'Nodal Lines and Antinodes',
+   b:'<strong>Nodal lines</strong> are points or lines on a vibrating surface where there is no net displacement — where interfering waves cancel each other perfectly. Particles collect at nodal lines in cymatic experiments. <strong>Antinodes</strong> are the regions of maximum vibration — where the surface is moving most intensely. Sand bounces away from antinodes toward nodal lines. The pattern of nodal lines is the "fingerprint" of the frequency in that medium.'},
+  {t:'Standing Waves',
+   b:'<strong>A wave that appears stationary.</strong> Created when two waves of equal frequency travel in opposite directions and interfere. The result has fixed nodes (no movement) and antinodes (maximum movement). All cymatic patterns are standing wave phenomena. In the Chladni plate, sound bounces between the plate boundaries creating standing waves; the nodal pattern reveals where the standing wave is. When you tone or chant, your body creates standing waves internally.'},
+  {t:'Morphogenetic Fields',
+   b:'<strong>Proposed by biologist Rupert Sheldrake.</strong> Theoretical fields that guide biological development through resonance — not through chemical signals alone but through spatial frequency patterns that shape how cells organize. Controversial in mainstream biology but consistent with cymatic principles: if vibration creates form without a physical blueprint on a Chladni plate, morphogenetic fields offer a mechanism by which resonant frequency fields could guide biological architecture across generations. Not established science — a productive hypothesis.'},
+  {t:'Sonoluminescence',
+   b:'<strong>Light produced from sound waves in liquid.</strong> When ultrasonic sound waves create and collapse tiny cavitation bubbles in water, the implosion produces a brief flash of light — with temperatures approaching those on the surface of the sun. This is peer-reviewed, reproducible physics. Sound creating plasma-level temperatures. Evidence that sound\'s power to transform matter extends far beyond pattern formation. Directly relevant to understanding the energetic potential of cymatics as a physical phenomenon.'},
+  {t:'Fibonacci Sequence and Golden Ratio in Nature',
+   b:'Fibonacci numbers (1, 1, 2, 3, 5, 8, 13, 21, 34, 55...) and the golden ratio (φ ≈ 1.618) appear throughout natural forms: <br><br>· Sunflower seeds: 34 and 55 spirals<br>· Pinecone bracts: 8 and 13 spirals<br>· Flower petals: 3, 5, 8, 13, 21<br>· Nautilus chambers: each ~1.618× larger<br>· DNA helix: 34 × 21 ångströms per cycle<br>· Galaxy arms: logarithmic spiral<br><br>These ratios emerge consistently in standing wave interference mathematics. The question cymatics raises: are natural forms a product of vibrational field organization operating at these preferred ratios?'}
+];
+
+function buildAcc() {
+  var w = document.getElementById('accWrap');
+  ACC.forEach(function(item) {
+    var d = document.createElement('div');
+    d.className = 'acc-item';
+    d.innerHTML = '<div class="acc-head" onclick="toggleAcc(this)"><span>' + item.t + '</span><span class="acc-arrow">▾</span></div><div class="acc-body">' + item.b + '</div>';
+    w.appendChild(d);
+  });
+}
+function toggleAcc(head) {
+  var body = head.nextElementSibling;
+  var arrow = head.querySelector('.acc-arrow');
+  var isOpen = body.classList.contains('open');
+  document.querySelectorAll('.acc-body.open').forEach(function(b) { b.classList.remove('open'); });
+  document.querySelectorAll('.acc-arrow.open').forEach(function(a) { a.classList.remove('open'); });
+  if (!isOpen) { body.classList.add('open'); arrow.classList.add('open'); }
+}
+
+// ── COMPLETION ──
+function markComplete() {
+  var btn = document.getElementById('completeBtn');
+  if (btn.classList.contains('done')) return;
+  btn.classList.add('done');
+  btn.textContent = '✓ Complete';
+  document.getElementById('xpFlash').classList.add('show');
+  saveNow();
+}
+
+// ── SAVE / LOAD ──
+function getData() {
+  return {
+    v: 1, lesson: 'Q10', ts: new Date().toISOString(),
+    r1: document.getElementById('ref1').value,
+    r2: document.getElementById('ref2').value,
+    r3: document.getElementById('ref3').value,
+    done: document.getElementById('completeBtn').classList.contains('done')
+  };
+}
+function saveNow() {
+  localStorage.setItem(KEY, JSON.stringify(getData()));
+  document.getElementById('saveStatus').textContent = 'Saved ' + new Date().toLocaleTimeString();
+}
+function autoSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 90000);
+}
+function loadData() {
+  var raw = localStorage.getItem(KEY);
+  if (!raw) return;
+  try {
+    var d = JSON.parse(raw);
+    if (d.r1) document.getElementById('ref1').value = d.r1;
+    if (d.r2) document.getElementById('ref2').value = d.r2;
+    if (d.r3) document.getElementById('ref3').value = d.r3;
+    if (d.done) {
+      var btn = document.getElementById('completeBtn');
+      btn.classList.add('done'); btn.textContent = '✓ Complete';
+      document.getElementById('xpFlash').classList.add('show');
+    }
+    document.getElementById('saveStatus').textContent = 'Session restored';
+  } catch(e) {}
+}
+function exportData() {
+  saveNow();
+  var b = new Blob([JSON.stringify(getData(), null, 2)], {type: 'application/json'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = 'TFA_Q10_backup_' + Date.now() + '.json';
+  a.click();
+}
+function importData(e) {
+  var f = e.target.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function(ev) {
+    try {
+      var d = JSON.parse(ev.target.result);
+      localStorage.setItem(KEY, JSON.stringify(d));
+      loadData();
+    } catch(err) {}
+  };
+  r.readAsText(f);
+  e.target.value = '';
+}
+
+// ── PROGRESS BAR ──
+window.addEventListener('scroll', function() {
+  var doc = document.documentElement;
+  var sc = window.scrollY || doc.scrollTop;
+  var sh = doc.scrollHeight - doc.clientHeight;
+  document.getElementById('progressFill').style.width = (sh > 0 ? Math.min(100, sc / sh * 100) : 0) + '%';
+}, {passive: true});
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', function() {
+  buildAcc();
+  loadData();
+  updateChladni();
+  drawChladni();
+  window.addEventListener('resize', function() { updateChladni(); });
+});
+</script>
+</body>
+</html>

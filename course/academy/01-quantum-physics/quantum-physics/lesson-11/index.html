@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q11 — Resonance | The Frequency Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0a1628;--n2:#0d1e38;--n3:#102040;--g:#4a9edd;--g2:#78b8ee;--gb:rgba(74,158,221,0.22);--gf:rgba(74,158,221,0.08);--w:#e8f0f8;--w2:rgba(232,240,248,0.72);--w3:rgba(232,240,248,0.38);--w4:rgba(232,240,248,0.06);--ok:#2a8a7a;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--n);color:var(--w);font-family:'Raleway',sans-serif;scroll-behavior:smooth}
+body{min-height:100vh;padding-bottom:80px}
+.progress-bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--w4);z-index:200}
+.progress-fill{height:100%;background:var(--g);transition:width .4s;width:0%}
+header{background:rgba(10,22,40,0.95);border-bottom:1px solid var(--gb);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:3px;z-index:100;backdrop-filter:blur(8px)}
+.hd-left{font-family:'Cinzel',serif;font-size:11px;color:var(--w3);letter-spacing:0.12em}
+.hd-right{font-family:'Cinzel',serif;font-size:11px;color:var(--g);letter-spacing:0.1em}
+.hero{text-align:center;padding:60px 24px 40px;max-width:800px;margin:0 auto}
+.eyebrow{font-family:'Cinzel',serif;font-size:11px;letter-spacing:0.22em;color:var(--g);margin-bottom:18px;opacity:0.8}
+.hero h1{font-family:'Cinzel',serif;font-size:44px;font-weight:700;color:var(--w);line-height:1.12;margin-bottom:12px}
+.hero h1 span{color:var(--g)}
+.gold-rule{width:80px;height:2px;background:var(--g);margin:24px auto;opacity:0.6}
+.hero-sub{font-size:16px;color:var(--w3);line-height:1.7;max-width:560px;margin:0 auto}
+.content{max-width:780px;margin:0 auto;padding:0 24px}
+.section{background:var(--n2);border:1px solid var(--gb);border-radius:12px;padding:28px;margin-bottom:20px}
+.section h2{font-family:'Cinzel',serif;font-size:15px;color:var(--g);letter-spacing:0.1em;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--gb)}
+.section p{font-size:14px;color:var(--w2);line-height:1.8;margin-bottom:12px}
+.section p:last-child{margin:0}
+.section p strong{color:var(--g2);font-weight:600}
+.section p em{color:var(--g);font-style:normal;font-weight:500}
+
+/* COMPARISON TABLE */
+.compare-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+.compare-table th{font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.1em;color:var(--g);padding:10px 14px;background:var(--gf);border:1px solid var(--gb);text-align:left}
+.compare-table td{padding:10px 14px;border:1px solid rgba(74,158,221,0.1);color:var(--w2);line-height:1.6;vertical-align:top}
+.compare-table tr:nth-child(even) td{background:rgba(0,0,0,0.15)}
+.compare-table td:first-child{color:var(--g2);font-weight:600}
+
+/* RESONANCE VISUALIZER */
+.viz-section{background:var(--n2);border:1px solid var(--gb);border-radius:12px;padding:28px;margin-bottom:20px}
+.viz-section h2{font-family:'Cinzel',serif;font-size:15px;color:var(--g);letter-spacing:0.1em;margin-bottom:6px}
+.viz-sub{font-size:12px;color:var(--w3);margin-bottom:22px;line-height:1.6}
+.viz-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.viz-tab{padding:8px 18px;border-radius:6px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:0.08em;cursor:pointer;transition:all .18s;border:1px solid var(--gb);background:var(--gf);color:var(--w3)}
+.viz-tab.active{background:var(--g);color:#080e30;border-color:var(--g)}
+.viz-panel{display:none}.viz-panel.active{display:block}
+
+/* Tab 1 — Wave visualizer */
+.wave-controls{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+@media(max-width:540px){.wave-controls{grid-template-columns:1fr}}
+.ctrl-group label{font-family:'Cinzel',serif;font-size:10px;color:var(--g);letter-spacing:0.1em;display:block;margin-bottom:6px}
+.ctrl-group input[type=range]{width:100%;accent-color:var(--g);cursor:pointer}
+.freq-display{font-family:'Cinzel',serif;font-size:18px;color:var(--g2);text-align:right;margin-top:4px}
+.wave-canvas-wrap{background:rgba(0,0,0,0.35);border:1px solid var(--gb);border-radius:10px;padding:16px;margin-bottom:14px;overflow:hidden}
+canvas{width:100%;height:120px;display:block}
+.resonance-meter{display:flex;align-items:center;gap:12px;margin-top:10px}
+.rm-label{font-family:'Cinzel',serif;font-size:10px;color:var(--w3);letter-spacing:0.1em;white-space:nowrap}
+.rm-bar{flex:1;height:8px;background:var(--w4);border-radius:4px;overflow:hidden}
+.rm-fill{height:100%;background:var(--g);border-radius:4px;transition:width .3s}
+.rm-pct{font-family:'Cinzel',serif;font-size:12px;color:var(--g2);min-width:40px;text-align:right}
+.resonance-note{font-size:12px;color:var(--w3);line-height:1.6;margin-top:12px;padding:10px 14px;background:var(--gf);border-radius:8px;border-left:2px solid var(--g);display:none}
+.resonance-note.show{display:block}
+
+/* Tab 2 — Schumann */
+.schumann-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:18px}
+@media(max-width:480px){.schumann-grid{grid-template-columns:1fr 1fr}}
+.sch-card{background:var(--n3);border:1px solid var(--gb);border-radius:8px;padding:12px;text-align:center}
+.sch-freq{font-family:'Cinzel',serif;font-size:18px;color:var(--g);margin-bottom:4px}
+.sch-label{font-size:10px;color:var(--w3);letter-spacing:0.06em}
+.brainwave-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px}
+.brainwave-table th{font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.08em;color:var(--g);padding:8px 12px;background:var(--gf);border:1px solid var(--gb);text-align:left}
+.brainwave-table td{padding:8px 12px;border:1px solid rgba(74,158,221,0.1);color:var(--w2);vertical-align:middle}
+.brainwave-table td:first-child{color:var(--g2);font-weight:600}
+.overlap-badge{display:inline-block;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:700;letter-spacing:0.06em}
+.overlap-yes{background:rgba(74,158,221,0.2);color:var(--g2);border:1px solid var(--gb)}
+.overlap-no{background:var(--w4);color:var(--w3)}
+.schumann-note{font-size:13px;color:var(--w2);line-height:1.75;margin-top:16px;padding:14px;background:var(--gf);border-radius:8px;border-left:2px solid var(--g)}
+
+/* Tab 3 — Body Map */
+.body-map-wrap{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
+@media(max-width:580px){.body-map-wrap{grid-template-columns:1fr}}
+.body-svg-wrap{display:flex;flex-direction:column;gap:8px;align-items:center}
+.body-btn{padding:8px 14px;border-radius:6px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.08em;cursor:pointer;transition:all .18s;border:1px solid var(--gb);background:var(--gf);color:var(--w3);width:160px;text-align:left}
+.body-btn:hover{border-color:var(--g);color:var(--w)}
+.body-btn.active{background:var(--g);color:#080e30;border-color:var(--g)}
+.body-detail{background:var(--n3);border:1px solid var(--gb);border-radius:10px;padding:20px;min-height:180px}
+.bd-title{font-family:'Cinzel',serif;font-size:13px;color:var(--g);margin-bottom:8px;letter-spacing:0.08em}
+.bd-freq{font-family:'Cinzel',serif;font-size:22px;color:var(--g2);margin-bottom:10px}
+.bd-solf{font-size:12px;color:var(--w3);margin-bottom:10px}
+.bd-desc{font-size:13px;color:var(--w2);line-height:1.7}
+
+/* CONCEPT GRID */
+.concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+@media(max-width:580px){.concept-grid{grid-template-columns:1fr}}
+.concept-card{background:var(--n3);border:1px solid var(--gb);border-radius:10px;padding:16px}
+.concept-card h4{font-family:'Cinzel',serif;font-size:11px;color:var(--g);letter-spacing:0.08em;margin-bottom:8px}
+.concept-card p{font-size:12px;color:var(--w3);line-height:1.65;margin:0}
+.concept-card .tfa{font-size:11px;color:var(--g2);margin-top:7px;padding-top:7px;border-top:1px solid var(--gb);display:block;line-height:1.5}
+
+/* ACCORDION */
+.accordion{margin-top:8px}
+.acc-item{border:1px solid var(--gb);border-radius:8px;margin-bottom:7px;overflow:hidden}
+.acc-head{padding:12px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:'Cinzel',serif;font-size:12px;color:var(--g);letter-spacing:0.06em;background:var(--gf);transition:background .15s}
+.acc-head:hover{background:rgba(255,255,255,0.04)}
+.acc-body{display:none;padding:14px 16px;font-size:13px;color:var(--w2);line-height:1.75;border-top:1px solid var(--gb)}
+.acc-body.open{display:block}
+.acc-arrow{transition:transform .2s;font-size:11px}
+.acc-arrow.open{transform:rotate(180deg)}
+.acc-body strong{color:var(--g2)}
+
+/* PRACTICE STEPS */
+.practice-steps{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.ps{display:flex;gap:14px;padding:14px;background:var(--gf);border:1px solid var(--gb);border-radius:8px}
+.ps-n{font-family:'Cinzel',serif;font-size:13px;color:var(--g);min-width:28px;font-weight:700;padding-top:1px}
+.ps-t{font-size:13px;color:var(--w2);line-height:1.65}
+.ps-t strong{color:var(--g2);font-weight:600}
+
+/* RESOURCES */
+.res-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(232,240,248,0.05)}
+.res-item:last-child{border:none}
+.res-icon{font-size:15px;flex-shrink:0;padding-top:2px}
+.res-title{font-size:13px;color:var(--w);font-weight:500;margin-bottom:2px}
+.res-auth{font-size:11px;color:var(--g2);margin-bottom:3px}
+.res-desc{font-size:11px;color:var(--w3);line-height:1.5}
+
+/* REFLECTION */
+.reflection-prompt{background:var(--n3);border-left:3px solid var(--g);border-radius:0 8px 8px 0;padding:16px 18px;margin-bottom:12px}
+.reflection-prompt p{font-size:13px;color:var(--w2);line-height:1.65;font-style:italic;margin:0}
+textarea{width:100%;background:var(--w4);border:1px solid var(--gb);border-radius:8px;padding:12px;color:var(--w);font-family:'Raleway',sans-serif;font-size:13px;resize:vertical;min-height:88px;outline:none;line-height:1.6;transition:border-color .2s;margin-top:8px}
+textarea:focus{border-color:var(--g)}
+textarea::placeholder{color:var(--w3)}
+
+/* WORKSHOP */
+.workshop{background:var(--gf);border:1px dashed var(--gb);border-radius:12px;padding:22px;text-align:center;margin-bottom:20px}
+.workshop h3{font-family:'Cinzel',serif;font-size:13px;color:var(--g);letter-spacing:0.08em;margin-bottom:8px}
+.workshop p{font-size:12px;color:var(--w3);line-height:1.65}
+
+/* COMPLETION */
+.completion-box{background:var(--gf);border:1px solid var(--gb);border-radius:12px;padding:24px;text-align:center;margin-top:20px}
+.completion-box h3{font-family:'Cinzel',serif;font-size:14px;color:var(--g);letter-spacing:0.08em;margin-bottom:10px}
+.completion-box p{font-size:13px;color:var(--w3);margin-bottom:16px;line-height:1.6}
+.complete-btn{padding:12px 28px;border-radius:8px;background:var(--g);border:none;cursor:pointer;font-family:'Cinzel',serif;font-size:12px;font-weight:700;letter-spacing:0.1em;color:#080e30;transition:all .15s}
+.complete-btn:hover{background:var(--g2)}
+.complete-btn.done{background:var(--ok);cursor:default}
+.xp-flash{display:none;margin-top:12px;font-family:'Cinzel',serif;font-size:12px;color:var(--g);letter-spacing:0.08em}
+.xp-flash.show{display:block}
+
+/* NAV */
+.nav-lessons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:480px){.nav-lessons{grid-template-columns:1fr}}
+.nav-lesson{background:var(--n3);border:1px solid var(--gb);border-radius:12px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;text-decoration:none;transition:all .18s}
+.nav-lesson:hover{background:var(--gf);border-color:var(--g)}
+.nav-lesson.prev{flex-direction:row-reverse}
+.nav-label{font-size:10px;color:var(--w3);font-family:'Cinzel',serif;letter-spacing:0.12em;margin-bottom:4px;text-transform:uppercase}
+.nav-title{font-size:13px;color:var(--w);font-family:'Cinzel',serif}
+.nav-arrow{font-size:20px;color:var(--g)}
+
+/* SAVE BAR */
+.save-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(10,22,40,0.97);border-top:1px solid var(--gb);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;z-index:100;backdrop-filter:blur(8px)}
+.save-status{font-size:11px;color:var(--w3);font-family:'Cinzel',serif;letter-spacing:0.08em}
+.save-btns{display:flex;gap:8px}
+.save-btn{padding:7px 14px;border-radius:6px;font-family:'Cinzel',serif;font-size:10px;font-weight:600;letter-spacing:0.08em;cursor:pointer;transition:all .15s;border:1px solid var(--gb)}
+.save-btn.primary{background:var(--g);color:#080e30;border-color:var(--g)}.save-btn.primary:hover{background:var(--g2)}
+.save-btn.ghost{background:var(--gf);color:var(--g)}.save-btn.ghost:hover{background:rgba(255,255,255,0.06)}
+#importFile{display:none}
+</style>
+</head>
+<body>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<header>
+  <div class="hd-left">THE FREQUENCY ACADEMY · QUANTUM PHYSICS & SCIENCES</div>
+  <div class="hd-right">Q11 · LESSON 11 OF 16</div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">QUANTUM PHYSICS & SCIENCES · Q11</div>
+  <h1>Resonance — The <span>Destroyer</span> and Healer</h1>
+  <div class="gold-rule"></div>
+  <p class="hero-sub">Every system has a natural frequency. When you match it, energy transfers with maximum efficiency. This is why a bridge can shake itself apart and why a kidney stone can be shattered without a single incision. The same law governs both.</p>
+</div>
+
+<div style="max-width:840px;margin:0 auto 32px;padding:0 24px">
+  <div style="background:var(--n2);border:1px solid var(--gb);border-radius:12px;padding:20px 24px;display:flex;align-items:center;gap:14px">
+    <div style="font-size:24px">🎬</div>
+    <div>
+      <div style="font-family:Cinzel,serif;font-size:11px;color:var(--g);letter-spacing:0.1em;margin-bottom:4px">VIDEO LESSON</div>
+      <div style="font-size:13px;color:var(--w3);line-height:1.5">A video transmission for this lesson is coming soon. The interactive lesson below contains the full teaching content — explore it now and the video will be added here when available.</div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- TRANSMISSION -->
+  <div class="section">
+    <h2>The Transmission</h2>
+    <p>Everything that exists is vibrating. Not metaphorically — literally. Atoms oscillate. Organs pulse. The Earth hums at 7.83 Hz, a frequency your nervous system has been calibrated to for millions of years. The question is never whether frequency affects you. The question is whether the frequency arriving <em>matches</em> what you naturally are.</p>
+    <p>Resonance is the law that governs this. It is the mechanism behind every form of frequency healing that has ever worked, and behind every structure that has ever been destroyed by sound. The destroyer and the healer are not opposites — they are the same law, applied to different intentions. Understanding this changes how you work with frequency at every level.</p>
+  </div>
+
+  <!-- THE BRIDGE -->
+  <div class="section">
+    <h2>The Bridge That Shook Itself Apart</h2>
+    <p>On November 7th, 1940, the Tacoma Narrows Bridge in Washington state tore itself apart and collapsed into the water below. The wind that morning was 40 miles per hour — nothing a suspension bridge shouldn't handle. Engineers had designed it to withstand far worse.</p>
+    <p>But the wind that day was not merely strong. It was <strong>rhythmic</strong>. And its rhythm matched the bridge's natural frequency.</p>
+    <p>Each gust arrived at exactly the right moment to add to the oscillation already building. Not fighting the structure — feeding it. The bridge did not fail because something external was forcing it apart. It failed because it was given exactly the right frequency to amplify itself to destruction. This is the first and most important thing to understand about resonance: <em>it is not about power. It is about precision.</em></p>
+    <p>A 40 mph wind cannot normally destroy a bridge. A 40 mph wind arriving at the right frequency can. Small inputs at the correct frequency accumulate into effects that would be impossible by brute force alone. This is also why frequency healing works — and why high-power broad-spectrum approaches often fail. You do not destroy a kidney stone by blasting it with maximum sound pressure. You find the frequency at which the stone naturally vibrates, deliver that frequency precisely, and allow the stone to resonate itself apart. The destroyer and the healer are the same law.</p>
+
+    <table class="compare-table" style="margin-top:20px">
+      <thead><tr><th>At Resonance</th><th>Away From Resonance</th></tr></thead>
+      <tbody>
+        <tr><td>Frequency matches natural frequency</td><td>Frequency doesn't match</td></tr>
+        <tr><td>Each wave adds to the previous</td><td>Waves partially cancel</td></tr>
+        <tr><td>Amplitude builds continuously</td><td>Amplitude stays limited</td></tr>
+        <tr><td>Small inputs → large effects</td><td>Large inputs → small effects</td></tr>
+        <tr><td>Energy transfer is efficient</td><td>Energy transfer is inefficient</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- WHAT RESONANCE IS -->
+  <div class="section">
+    <h2>What Resonance Actually Is</h2>
+    <p>Every physical system — every object, organ, molecule, atom — has what physics calls a <strong>natural frequency</strong>, also called a resonant frequency. This is the rate at which the system prefers to oscillate when disturbed. Strike a tuning fork and it produces one specific tone, not because you told it to, but because its physical dimensions determine its preference. The fork's length, mass, and material create a single frequency it will always return to.</p>
+    <p>When you apply an external frequency to a system, the system's response depends entirely on how well that frequency matches its natural frequency. Away from resonance, the external frequency and the system's natural frequency are partially out of phase. Energy partially adds, partially cancels. Amplitude stays bounded no matter how much power you apply.</p>
+    <p>At resonance, every incoming wave arrives at exactly the right phase to add to the previous oscillation. Energy accumulates continuously. The mathematics shows that theoretical amplitude at perfect resonance approaches infinity — in real systems, damping (energy loss through friction, heat, radiation) limits actual amplitude, but the effect is still dramatically amplified.</p>
+    <p><strong>Sympathetic vibration</strong> — when one vibrating object causes another with the same natural frequency to begin vibrating through the medium between them, without direct contact — is one of the most elegant demonstrations of resonance. Strike a 432 Hz tuning fork, bring a second 432 Hz fork nearby, and the unstruck fork begins to ring. Energy transmitted through air, received only by a system tuned to receive it. Physical contact is not required for frequency transfer. This is the mechanism behind field-based frequency devices.</p>
+  </div>
+
+  <!-- ANCIENT + MODERN CONVERGENCE -->
+  <div class="section">
+    <h2>Ancient Wisdom, Modern Physics</h2>
+    <p>The ancient world did not have the vocabulary of natural frequency and amplitude, but it had the knowledge. The understanding that the universe vibrates, that matter is fundamentally sound-based, that specific tones hold specific relationships to specific systems — this is the common thread running through Pythagorean numerology, Egyptian mystery school practice, Vedic mantra science, and the tonal traditions of indigenous cultures worldwide.</p>
+    <p>The Pythagoreans taught that the cosmos was organized by mathematical ratios — the same ratios that determine harmonic relationships between frequencies. Their Music of the Spheres was not poetry. It was a cosmological model asserting that planetary bodies move at frequencies forming harmonic relationships with each other, with the human body, and with consciousness. They were describing resonance without the vocabulary.</p>
+    <p>The Om of Vedic tradition is not a symbol. It is a frequency protocol — a sound chosen for its resonant relationship with the body's fundamental oscillation. When practiced consistently, it does not merely calm the mind. It <em>entrains</em> the nervous system toward a specific coherent state through repeated resonant exposure. The practice is the science of entrainment. In ancient Egypt, the proportions of the King's Chamber in the Great Pyramid have been measured to have resonant frequencies in the range of human biological systems. Sacred architecture was, in part, frequency technology.</p>
+    <p>The ancients worked with resonance empirically, through centuries of refinement, without equations. Modern physics arrived at the same principles through measurement. Both paths converge on the same truth: <strong>matter responds to frequency, and the response is governed by resonance.</strong></p>
+  </div>
+
+  <!-- RESONANCE IN THE BODY -->
+  <div class="section">
+    <h2>Resonance in the Body</h2>
+    <p>The human body is not one resonant system. It is a nested hierarchy of resonant systems operating simultaneously at different scales and frequencies. Every organ has a natural frequency range determined by its tissue density, fluid content, and structural geometry.</p>
+    <p>The principle of frequency healing follows directly from this. If a system has a natural frequency, and if frequency can be applied externally to interact with that system, then: delivering a system's natural frequency helps it return to optimal resonance when it has drifted. Sustained resonant exposure entrains systems toward coherent oscillation over time. This is not a metaphysical claim. This is the applied physics of oscillating systems.</p>
+    <p>The healer's work is not to force the body toward health. It is to find the frequency the system naturally belongs at and provide it until the system remembers how to hold that frequency on its own. <em>Resonance. Not coercion.</em></p>
+    <p><strong>Schumann Resonance</strong> sits at the intersection of planetary and biological frequency. The cavity between Earth's surface and the ionosphere forms a resonant electromagnetic system. Lightning strikes — approximately 50 per second globally — excite electromagnetic waves through this cavity. The cavity's dimensions determine which frequencies resonate. The fundamental: approximately 7.83 Hz. Human alpha brainwaves — relaxed alertness, meditation, creative flow — fall in the 8-12 Hz range. Human biology developed over millions of years bathed in this electromagnetic environment. The argument that human nervous systems are calibrated to Earth's resonant frequency is not mysticism. It is evolutionary biology applied to electromagnetic frequency.</p>
+  </div>
+
+  <!-- INTERACTIVE VISUALIZER -->
+  <div class="viz-section">
+    <h2>Resonance Explorer</h2>
+    <p class="viz-sub">Three tools to make resonance principles visible and tangible. The wave visualizer shows energy transfer efficiency in real time. The Schumann map shows where Earth's frequency overlaps with human biology. The body map connects organ systems to their natural frequency ranges.</p>
+    <div class="viz-tabs">
+      <button class="viz-tab active" onclick="switchTab('wave', this)">Wave Visualizer</button>
+      <button class="viz-tab" onclick="switchTab('schumann', this)">Schumann Map</button>
+      <button class="viz-tab" onclick="switchTab('body', this)">Body Frequency Map</button>
+    </div>
+
+    <!-- TAB 1: WAVE VISUALIZER -->
+    <div class="viz-panel active" id="tab-wave">
+      <div class="wave-controls">
+        <div class="ctrl-group">
+          <label>DRIVING FREQUENCY</label>
+          <input type="range" id="driveFreq" min="1" max="200" value="50" oninput="updateViz()">
+          <div class="freq-display"><span id="driveVal">50</span> Hz</div>
+        </div>
+        <div class="ctrl-group">
+          <label>NATURAL FREQUENCY</label>
+          <input type="range" id="naturalFreq" min="1" max="200" value="80" oninput="updateViz()">
+          <div class="freq-display"><span id="naturalVal">80</span> Hz</div>
+        </div>
+      </div>
+      <div class="wave-canvas-wrap">
+        <canvas id="driveCanvas" height="120"></canvas>
+      </div>
+      <div class="wave-canvas-wrap" style="margin-top:8px">
+        <canvas id="resultCanvas" height="120"></canvas>
+      </div>
+      <div style="display:flex;gap:20px;font-size:11px;color:var(--w3);margin-top:8px;font-family:'Cinzel',serif;letter-spacing:0.06em">
+        <span style="color:var(--g)">■</span> Driving wave &nbsp;&nbsp;
+        <span style="color:rgba(74,158,221,0.5)">■</span> System response (superposition)
+      </div>
+      <div class="resonance-meter" style="margin-top:16px">
+        <div class="rm-label">ENERGY TRANSFER EFFICIENCY</div>
+        <div class="rm-bar"><div class="rm-fill" id="rmFill" style="width:0%"></div></div>
+        <div class="rm-pct" id="rmPct">0%</div>
+      </div>
+      <div class="resonance-note" id="resonanceNote"></div>
+    </div>
+
+    <!-- TAB 2: SCHUMANN -->
+    <div class="viz-panel" id="tab-schumann">
+      <p style="font-size:13px;color:var(--w2);line-height:1.7;margin-bottom:16px">Earth's electromagnetic resonant cavity produces five primary standing wave frequencies, generated continuously by lightning activity worldwide. These are not arbitrary. They are determined by the physical dimensions of the cavity between Earth's surface and the ionosphere.</p>
+      <div class="schumann-grid">
+        <div class="sch-card"><div class="sch-freq">7.83</div><div class="sch-label">Hz · Fundamental</div></div>
+        <div class="sch-card"><div class="sch-freq">14.3</div><div class="sch-label">Hz · 2nd Harmonic</div></div>
+        <div class="sch-card"><div class="sch-freq">20.8</div><div class="sch-label">Hz · 3rd Harmonic</div></div>
+        <div class="sch-card"><div class="sch-freq">27.3</div><div class="sch-label">Hz · 4th Harmonic</div></div>
+        <div class="sch-card"><div class="sch-freq">33.8</div><div class="sch-label">Hz · 5th Harmonic</div></div>
+      </div>
+      <table class="brainwave-table">
+        <thead><tr><th>Brainwave State</th><th>Frequency Range</th><th>State</th><th>Schumann Overlap</th></tr></thead>
+        <tbody>
+          <tr><td>Delta</td><td>0.5 – 4 Hz</td><td>Deep sleep, healing</td><td><span class="overlap-badge overlap-no">No</span></td></tr>
+          <tr><td>Theta</td><td>4 – 8 Hz</td><td>Meditation, creativity</td><td><span class="overlap-badge overlap-no">Close</span></td></tr>
+          <tr><td>Alpha</td><td>8 – 12 Hz</td><td>Relaxed focus, flow</td><td><span class="overlap-badge overlap-yes">✓ Overlaps 7.83 Hz</span></td></tr>
+          <tr><td>Beta</td><td>13 – 30 Hz</td><td>Active thinking</td><td><span class="overlap-badge overlap-yes">✓ Overlaps 14.3, 20.8</span></td></tr>
+          <tr><td>Gamma</td><td>30 – 100 Hz</td><td>Peak cognition</td><td><span class="overlap-badge overlap-yes">✓ Overlaps 33.8</span></td></tr>
+        </tbody>
+      </table>
+      <div class="schumann-note">The overlap between Schumann's fundamental (7.83 Hz) and human alpha brainwaves (8-12 Hz) is the basis for the argument that human nervous systems are electromagnetically calibrated to Earth's frequency. We evolved bathed in this field for millions of years. Time in nature — particularly with bare feet on ground — re-exposes the nervous system to this baseline frequency. The physics underlying grounding practice is entrainment to Earth's resonant field.</div>
+    </div>
+
+    <!-- TAB 3: BODY MAP -->
+    <div class="viz-panel" id="tab-body">
+      <p style="font-size:13px;color:var(--w2);line-height:1.7;margin-bottom:16px">Select a system to see its natural frequency range, closest Solfeggio frequency, and notes on frequency healing applications. The body is not one resonant system — it is a nested hierarchy of systems, each with its own natural frequency.</p>
+      <div class="body-map-wrap">
+        <div class="body-svg-wrap">
+          <button class="body-btn active" onclick="showBody('whole', this)">Whole Body</button>
+          <button class="body-btn" onclick="showBody('head', this)">Head / Brain</button>
+          <button class="body-btn" onclick="showBody('heart', this)">Heart</button>
+          <button class="body-btn" onclick="showBody('thorax', this)">Chest / Thorax</button>
+          <button class="body-btn" onclick="showBody('abdomen', this)">Abdominal Organs</button>
+          <button class="body-btn" onclick="showBody('cells', this)">Cells / DNA</button>
+        </div>
+        <div class="body-detail" id="bodyDetail">
+          <div class="bd-title">WHOLE BODY</div>
+          <div class="bd-freq">7 – 8 Hz</div>
+          <div class="bd-solf">Closest Solfeggio: 396 Hz (Root / Liberation) · Schumann fundamental: 7.83 Hz</div>
+          <div class="bd-desc">The body as a mechanical resonant system oscillates in this range when stimulated — remarkably close to Schumann's fundamental of 7.83 Hz. Extended exposure to vibration at this frequency produces significant physiological effects. The evolutionary implication is that the whole body's natural resonance calibrates to Earth's electromagnetic field. Grounding, forest bathing, and barefoot earth contact re-expose the system to its natural reference frequency.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEY CONCEPTS -->
+  <div class="section">
+    <h2>Key Concepts</h2>
+    <div class="concept-grid">
+      <div class="concept-card">
+        <h4>Natural Frequency</h4>
+        <p>The rate at which a system prefers to oscillate when disturbed. Determined by the system's physical properties: mass, stiffness, material composition. Every object, organ, molecule, and atom has one.</p>
+        <span class="tfa">→ In frequency healing, the goal is to identify or approximate the target system's natural frequency. Work at that frequency is maximally efficient. Work far from it is largely wasted.</span>
+      </div>
+      <div class="concept-card">
+        <h4>Resonance</h4>
+        <p>When applied frequency matches natural frequency. Each cycle adds to the system's amplitude. Energy transfer is maximized. Small inputs produce large effects. Precision matters more than power.</p>
+        <span class="tfa">→ A precisely tuned low-amplitude frequency outperforms high-power broad-spectrum input. This is the counterintuitive but critical insight for all frequency device work.</span>
+      </div>
+      <div class="concept-card">
+        <h4>Sympathetic Vibration</h4>
+        <p>When one vibrating system causes another with the same natural frequency to begin vibrating without direct contact — through the medium between them. Physical touch is not required for frequency transfer.</p>
+        <span class="tfa">→ The mechanism behind field-based frequency devices, distance healing research, and the transmission properties of structured water. Systems tuned to receive a frequency will receive it.</span>
+      </div>
+      <div class="concept-card">
+        <h4>Entrainment</h4>
+        <p>The tendency of oscillating systems to synchronize their rhythms over time through a shared medium. Resonance applied temporally — gradual alignment through repeated exposure rather than a single event.</p>
+        <span class="tfa">→ Consistent repeated exposure to a coherent frequency gradually entrains the target system. Duration and consistency matter more than intensity. Build the practice before you amplify it.</span>
+      </div>
+      <div class="concept-card">
+        <h4>Schumann Resonance</h4>
+        <p>Earth's fundamental electromagnetic resonant frequency at approximately 7.83 Hz, generated by lightning activity in the resonant cavity between Earth's surface and the ionosphere. Human alpha waves overlap this range.</p>
+        <span class="tfa">→ Time in nature without electromagnetic interference is electromagnetic recalibration — the nervous system entraining back toward Earth's reference frequency. This is the physics of grounding practice.</span>
+      </div>
+      <div class="concept-card">
+        <h4>Harmonics</h4>
+        <p>Frequencies that are whole-number multiples of a fundamental. Apply 100 Hz and you simultaneously activate responses at 200, 300, 400 Hz. The harmonic series extends the reach of any single frequency.</p>
+        <span class="tfa">→ Frequencies like 432 Hz and 528 Hz appear to have broad biological relevance because their harmonics intersect with multiple body systems simultaneously. One frequency, many resonant doors.</span>
+      </div>
+      <div class="concept-card">
+        <h4>Q-Factor</h4>
+        <p>A measure of how sharp or selective a resonance is. High-Q systems respond dramatically to their exact natural frequency and barely at all to nearby frequencies. Low-Q systems respond to a broader range.</p>
+        <span class="tfa">→ Different biological systems have different Q-factors. Some require precise frequency matching. Others have more latitude. This is why some applications need tuning and others do not.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK REFERENCE -->
+  <div class="section">
+    <h2>Quick Reference</h2>
+    <div class="accordion" id="accWrap"></div>
+  </div>
+
+  <!-- PRACTICAL APPLICATION -->
+  <div class="section">
+    <h2>This Week's Practice</h2>
+    <p style="margin-bottom:16px">This week, find your resonance map. Not conceptually — physically. The exercise below takes 20 minutes and produces data about your natural frequency that no calculator can give you.</p>
+    <div class="practice-steps">
+      <div class="ps"><div class="ps-n">1</div><div class="ps-t"><strong>Find a natural outdoor environment.</strong> Ideally with bare feet on ground — grass, earth, stone. No devices. No headphones. Sit still for the first five minutes and listen to the ambient frequency of the environment. Notice what your nervous system does. Notice where tension is and where it releases.</div></div>
+      <div class="ps"><div class="ps-n">2</div><div class="ps-t"><strong>Work with a tuning fork if you have one</strong> — 432 Hz or 528 Hz are the most useful starting points. Strike it and hold it near different parts of your body without touching. Notice where you feel the strongest sympathetic response. The body's fluid systems and tissue densities create actual resonance differences that are perceptible.</div></div>
+      <div class="ps"><div class="ps-n">3</div><div class="ps-t"><strong>If you don't have a tuning fork, use your voice.</strong> Hum a tone, change pitch slowly, and notice where your chest, throat, or skull resonates most strongly. The frequency at which you feel the most effortless, clear vibration is close to your natural frequency at that moment.</div></div>
+      <div class="ps"><div class="ps-n">4</div><div class="ps-t"><strong>Record your resonance map.</strong> Write down: what that frequency sounded like, what state you were in when you found it, and what happened in your body as you sustained it. This map will shift with your physical and emotional state. The practice is to find it regularly, not once.</div></div>
+    </div>
+  </div>
+
+  <!-- GO DEEPER -->
+  <div class="section">
+    <h2>Go Deeper</h2>
+    <div class="res-item">
+      <div class="res-icon">📖</div>
+      <div>
+        <div class="res-title">The Field — Lynne McTaggart</div>
+        <div class="res-auth">HarperCollins</div>
+        <div class="res-desc">Investigative science journalism covering Zero Point Field, biophoton research, and the evidence base for frequency-based healing — directly relevant to the biological resonance applications in this lesson.</div>
+      </div>
+    </div>
+    <div class="res-item">
+      <div class="res-icon">📖</div>
+      <div>
+        <div class="res-title">The Body Electric — Robert O. Becker & Gary Selden</div>
+        <div class="res-auth">Morrow</div>
+        <div class="res-desc">Documents Becker's pioneering research into electromagnetic effects on biological systems, providing the scientific foundation for understanding why the body responds to external frequency fields.</div>
+      </div>
+    </div>
+    <div class="res-item">
+      <div class="res-icon">🔬</div>
+      <div>
+        <div class="res-title">Schumann Resonances — Original Research</div>
+        <div class="res-auth">Schumann, W.O. — Zeitschrift für Naturforschung, 1952</div>
+        <div class="res-desc">The original paper predicting Earth's electromagnetic resonant frequencies from first principles. The fundamental at 7.83 Hz was measured and confirmed within a decade of publication.</div>
+      </div>
+    </div>
+    <div class="res-item">
+      <div class="res-icon">🔬</div>
+      <div>
+        <div class="res-title">Biophoton Research — Fritz-Albert Popp</div>
+        <div class="res-auth">International Institute of Biophysics</div>
+        <div class="res-desc">Popp's foundational work demonstrating coherent light emission from living cells — establishing that biological systems are electromagnetic transmitters and receivers operating on resonance principles.</div>
+      </div>
+    </div>
+    <div class="res-item">
+      <div class="res-icon">🎬</div>
+      <div>
+        <div class="res-title">Tacoma Narrows Bridge Collapse — Original Footage</div>
+        <div class="res-auth">Public domain — archive.org/details/CEP176</div>
+        <div class="res-desc">The definitive footage of resonance as a destructive force. Watching it after understanding the physics makes the mechanism immediately visible. The bridge was not overwhelmed — it was precisely matched.</div>
+      </div>
+    </div>
+    <div class="res-item">
+      <div class="res-icon">🎬</div>
+      <div>
+        <div class="res-title">Cymatics — Nigel Stanford</div>
+        <div class="res-auth">YouTube — search "Nigel Stanford Cymatics"</div>
+        <div class="res-desc">A music video demonstrating cymatics, Chladni plates, Tesla coils, and resonance phenomena simultaneously. The visual demonstration of frequency creating structure is directly relevant to Q12.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REFLECTION -->
+  <div class="section">
+    <h2>Reflection Journal</h2>
+    <div class="reflection-prompt">
+      <p>Where in your life are you applying force when you could be finding resonance? Consider a relationship, a creative project, a health challenge, or a financial situation where your primary approach is to push harder. What would it mean to identify the natural frequency of what you are trying to change and match it instead of driving against it?</p>
+    </div>
+    <textarea id="ref1" placeholder="Write here — your responses are saved locally..." oninput="autoSave()"></textarea>
+
+    <div class="reflection-prompt" style="margin-top:16px">
+      <p>What frequencies — people, places, sounds, practices — put you into your most natural oscillation? Not the states you perform, or the environments you think you should thrive in. The ones where something in you settles, becomes more itself, oscillates more cleanly. These are not random preferences. They are data about your natural frequency.</p>
+    </div>
+    <textarea id="ref2" placeholder="Write here — your responses are saved locally..." oninput="autoSave()"></textarea>
+
+    <div class="reflection-prompt" style="margin-top:16px">
+      <p>What shifts in how you understand illness, healing, and the body when you take resonance seriously? If health is the state of systems oscillating at their natural frequencies, then illness is dysrhythmia — systems pulled away from their natural oscillation. Where does this shift your understanding of your own body's history?</p>
+    </div>
+    <textarea id="ref3" placeholder="Write here — your responses are saved locally..." oninput="autoSave()"></textarea>
+  </div>
+
+  <!-- WORKSHOP SLOT -->
+  <div class="workshop">
+    <h3>Live Workshop: Resonance — The Destroyer and Healer</h3>
+    <p>A live deep-dive on this topic is coming soon. Recordings and supplemental materials will appear here once available. Members will be notified via the Academy portal.</p>
+  </div>
+
+  <!-- COMPLETION -->
+  <div class="completion-box">
+    <h3>Mark Lesson Complete</h3>
+    <p>When you have worked through the Resonance Explorer, completed this week's practice, and written at least one reflection — mark this lesson complete.</p>
+    <button class="complete-btn" id="completeBtn" onclick="markComplete()">Mark Complete · +10 XP</button>
+    <div class="xp-flash" id="xpFlash">✦ +10 XP Awarded</div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav-lessons">
+    <a class="nav-lesson prev" href="../lesson-10/">
+      <div class="nav-arrow">←</div>
+      <div>
+        <div class="nav-label">Previous · Q10</div>
+        <div class="nav-title">Quantum Tunnelling</div>
+      </div>
+    </a>
+    <a class="nav-lesson" href="../lesson-12/">
+      <div>
+        <div class="nav-label">Next · Q12</div>
+        <div class="nav-title">Cymatics — Sound Creates Structure</div>
+      </div>
+      <div class="nav-arrow">→</div>
+    </a>
+  </div>
+
+</div><!-- /content -->
+
+<div class="save-bar">
+  <div class="save-status" id="saveStatus">Auto-save active</div>
+  <div class="save-btns">
+    <input type="file" id="importFile" accept=".json" onchange="importData(event)">
+    <button class="save-btn ghost" onclick="document.getElementById('importFile').click()">Import</button>
+    <button class="save-btn ghost" onclick="exportData()">Export</button>
+    <button class="save-btn primary" onclick="saveNow()">Save</button>
+  </div>
+</div>
+
+<script>
+var KEY = 'tfa_q11';
+var saveTimer;
+
+// ── ACCORDION DATA ──
+var ACC = [
+  {t:'Resonance Phenomena — Examples Across Scales', b:'<strong>Tacoma Narrows Bridge (1940)</strong> — 40 mph wind matched the bridge\'s natural frequency. Oscillations built until the bridge tore itself apart. The lesson: external frequency + natural frequency match = catastrophic amplification.<br><br><strong>Opera singer shattering glass</strong> — Singer sustains note at the glass\'s natural frequency. Glass resonates until material fails. Confirmed experimentally with trained singers. The glass does not shatter from volume alone — it shatters from resonant match.<br><br><strong>Lithotripsy</strong> — Medical procedure using focused ultrasound at the resonant frequency of kidney stones to shatter them without surgery. Direct clinical application of the same principle that destroyed Galloping Gertie.<br><br><strong>Radio tuning</strong> — A radio circuit\'s resonant frequency is tuned to match the broadcast frequency. Only matching signals are amplified. Everything else passes through undetected. Selectivity is a function of resonance.<br><br><strong>Musical instruments</strong> — Every acoustic instrument is a resonance chamber. The body of a guitar resonates with the strings, amplifying specific frequencies. The shape, wood, and dimensions are not aesthetic choices — they are frequency engineering.'},
+  {t:'The Physics of Entrainment', b:'Christian Huygens first observed entrainment in 1665: two pendulum clocks mounted on the same wall, started at different phases, gradually synchronized their swing through vibration transmitted through the wall. He called it "an odd kind of sympathy."\n\nThe physics: when two oscillating systems are coupled through a shared medium, they exchange energy. The stronger or more stable oscillator tends to pull the weaker one toward its rhythm. Over time, the systems phase-lock.\n\n<strong>Biological entrainment is continuous:</strong> Heart cells in proximity synchronize their beating rate. Neural oscillators synchronize during deep meditation. Menstrual cycles synchronize in women living together over months. Crowds clapping spontaneously synchronize their rhythm.\n\n<strong>The implication for frequency practice:</strong> You do not need one powerful exposure. You need consistent exposure over time. The body\'s oscillatory systems will gradually entrain toward whatever frequency environment they are repeatedly placed in. This is why daily practice accumulates effects that a single intense session does not.'},
+  {t:'Body Frequency Reference — All Systems', b:'<table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="border-bottom:1px solid rgba(74,158,221,0.15)"><td style="padding:7px 10px;color:var(--g2);font-weight:600">Whole body (standing resonance)</td><td style="padding:7px 10px;color:var(--w2)">7 – 8 Hz</td></tr><tr style="border-bottom:1px solid rgba(74,158,221,0.15)"><td style="padding:7px 10px;color:var(--g2);font-weight:600">Head / skull</td><td style="padding:7px 10px;color:var(--w2)">20 – 30 Hz</td></tr><tr style="border-bottom:1px solid rgba(74,158,221,0.15)"><td style="padding:7px 10px;color:var(--g2);font-weight:600">Chest / thorax</td><td style="padding:7px 10px;color:var(--w2)">50 – 100 Hz</td></tr><tr style="border-bottom:1px solid rgba(74,158,221,0.15)"><td style="padding:7px 10px;color:var(--g2);font-weight:600">Abdominal organs</td><td style="padding:7px 10px;color:var(--w2)">4 – 8 Hz</td></tr><tr style="border-bottom:1px solid rgba(74,158,221,0.15)"><td style="padding:7px 10px;color:var(--g2);font-weight:600">Heart (fundamental)</td><td style="padding:7px 10px;color:var(--w2)">1 – 2 Hz + harmonics</td></tr><tr><td style="padding:7px 10px;color:var(--g2);font-weight:600">Cells (membrane oscillation)</td><td style="padding:7px 10px;color:var(--w2)">MHz range</td></tr></table>'},
+  {t:'Forcing Change vs Finding Resonance', b:'The deeper teaching of resonance is not technical — it is a reorientation toward how change works.\n\n<strong>Forcing change:</strong> Push harder, apply more power, overcome resistance. High effort, low efficiency. The system fights back. Result: temporary, requiring constant maintenance.\n\n<strong>Finding resonance:</strong> Identify the natural frequency of what you\'re working with. Match it. Allow the accumulation effect. Low effort, high efficiency. The system cooperates. Result: self-sustaining.\n\nThis applies beyond frequency devices. In healing: don\'t force the body — find the frequency it naturally resonates with and provide it. In relationships: don\'t force connection — find where your vibrations naturally match. In goals: don\'t force outcomes — align with the natural rhythm of what you\'re creating. In communication: don\'t force understanding — find the frequency that resonates with your audience.\n\nThe technology is the metaphor. And the metaphor is the technology.'}
+];
+
+function buildAcc() {
+  var w = document.getElementById('accWrap');
+  ACC.forEach(function(item, i) {
+    var d = document.createElement('div');
+    d.className = 'acc-item';
+    d.innerHTML = '<div class="acc-head" onclick="toggleAcc(this)"><span>' + item.t + '</span><span class="acc-arrow">▾</span></div><div class="acc-body">' + item.b + '</div>';
+    w.appendChild(d);
+  });
+}
+function toggleAcc(head) {
+  var body = head.nextElementSibling;
+  var arrow = head.querySelector('.acc-arrow');
+  var isOpen = body.classList.contains('open');
+  document.querySelectorAll('.acc-body.open').forEach(function(b) { b.classList.remove('open'); });
+  document.querySelectorAll('.acc-arrow.open').forEach(function(a) { a.classList.remove('open'); });
+  if (!isOpen) { body.classList.add('open'); arrow.classList.add('open'); }
+}
+
+// ── TABS ──
+function switchTab(id, btn) {
+  document.querySelectorAll('.viz-tab').forEach(function(t) { t.classList.remove('active'); });
+  document.querySelectorAll('.viz-panel').forEach(function(p) { p.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+  if (id === 'wave') updateViz();
+}
+
+// ── WAVE VISUALIZER ──
+var animFrame;
+var currentEff = 0;
+
+function resonanceEfficiency(drive, natural) {
+  var Q = 10;
+  var ratio = drive / natural;
+  var eff = 1 / (1 + Q * Q * Math.pow(ratio - 1/ratio, 2));
+  return Math.min(1, eff);
+}
+
+function updateViz() {
+  var drive = parseInt(document.getElementById('driveFreq').value);
+  var nat = parseInt(document.getElementById('naturalFreq').value);
+  document.getElementById('driveVal').textContent = drive;
+  document.getElementById('naturalVal').textContent = nat;
+
+  var eff = resonanceEfficiency(drive, nat);
+  var pct = Math.round(eff * 100);
+  document.getElementById('rmFill').style.width = pct + '%';
+  document.getElementById('rmPct').textContent = pct + '%';
+
+  var note = document.getElementById('resonanceNote');
+  if (pct >= 80) {
+    note.textContent = 'Strong resonance — frequencies are closely matched. Each cycle adds to the previous. Small inputs are accumulating into large effects. This is the zone where frequency healing operates most powerfully.';
+    note.className = 'resonance-note show';
+    note.style.borderColor = 'var(--g)';
+  } else if (pct >= 40) {
+    note.textContent = 'Partial resonance — some energy is transferring but the match is imprecise. Effects will be present but limited. Adjusting the driving frequency closer to the natural frequency would significantly increase efficiency.';
+    note.className = 'resonance-note show';
+    note.style.borderColor = 'var(--gb)';
+  } else {
+    note.textContent = 'Low resonance — frequencies are significantly mismatched. Energy transfer is inefficient. Waves are partially cancelling rather than accumulating. Increasing power here would not compensate for the frequency mismatch.';
+    note.className = 'resonance-note show';
+    note.style.borderColor = 'rgba(176,85,64,0.6)';
+  }
+
+  drawWaves(drive, nat, eff);
+}
+
+function drawWaves(drive, nat, eff) {
+  var dc = document.getElementById('driveCanvas');
+  var rc = document.getElementById('resultCanvas');
+  dc.width = dc.offsetWidth * (window.devicePixelRatio || 1);
+  dc.height = 120 * (window.devicePixelRatio || 1);
+  rc.width = rc.offsetWidth * (window.devicePixelRatio || 1);
+  rc.height = 120 * (window.devicePixelRatio || 1);
+  var dCtx = dc.getContext('2d');
+  var rCtx = rc.getContext('2d');
+  dCtx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+  rCtx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+  var W = dc.offsetWidth, H = 120, cx = H / 2;
+
+  // Draw driving wave
+  dCtx.clearRect(0, 0, W, H);
+  dCtx.beginPath();
+  dCtx.strokeStyle = '#4a9edd';
+  dCtx.lineWidth = 2;
+  for (var x = 0; x < W; x++) {
+    var t = x / W;
+    var y = cx + Math.sin(t * Math.PI * 2 * (drive / 10)) * (cx * 0.7);
+    x === 0 ? dCtx.moveTo(x, y) : dCtx.lineTo(x, y);
+  }
+  dCtx.stroke();
+  dCtx.fillStyle = 'rgba(232,240,248,0.3)';
+  dCtx.font = '10px Cinzel, serif';
+  dCtx.fillText('DRIVING WAVE — ' + drive + ' Hz', 8, 14);
+
+  // Draw superposition result
+  rCtx.clearRect(0, 0, W, H);
+  var amplitude = 0.5 + eff * 1.8;
+  rCtx.beginPath();
+  rCtx.strokeStyle = 'rgba(74,158,221,0.6)';
+  rCtx.lineWidth = 2;
+  for (var x2 = 0; x2 < W; x2++) {
+    var t2 = x2 / W;
+    var d = Math.sin(t2 * Math.PI * 2 * (drive / 10));
+    var n = Math.sin(t2 * Math.PI * 2 * (nat / 10)) * eff;
+    var y2 = cx + (d + n) * (cx * 0.38 * amplitude);
+    y2 = Math.max(4, Math.min(H - 4, y2));
+    x2 === 0 ? rCtx.moveTo(x2, y2) : rCtx.lineTo(x2, y2);
+  }
+  rCtx.stroke();
+  rCtx.fillStyle = 'rgba(232,240,248,0.3)';
+  rCtx.font = '10px Cinzel, serif';
+  rCtx.fillText('SYSTEM RESPONSE (superposition)', 8, 14);
+}
+
+// ── BODY MAP ──
+var BODY_DATA = {
+  whole: {title:'WHOLE BODY',freq:'7 – 8 Hz',solf:'Closest Solfeggio: 396 Hz (Root · Liberation) · Schumann fundamental: 7.83 Hz',desc:'The body as a mechanical resonant system oscillates in this range when stimulated — remarkably close to Schumann\'s fundamental of 7.83 Hz. Extended exposure to vibration at this frequency produces significant physiological effects. Grounding, forest bathing, and barefoot earth contact re-expose the system to this natural reference frequency. The evolutionary implication: whole-body resonance calibrates to Earth\'s electromagnetic field.'},
+  head: {title:'HEAD / BRAIN',freq:'20 – 30 Hz',solf:'Closest Solfeggio: 528 Hz (Transformation · DNA repair) · Brainwave states: Beta 13-30 Hz, Gamma 30+ Hz',desc:'The skull forms a resonant cavity for the brain. Alpha brainwaves (8-12 Hz) overlap with Schumann fundamental, suggesting that meditative states bring the brain into Earth-frequency alignment. Beta range (13-30 Hz) covers active cognitive processing. Gamma (30+ Hz) correlates with peak integration and insight states. Sound and electromagnetic frequency work targeting the head can shift brainwave state through entrainment.'},
+  heart: {title:'HEART',freq:'1 – 2 Hz + harmonics',solf:'Closest Solfeggio: 639 Hz (Connecting relationships · Heart) · Schumann 2nd harmonic: 14.3 Hz',desc:'The heart operates at fundamental frequencies of 1-2 Hz (60-120 beats per minute) with rich harmonic content extending through multiple octaves. Its electromagnetic field is 60 times greater in amplitude than the brain\'s and measurable several feet from the body. Heart coherence — a smooth, ordered oscillation pattern — produces a field that can be detected in nearby individuals\' brainwaves. The heart is simultaneously a mechanical pump and an electromagnetic frequency transmitter.'},
+  thorax: {title:'CHEST / THORAX',freq:'50 – 100 Hz',solf:'Closest Solfeggio: 528 Hz (Transformation) · Respiratory cycle: 0.2-0.3 Hz',desc:'The chest cavity resonates at higher frequencies due to its structural properties. The respiratory cycle itself oscillates at approximately 0.2-0.3 Hz (12-18 breaths per minute), but the cavity resonates at 50-100 Hz. Controlled breathing at 5-6 breaths per minute (0.1 Hz) creates a specific HRV pattern that synchronizes heart, lungs, and vascular system into coherent oscillation — the basis of heart coherence breathing practice.'},
+  abdomen: {title:'ABDOMINAL ORGANS',freq:'4 – 8 Hz',solf:'Closest Solfeggio: 396 Hz (Liberation · Root) · Overlap with Theta brainwaves',desc:'The gut, liver, and kidneys resonate in the 4-8 Hz range — overlapping with Theta brainwaves (creative flow, meditation) and approaching Schumann\'s fundamental. The gut\'s enteric nervous system contains approximately 100 million neurons and is sometimes called the "second brain." Its frequency range suggests a natural alignment with Earth\'s electromagnetic field and with meditative states. Low-frequency sound and vibration at 4-8 Hz has measurable effects on visceral organ function.'},
+  cells: {title:'CELLS / DNA',freq:'MHz – GHz range',solf:'Solfeggio frequencies interact through harmonic cascades · Biophoton emission: visible light range',desc:'Cellular membrane oscillation occurs at much higher frequencies than organ-level resonance. Fritz-Albert Popp\'s biophoton research demonstrated that living cells emit ultra-weak coherent light — laser-like in phase relationships — theorized to coordinate biological processes across the body at the speed of light. Healthy cells emit coherent biophotons. Stressed or diseased cells emit more photons but with disrupted coherence. The disease is not just chemical — it is a loss of coherent electromagnetic communication.'}
+};
+
+function showBody(id, btn) {
+  document.querySelectorAll('.body-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  var d = BODY_DATA[id];
+  document.getElementById('bodyDetail').innerHTML =
+    '<div class="bd-title">' + d.title + '</div>' +
+    '<div class="bd-freq">' + d.freq + '</div>' +
+    '<div class="bd-solf">' + d.solf + '</div>' +
+    '<div class="bd-desc">' + d.desc + '</div>';
+}
+
+// ── COMPLETION ──
+function markComplete() {
+  var btn = document.getElementById('completeBtn');
+  if (btn.classList.contains('done')) return;
+  btn.classList.add('done');
+  btn.textContent = '✓ Complete';
+  document.getElementById('xpFlash').classList.add('show');
+  saveNow();
+}
+
+// ── SAVE / LOAD ──
+function getData() {
+  return {
+    v: 1, lesson: 'Q11', ts: new Date().toISOString(),
+    r1: document.getElementById('ref1').value,
+    r2: document.getElementById('ref2').value,
+    r3: document.getElementById('ref3').value,
+    done: document.getElementById('completeBtn').classList.contains('done')
+  };
+}
+function saveNow() {
+  localStorage.setItem(KEY, JSON.stringify(getData()));
+  document.getElementById('saveStatus').textContent = 'Saved ' + new Date().toLocaleTimeString();
+}
+function autoSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 90000);
+}
+function loadData() {
+  var raw = localStorage.getItem(KEY);
+  if (!raw) return;
+  try {
+    var d = JSON.parse(raw);
+    if (d.r1) document.getElementById('ref1').value = d.r1;
+    if (d.r2) document.getElementById('ref2').value = d.r2;
+    if (d.r3) document.getElementById('ref3').value = d.r3;
+    if (d.done) {
+      var btn = document.getElementById('completeBtn');
+      btn.classList.add('done'); btn.textContent = '✓ Complete';
+      document.getElementById('xpFlash').classList.add('show');
+    }
+    document.getElementById('saveStatus').textContent = 'Session loaded';
+  } catch(e) {}
+}
+function exportData() {
+  saveNow();
+  var b = new Blob([JSON.stringify(getData(), null, 2)], {type: 'application/json'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = 'TFA_Q11_backup_' + Date.now() + '.json';
+  a.click();
+}
+function importData(e) {
+  var f = e.target.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function(ev) {
+    try {
+      var d = JSON.parse(ev.target.result);
+      localStorage.setItem(KEY, JSON.stringify(d));
+      loadData();
+    } catch(err) {}
+  };
+  r.readAsText(f);
+  e.target.value = '';
+}
+
+// ── PROGRESS BAR ──
+window.addEventListener('scroll', function() {
+  var doc = document.documentElement;
+  var sc = window.scrollY || doc.scrollTop;
+  var sh = doc.scrollHeight - doc.clientHeight;
+  document.getElementById('progressFill').style.width = (sh > 0 ? Math.min(100, sc / sh * 100) : 0) + '%';
+}, {passive: true});
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', function() {
+  buildAcc();
+  loadData();
+  updateViz();
+  // Redraw on resize
+  window.addEventListener('resize', function() { updateViz(); });
+});
+</script>
+</body>
+</html>

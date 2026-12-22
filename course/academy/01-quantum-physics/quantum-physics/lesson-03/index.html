@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q3 — Wave-Particle Duality | The Frequency Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0a1628;--n2:#0d1e38;--n3:#102040;--g:#4a9edd;--g2:#78b8ee;--gb:rgba(74,158,221,0.22);--gf:rgba(74,158,221,0.08);--w:#e8f0f8;--w2:rgba(232,240,248,0.72);--w3:rgba(232,240,248,0.38);--w4:rgba(232,240,248,0.06);--ok:#2a8a7a;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--n);color:var(--w);font-family:'Raleway',sans-serif}
+body{min-height:100vh;padding-bottom:80px}
+.progress-bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--w4);z-index:200}
+.progress-fill{height:100%;background:var(--g);transition:width .4s;width:0%}
+header{background:rgba(10,22,40,0.95);border-bottom:1px solid var(--gb);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:3px;z-index:100;backdrop-filter:blur(8px)}
+.hd-left{font-family:'Cinzel',serif;font-size:11px;color:var(--w3);letter-spacing:0.12em}
+.hd-right{font-family:'Cinzel',serif;font-size:11px;color:var(--g);letter-spacing:0.1em}
+.hero{text-align:center;padding:60px 24px 40px;max-width:800px;margin:0 auto}
+.eyebrow{font-family:'Cinzel',serif;font-size:11px;letter-spacing:0.2em;color:var(--g);margin-bottom:16px;opacity:0.8}
+.hero h1{font-family:'Cinzel',serif;font-size:42px;font-weight:700;color:var(--w);line-height:1.15;margin-bottom:12px}
+.hero h1 span{color:var(--g)}
+.hero-sub{font-size:16px;color:var(--w3);line-height:1.7;max-width:580px;margin:0 auto}
+.gold-rule{width:80px;height:2px;background:var(--g);margin:24px auto;opacity:0.6}
+
+.video-coming{max-width:840px;margin:0 auto 32px;padding:0 24px}
+.video-coming-inner{background:var(--n2);border:1px solid var(--gb);border-radius:12px;padding:20px 24px;display:flex;align-items:center;gap:14px}
+.vc-icon{font-size:24px;flex-shrink:0}
+.vc-label{font-family:'Cinzel',serif;font-size:11px;color:var(--g);letter-spacing:0.1em;margin-bottom:4px}
+.vc-text{font-size:13px;color:var(--w3);line-height:1.5}
+
+.content{max-width:780px;margin:0 auto;padding:0 24px}
+.section{background:var(--n2);border:1px solid var(--gb);border-radius:12px;padding:28px;margin-bottom:20px}
+.section h2{font-family:'Cinzel',serif;font-size:15px;color:var(--g);letter-spacing:0.1em;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--gb)}
+.section p{font-size:14px;color:var(--w2);line-height:1.85;margin-bottom:12px}
+.section p:last-child{margin:0}
+.section p strong{color:var(--g2);font-weight:600}
+
+/* CONCEPT EXPLORER */
+.explorer{background:var(--n2);border:1px solid var(--gb);border-radius:12px;padding:28px;margin-bottom:20px}
+.explorer h2{font-family:'Cinzel',serif;font-size:15px;color:var(--g);letter-spacing:0.1em;margin-bottom:6px}
+.explorer-sub{font-size:12px;color:var(--w3);margin-bottom:20px}
+.explorer-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.ex-tab{padding:8px 14px;border-radius:6px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:0.06em;cursor:pointer;transition:all .18s;border:1px solid var(--gb);background:var(--gf);color:var(--w3)}
+.ex-tab.active{background:var(--g);color:#080e30;border-color:var(--g)}
+.ex-panel{display:none;background:var(--n3);border:1px solid var(--gb);border-radius:10px;padding:20px}
+.ex-panel.show{display:block}
+.ex-panel h3{font-family:'Cinzel',serif;font-size:13px;color:var(--g2);letter-spacing:0.06em;margin-bottom:10px}
+.ex-panel p{font-size:13px;color:var(--w2);line-height:1.75;margin-bottom:10px}
+.ex-panel p:last-child{margin:0}
+.ex-formula{font-family:monospace;background:rgba(0,0,0,0.3);border:1px solid var(--gb);border-radius:6px;padding:10px 14px;font-size:14px;color:var(--g2);margin:10px 0;text-align:center;letter-spacing:0.1em}
+.ex-connection{background:var(--gf);border-left:3px solid var(--g);border-radius:0 6px 6px 0;padding:10px 14px;font-size:12px;color:var(--w2);line-height:1.65;margin-top:10px}
+.ex-connection strong{color:var(--g);font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.1em;display:block;margin-bottom:4px}
+
+/* DE BROGLIE CALCULATOR */
+.calc-section{background:var(--n3);border:1px solid var(--gb);border-radius:10px;padding:20px;margin-top:16px}
+.calc-section h4{font-family:'Cinzel',serif;font-size:11px;color:var(--g);letter-spacing:0.1em;margin-bottom:14px}
+.calc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.calc-label{font-family:'Cinzel',serif;font-size:10px;color:var(--g);letter-spacing:0.08em;margin-bottom:5px;display:block}
+.calc-input{width:100%;background:rgba(0,0,0,0.3);border:1px solid var(--gb);border-radius:6px;padding:9px 12px;color:var(--w);font-family:'Raleway',sans-serif;font-size:13px;outline:none;transition:border-color .2s}
+.calc-input:focus{border-color:var(--g)}
+.calc-result{background:rgba(74,158,221,0.1);border:1px solid var(--gb);border-radius:8px;padding:14px;text-align:center;margin-top:4px}
+.calc-result-num{font-family:'Cinzel',serif;font-size:24px;color:var(--g2);font-weight:700}
+.calc-result-unit{font-size:11px;color:var(--w3);margin-top:3px}
+.calc-result-context{font-size:11px;color:var(--w2);margin-top:8px;line-height:1.55;font-style:italic}
+
+/* REF CARD */
+.ref-table{width:100%;border-collapse:collapse;margin-top:8px}
+.ref-table th{font-family:'Cinzel',serif;font-size:10px;color:var(--g);letter-spacing:0.08em;padding:8px 12px;text-align:left;border-bottom:1px solid var(--gb)}
+.ref-table td{padding:10px 12px;font-size:12px;color:var(--w2);border-bottom:1px solid rgba(232,240,248,0.04);line-height:1.55}
+.ref-table td:first-child{color:var(--g2);font-weight:600;white-space:nowrap}
+.ref-table tr:hover td{background:var(--gf)}
+
+/* RESOURCES */
+.resource-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(232,240,248,0.05)}
+.resource-item:last-child{border:none}
+.resource-icon{font-size:16px;flex-shrink:0;padding-top:1px}
+.resource-title{font-size:13px;color:var(--w);font-weight:500;margin-bottom:2px}
+.resource-author{font-size:11px;color:var(--g);margin-bottom:3px}
+.resource-desc{font-size:11px;color:var(--w3);line-height:1.5}
+
+/* PRACTICAL */
+.practice-box{background:var(--gf);border:1px solid var(--gb);border-radius:10px;padding:18px;margin-top:8px}
+.practice-box h4{font-family:'Cinzel',serif;font-size:11px;color:var(--g);letter-spacing:0.1em;margin-bottom:10px}
+.practice-step{display:flex;gap:12px;margin-bottom:10px;align-items:flex-start}
+.practice-step:last-child{margin:0}
+.ps-num{font-family:'Cinzel',serif;font-size:12px;color:var(--g);min-width:24px;font-weight:700}
+.ps-text{font-size:13px;color:var(--w2);line-height:1.65}
+
+.reflection-prompt{background:var(--n3);border-left:3px solid var(--g);border-radius:0 8px 8px 0;padding:16px 18px;margin-bottom:10px}
+.reflection-prompt p{font-size:13px;color:var(--w2);line-height:1.65;font-style:italic;margin:0}
+textarea{width:100%;background:var(--w4);border:1px solid var(--gb);border-radius:8px;padding:12px;color:var(--w);font-family:'Raleway',sans-serif;font-size:13px;resize:vertical;min-height:90px;outline:none;line-height:1.6;transition:border-color .2s;margin-top:8px}
+textarea:focus{border-color:var(--g)}
+textarea::placeholder{color:var(--w3)}
+.completion-box{background:var(--gf);border:1px solid var(--gb);border-radius:12px;padding:24px;text-align:center;margin-top:20px}
+.completion-box h3{font-family:'Cinzel',serif;font-size:14px;color:var(--g);letter-spacing:0.08em;margin-bottom:10px}
+.completion-box p{font-size:13px;color:var(--w3);margin-bottom:16px;line-height:1.6}
+.complete-btn{padding:12px 28px;border-radius:8px;background:var(--g);border:none;cursor:pointer;font-family:'Cinzel',serif;font-size:12px;font-weight:700;letter-spacing:0.1em;color:#080e30;transition:all .15s}
+.complete-btn:hover{background:var(--g2)}.complete-btn.done{background:var(--ok);cursor:default}
+.next-lesson{background:var(--n3);border:1px solid var(--gb);border-radius:12px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;margin-top:20px;text-decoration:none;transition:all .18s}
+.next-lesson:hover{background:var(--gf);border-color:var(--g)}
+.next-label{font-size:11px;color:var(--w3);font-family:'Cinzel',serif;letter-spacing:0.1em;margin-bottom:4px}
+.next-title{font-size:14px;color:var(--w);font-family:'Cinzel',serif}
+.next-arrow{font-size:20px;color:var(--g)}
+.save-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(10,22,40,0.97);border-top:1px solid var(--gb);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;z-index:100;backdrop-filter:blur(8px)}
+.save-status{font-size:11px;color:var(--w3);font-family:'Cinzel',serif;letter-spacing:0.08em}
+.save-btns{display:flex;gap:8px}
+.save-btn{padding:7px 14px;border-radius:6px;font-family:'Cinzel',serif;font-size:10px;font-weight:600;letter-spacing:0.08em;cursor:pointer;transition:all .15s;border:1px solid var(--gb)}
+.save-btn.primary{background:var(--g);color:#080e30;border-color:var(--g)}.save-btn.primary:hover{background:var(--g2)}
+.save-btn.ghost{background:var(--gf);color:var(--g)}
+</style>
+</head>
+<body>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<header>
+  <div class="hd-left">THE FREQUENCY ACADEMY · QUANTUM PHYSICS & SCIENCES</div>
+  <div class="hd-right">Q3 · LESSON 3 OF 16</div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">QUANTUM PHYSICS & SCIENCES · Q3</div>
+  <h1>Wave-Particle <span>Duality</span></h1>
+  <div class="gold-rule"></div>
+  <p class="hero-sub">Everything is vibration. Not as metaphor — as the deepest physical description of reality science has ever produced. Matter is wave. Wave is matter. And frequency is the language underneath both.</p>
+</div>
+
+<div class="video-coming">
+  <div class="video-coming-inner">
+    <div class="vc-icon">🎬</div>
+    <div>
+      <div class="vc-label">Video Lesson</div>
+      <div class="vc-text">A video transmission for this lesson is coming soon. The full teaching content is available now — explore it below.</div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- OPENING TRANSMISSION -->
+  <div class="section">
+    <h2>The Transmission</h2>
+    <p>The ancient traditions said it in many forms: everything is vibration. The Vedic texts spoke of Nada Brahma — the universe as sound, as frequency, as wave. The Hermetic tradition declared it plainly: "All is mind. The universe is mental." What they pointed toward with philosophy and mysticism, quantum physics has now confirmed with mathematics and experiment.</p>
+    <p>Everything you have ever touched, built, healed, or held — is, at its most fundamental level, not a thing but a frequency. Not a particle but a wave. Not a fixed object but a field of vibrating probability that your consciousness participates in collapsing into experience.</p>
+    <p>Wave-particle duality is not a quirky footnote in physics. It is the ground truth of physical existence. And once you understand it — truly understand it, not just intellectually but in the body — the way you approach frequency work, device building, sound healing, and ceremony will never be the same.</p>
+
+    <p><strong>The story begins in 1801</strong> with a man named Thomas Young and two slits cut in a piece of cardboard.</p>
+    <p>Young shone light through his double slit apparatus and observed something that should have been impossible if light were made of particles: an interference pattern. Light and dark bands — the unmistakable signature of waves overlapping, reinforcing and canceling each other.</p>
+    <p>Light, it seemed, was a wave.</p>
+    <p>Then in 1905, Einstein demonstrated the photoelectric effect — proving that light also behaves as discrete packets of energy. Particles called photons. Light knocked electrons out of metal one at a time, like billiard balls, in a way that wave theory could not explain.</p>
+    <p>Light, it seemed, was also a particle.</p>
+    <p>The physics community did not know what to do with this. Both were proven. Both were real. Both seemed mutually exclusive.</p>
+    <p>Then in 1924, a young French physicist named Louis de Broglie made the move that changed everything. If light — which everyone assumed was a wave — also behaves as a particle, then perhaps matter — which everyone assumed was made of particles — also behaves as a wave.</p>
+    <p>He calculated the wavelength that any moving object must have: <strong>λ = h/mv</strong>, where h is Planck's constant, m is mass, and v is velocity.</p>
+    <p>Three years later, Clinton Davisson and Lester Germer fired electrons at a crystal lattice and observed — interference patterns. Electrons. Matter. Waves.</p>
+    <p>De Broglie was right. And he won the Nobel Prize for it.</p>
+    <p>Since then, interference patterns have been observed in atoms, molecules, and objects containing thousands of atoms. The wave nature of matter is not a theoretical curiosity. It is experimental fact.</p>
+
+    <p><strong>The ancient perspective converges here in a striking way.</strong> The Vedic concept of Spanda — the primordial vibration from which all manifest reality emerges — describes reality as fundamentally oscillatory. The universe is not made of things. It is made of movements. Of vibrations. Of waves.</p>
+    <p>Chinese medicine's understanding of Qi — often translated as energy or life force — describes a continuous field of vibratory information that flows through living systems. Not a substance. A frequency.</p>
+    <p>Sacred geometry — the study of the patterns underlying physical reality — is ultimately the study of how standing waves create stable forms. The Flower of Life, the Platonic solids, the spiral of the Fibonacci sequence: these are all waveform geometries. The shapes that frequency makes when it becomes matter.</p>
+    <p>What the ancients intuited through direct perception of reality, modern physics has confirmed through mathematics and experiment. The language changed. The truth did not.</p>
+
+    <p><strong>For your frequency work, this means everything.</strong></p>
+    <p>Your tensor rings interact with the electromagnetic field — which is itself a wave phenomenon. They create standing wave geometries in space that influence the wave-nature of matter passing through or near them. This is not metaphor. This is wave mechanics.</p>
+    <p>Sound healing works because sound waves — longitudinal pressure waves — literally alter the vibratory state of matter in living tissue. Every cell in the body has a resonant frequency. When you introduce coherent sound, you are working at the level of matter's wave nature directly.</p>
+    <p>The de Broglie wavelength formula tells us that the wavelength of any object is inversely proportional to its mass and velocity. Smaller, lighter objects have longer, more influential wavelengths. This is why crystals — with their highly ordered atomic lattices creating coherent wave geometries — have measurable electromagnetic properties. Their internal wave patterns are stable and coherent in ways that random matter is not.</p>
+    <p>When you build a Frequency Charged™ device with intention, you are working with the wave nature of the materials themselves. Copper has a specific conductivity — a specific way it interacts with electromagnetic waves. Crystals have piezoelectric properties — they convert mechanical waves into electrical waves and back. Orgonite creates a matrix where different materials with different wave properties interact in complex, emergent ways.</p>
+    <p>Understanding wave-particle duality does not just explain why these things work. It gives you a framework for working more precisely and intentionally with all of it.</p>
+  </div>
+
+  <!-- CONCEPT EXPLORER -->
+  <div class="explorer">
+    <h2>Concept Explorer</h2>
+    <div class="explorer-sub">Click each concept to explore it fully — then use the De Broglie Calculator below</div>
+    <div class="explorer-tabs">
+      <button class="ex-tab active" onclick="showEx('duality',this)">Wave-Particle Duality</button>
+      <button class="ex-tab" onclick="showEx('debroglie',this)">De Broglie Wavelength</button>
+      <button class="ex-tab" onclick="showEx('interference',this)">Interference Patterns</button>
+      <button class="ex-tab" onclick="showEx('matterwaves',this)">Matter Waves</button>
+      <button class="ex-tab" onclick="showEx('probability',this)">Probability Clouds</button>
+    </div>
+
+    <div class="ex-panel show" id="ex-duality">
+      <h3>Wave-Particle Duality</h3>
+      <p>The quantum principle that all matter and energy exhibits both wave-like and particle-like properties — depending on how it is observed and measured. Neither description alone is complete. Both are required.</p>
+      <p>A photon of light travels as a wave — spreading through space, interfering with itself, existing in multiple places simultaneously. But when it interacts with a detector, it arrives as a particle — at one specific location, delivering one specific packet of energy.</p>
+      <p>The same is true for electrons, atoms, and molecules. The wave nature governs how they travel. The particle nature governs how they interact.</p>
+      <div class="ex-connection"><strong>FREQUENCY WORK CONNECTION</strong>Sound is a wave. When it interacts with matter — tissue, water, a crystal — it delivers its energy as a particle-like event at the point of interaction. Understanding duality explains why sound healing works at the cellular level, not just atmospherically.</div>
+    </div>
+
+    <div class="ex-panel" id="ex-debroglie">
+      <h3>De Broglie Wavelength</h3>
+      <p>Louis de Broglie's 1924 hypothesis — confirmed experimentally in 1927 — that all matter has an associated wavelength. The formula:</p>
+      <div class="ex-formula">λ = h / (m × v)</div>
+      <p>Where λ is wavelength, h is Planck's constant (6.626 × 10⁻³⁴ J·s), m is mass in kilograms, and v is velocity in meters per second.</p>
+      <p>For large objects moving at everyday speeds, the wavelength is so small it is unmeasurable. For electrons and subatomic particles, it is large enough to produce visible interference effects.</p>
+      <div class="ex-connection"><strong>FREQUENCY WORK CONNECTION</strong>Crystals have highly ordered atomic lattices — their atoms are arranged in precise geometric patterns that create coherent matter waves. This is the physical basis for piezoelectric properties and why crystals interact with electromagnetic fields in measurable ways.</div>
+    </div>
+
+    <div class="ex-panel" id="ex-interference">
+      <h3>Interference Patterns</h3>
+      <p>When two or more waves overlap in space, they interfere with each other. Where crests meet crests — constructive interference — the wave amplitude increases. Where crests meet troughs — destructive interference — they cancel.</p>
+      <p>The interference pattern produced by the double slit experiment is the definitive proof of wave behavior. Particles cannot create interference patterns. Only waves can.</p>
+      <p>The fact that individual electrons, fired one at a time, still build up an interference pattern over many shots is perhaps the most mind-bending result in all of physics. Each electron interferes with itself — passing through both slits as a wave, interfering with its own wave, then arriving as a particle.</p>
+      <div class="ex-connection"><strong>FREQUENCY WORK CONNECTION</strong>Standing waves — formed by the interference of waves moving in opposite directions — create stable, repeating geometric patterns in space. Sacred geometry can be understood as the study of standing wave interference patterns. Your tensor rings create standing wave geometries in the electromagnetic field.</div>
+    </div>
+
+    <div class="ex-panel" id="ex-matterwaves">
+      <h3>Matter Waves</h3>
+      <p>The wave nature is not limited to light or subatomic particles. Interference patterns have been demonstrated with electrons, neutrons, atoms, and molecules containing thousands of atoms. Matter — at the quantum level — is wave.</p>
+      <p>This has been confirmed with carbon-60 molecules (buckyballs) and increasingly larger objects. The boundary between the quantum wave world and the classical particle world is not a sharp line — it is a gradient, governed by decoherence as objects interact with their environment.</p>
+      <div class="ex-connection"><strong>FREQUENCY WORK CONNECTION</strong>Living tissue is matter. Living tissue therefore has wave properties at the quantum level. Sound healing, biofield work, and frequency medicine are all interacting with matter at its wave nature — not just mechanically or chemically, but at the level of quantum coherence.</div>
+    </div>
+
+    <div class="ex-panel" id="ex-probability">
+      <h3>Probability Clouds</h3>
+      <p>The wave function of an electron around an atomic nucleus is not a physical wave in space — it is a probability wave. Its square gives the probability of finding the electron at any given location.</p>
+      <p>Visualized, this produces the familiar orbital shapes of chemistry — the s, p, d, f orbitals — which are actually three-dimensional probability density clouds. The electron does not orbit like a planet. It exists as a smeared probability field until measured.</p>
+      <p>This means that matter, at its most fundamental, is not a collection of definite objects. It is a field of probabilities — a set of potentials waiting to be actualized by interaction.</p>
+      <div class="ex-connection"><strong>FREQUENCY WORK CONNECTION</strong>If matter is fundamentally probability — and intention, focused attention, and ceremonial consciousness all influence what collapses from probability into actuality — then the foundation of all frequency work is participation in the quantum field itself.</div>
+    </div>
+
+    <!-- DE BROGLIE CALCULATOR -->
+    <div class="calc-section">
+      <h4>De Broglie Wavelength Calculator</h4>
+      <div class="calc-row">
+        <div>
+          <label class="calc-label">Mass (kg)</label>
+          <input class="calc-input" type="number" id="mass" placeholder="e.g. 9.11e-31 for electron" oninput="calcWavelength()">
+        </div>
+        <div>
+          <label class="calc-label">Velocity (m/s)</label>
+          <input class="calc-input" type="number" id="velocity" placeholder="e.g. 1000000" oninput="calcWavelength()">
+        </div>
+      </div>
+      <div class="calc-result">
+        <div class="calc-result-num" id="wavelengthResult">—</div>
+        <div class="calc-result-unit">meters</div>
+        <div class="calc-result-context" id="wavelengthContext">Enter mass and velocity to calculate the de Broglie wavelength</div>
+      </div>
+      <div style="font-size:11px;color:var(--w3);margin-top:10px;line-height:1.6">
+        Try: Electron = 9.11×10⁻³¹ kg at 1,000,000 m/s · Proton = 1.67×10⁻²⁷ kg · A 1g crystal at 0.001 m/s
+      </div>
+    </div>
+  </div>
+
+  <!-- KEY CONCEPTS TABLE (from ref card) -->
+  <div class="section">
+    <h2>Quick Reference</h2>
+    <table class="ref-table">
+      <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+      <tbody>
+        <tr><td>Wave-Particle Duality</td><td>All matter and energy exhibits both wave-like and particle-like properties depending on how it is observed.</td></tr>
+        <tr><td>De Broglie Wavelength</td><td>All matter has an associated wavelength: λ = h/mv. Smaller, faster objects have shorter wavelengths.</td></tr>
+        <tr><td>Interference Pattern</td><td>The characteristic wave pattern created when waves overlap — alternating light and dark bands proving wave behavior.</td></tr>
+        <tr><td>Matter Waves</td><td>The wave-like nature of physical matter — electrons, atoms, and molecules all create interference patterns.</td></tr>
+        <tr><td>Probability Cloud</td><td>The wave function of an electron visualized as a cloud of probability density — not a fixed location but a field of potential.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PRACTICAL APPLICATION -->
+  <div class="section">
+    <h2>This Week's Practice</h2>
+    <p>Choose one physical object you work with regularly — a crystal, a tensor ring, a singing bowl, a piece of copper wire. Sit with it for 5 minutes and do the following:</p>
+    <div class="practice-box">
+      <h4>THE WAVE CONTEMPLATION</h4>
+      <div class="practice-step"><div class="ps-num">01</div><div class="ps-text">Hold the object. Feel its weight, its temperature, its texture. This is the particle experience — the classical, macroscopic reality of the thing.</div></div>
+      <div class="practice-step"><div class="ps-num">02</div><div class="ps-text">Now shift your awareness. Remember that every atom in this object is mostly empty space. That its electrons exist as probability clouds, not fixed points. That its atoms are vibrating constantly — matter waves oscillating at specific frequencies.</div></div>
+      <div class="practice-step"><div class="ps-num">03</div><div class="ps-text">Hold both realities simultaneously: the particle (the solid object in your hand) and the wave (the field of vibrating probability that it actually is). Let your nervous system sit with the paradox without resolving it.</div></div>
+      <div class="practice-step"><div class="ps-num">04</div><div class="ps-text">Notice what changes in how the object feels. Notice what changes in how you feel. Write one sentence about what you experienced.</div></div>
+    </div>
+    <p style="margin-top:14px;font-size:13px;color:var(--w3);font-style:italic">This is not visualization or imagination. This is accurate perception of physical reality at a different scale. You are training your awareness to hold quantum truth alongside classical experience.</p>
+  </div>
+
+  <!-- RESOURCES (from uploaded doc) -->
+  <div class="section">
+    <h2>Go Deeper</h2>
+    <div class="resource-item">
+      <div class="resource-icon">📚</div>
+      <div>
+        <div class="resource-title">The Dancing Wu Li Masters</div>
+        <div class="resource-author">Gary Zukav</div>
+        <div class="resource-desc">Accessible exploration of wave-particle duality for non-physicists. The book that made quantum mechanics comprehensible to a general audience.</div>
+      </div>
+    </div>
+    <div class="resource-item">
+      <div class="resource-icon">📚</div>
+      <div>
+        <div class="resource-title">In Search of Schrödinger's Cat</div>
+        <div class="resource-author">John Gribbin</div>
+        <div class="resource-desc">Classic popular quantum physics with thorough wave-particle coverage. One of the most clear explanations of the history and implications.</div>
+      </div>
+    </div>
+    <div class="resource-item">
+      <div class="resource-icon">📚</div>
+      <div>
+        <div class="resource-title">The Elegant Universe</div>
+        <div class="resource-author">Brian Greene</div>
+        <div class="resource-desc">Connects wave-particle duality to string theory and the deeper geometric structure of reality.</div>
+      </div>
+    </div>
+    <div class="resource-item">
+      <div class="resource-icon">🎬</div>
+      <div>
+        <div class="resource-title">Wave-Particle Duality — Veritasium</div>
+        <div class="resource-author">youtube.com/veritasium</div>
+        <div class="resource-desc">The best visual explanation available. Watch this after completing the lesson to see the concepts demonstrated.</div>
+      </div>
+    </div>
+    <div class="resource-item">
+      <div class="resource-icon">🛠</div>
+      <div>
+        <div class="resource-title">Quantum Wave Interference — PhET Simulation</div>
+        <div class="resource-author">phet.colorado.edu</div>
+        <div class="resource-desc">Interactive simulation — see interference patterns form in real time. One of the most powerful ways to build intuition for wave behavior.</div>
+      </div>
+    </div>
+    <div class="resource-item">
+      <div class="resource-icon">✦</div>
+      <div>
+        <div class="resource-title">TFA Connections</div>
+        <div class="resource-author">The Frequency Academy</div>
+        <div class="resource-desc">Q4 — Quantum Entanglement builds directly on this lesson. Also connects to FF3 (Tensor Ring Foundations) and CA2 (Piezoelectric Properties of Crystals).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REFLECTION -->
+  <div class="section">
+    <h2>Reflection Journal</h2>
+    <div class="reflection-prompt">
+      <p>If everything you have ever touched is fundamentally a wave — a vibration in a quantum field — what does that do to your relationship with physical matter? With your body? With the devices you build?</p>
+    </div>
+    <textarea id="r1" data-key="r1" placeholder="Your reflection..." oninput="autoSave()"></textarea>
+
+    <div class="reflection-prompt" style="margin-top:16px">
+      <p>The de Broglie wavelength of an object is inversely proportional to its mass. Smaller objects have longer, more influential wavelengths. Where in your practice are you already working with this principle — even if you did not have this language for it?</p>
+    </div>
+    <textarea id="r2" data-key="r2" placeholder="Your reflection..." oninput="autoSave()"></textarea>
+
+    <div class="reflection-prompt" style="margin-top:16px">
+      <p>The ancient traditions said everything is vibration. Modern physics confirms it. What shifts in you when you recognize this is not belief or metaphor — it is the most accurate description of physical reality we have ever produced?</p>
+    </div>
+    <textarea id="r3" data-key="r3" placeholder="Your reflection..." oninput="autoSave()"></textarea>
+  </div>
+
+  <div class="completion-box">
+    <h3>Mark This Lesson Complete</h3>
+    <p>Everything is wave. Everything is particle. You now hold both.</p>
+    <button class="complete-btn" id="completeBtn" onclick="markComplete()">Complete Lesson · +10 XP</button>
+  </div>
+
+  <a href="/course/academy/01-quantum-physics/quantum-physics/lesson-04/" class="next-lesson">
+    <div>
+      <div class="next-label">Up Next · Q4</div>
+      <div class="next-title">Quantum Entanglement</div>
+    </div>
+    <div class="next-arrow">→</div>
+  </a>
+
+</div>
+
+<div class="save-bar">
+  <div class="save-status" id="saveStatus">Last saved: never</div>
+  <div class="save-btns">
+    <button class="save-btn ghost" onclick="exportBackup()">↑ Export Backup</button>
+    <button class="save-btn primary" onclick="saveProgress()">+ Save Progress</button>
+  </div>
+</div>
+
+<script>
+const SAVE_KEY = 'tfa_lesson_Q3';
+const PLANCK = 6.626e-34;
+
+function showEx(id, btn) {
+  document.querySelectorAll('.ex-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.ex-panel').forEach(p=>p.classList.remove('show'));
+  btn.classList.add('active');
+  document.getElementById('ex-'+id).classList.add('show');
+}
+
+function calcWavelength() {
+  const m = parseFloat(document.getElementById('mass').value);
+  const v = parseFloat(document.getElementById('velocity').value);
+  const res = document.getElementById('wavelengthResult');
+  const ctx = document.getElementById('wavelengthContext');
+  if(!m || !v || m<=0 || v<=0) { res.textContent='—'; ctx.textContent='Enter mass and velocity to calculate'; return; }
+  const lambda = PLANCK / (m * v);
+  let display, unit;
+  if(lambda >= 1e-9) { display = (lambda*1e9).toExponential(3); unit = 'nanometers (nm)'; }
+  else if(lambda >= 1e-12) { display = (lambda*1e12).toExponential(3); unit = 'picometers (pm)'; }
+  else if(lambda >= 1e-15) { display = (lambda*1e15).toExponential(3); unit = 'femtometers (fm)'; }
+  else { display = lambda.toExponential(3); unit = 'meters'; }
+  res.textContent = display;
+  document.querySelector('.calc-result-unit').textContent = unit;
+  let context = '';
+  if(lambda > 1e-7) context = 'This wavelength is in the visible light range — large enough to produce observable wave effects.';
+  else if(lambda > 1e-10) context = 'This wavelength is in the X-ray range — at the scale of atomic spacing in crystals.';
+  else if(lambda > 1e-12) context = 'This wavelength is comparable to nuclear dimensions.';
+  else context = 'This wavelength is extremely small — wave effects are negligible at this scale for most practical purposes.';
+  ctx.textContent = context;
+}
+
+function loadSaved() {
+  const d = localStorage.getItem(SAVE_KEY);
+  if(!d) return;
+  try {
+    const data = JSON.parse(d);
+    ['r1','r2','r3'].forEach(k => { if(data[k]) document.getElementById(k).value = data[k]; });
+    if(data.complete) markComplete(true);
+    if(data.savedAt) document.getElementById('saveStatus').textContent = 'Last saved: ' + data.savedAt;
+    updateProgress(data);
+  } catch(e) {}
+}
+
+function getData() {
+  return {
+    r1: document.getElementById('r1').value,
+    r2: document.getElementById('r2').value,
+    r3: document.getElementById('r3').value,
+    complete: document.getElementById('completeBtn').classList.contains('done'),
+    savedAt: new Date().toLocaleString()
+  };
+}
+
+function updateProgress(data) {
+  let p = 10;
+  if(data.r1&&data.r1.length>10) p+=25;
+  if(data.r2&&data.r2.length>10) p+=25;
+  if(data.r3&&data.r3.length>10) p+=25;
+  if(data.complete) p=100;
+  document.getElementById('progressFill').style.width=p+'%';
+}
+
+let saveTimer;
+function autoSave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveProgress,1500);}
+function saveProgress(){const d=getData();localStorage.setItem(SAVE_KEY,JSON.stringify(d));document.getElementById('saveStatus').textContent='Last saved: '+d.savedAt;updateProgress(d);}
+function markComplete(silent){const btn=document.getElementById('completeBtn');btn.textContent='✓ Complete · +10 XP Awarded';btn.classList.add('done');if(!silent)saveProgress();}
+function exportBackup(){const d=getData();const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Q3-backup.json';a.click();}
+window.addEventListener('DOMContentLoaded',loadSaved);
+window.addEventListener('beforeunload',saveProgress);
+</script>
+</body>
+</html>

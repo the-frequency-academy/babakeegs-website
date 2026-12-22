@@ -22,8 +22,10 @@ export async function onRequest(ctx) {
   }
 
   const row = await lookup(env, getCookie(request));
-  if (!row || !path.startsWith('/course/' + row.course + '/')) {
-    if (/\.(m3u8|ts|jpg|png|pdf)$/.test(path)) return new Response('Access required', { status: 403 });
+  // Academy members also get the Dragon Voice course and the Den library.
+  const allowed = row ? (row.course === 'academy' ? ['academy', 'dragon-voice', 'dragons-den'] : [row.course]) : [];
+  if (!allowed.some(c => path.startsWith('/course/' + c + '/'))) {
+    if (/\.(m3u8|ts|jpg|png|pdf|mp4|webm|json)$/.test(path)) return new Response('Access required', { status: 403 });
     return Response.redirect(url.origin + '/course/locked/', 302);
   }
   const res = await next();

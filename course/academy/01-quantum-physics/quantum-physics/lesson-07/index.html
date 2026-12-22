@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q7 — The Measurement Problem | The Frequency Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0a1628;--n2:#0d1e38;--n3:#102040;--g:#4a9edd;--g2:#78b8ee;--gb:rgba(74,158,221,0.22);--gf:rgba(74,158,221,0.08);--w:#e8f0f8;--w2:rgba(232,240,248,0.72);--w3:rgba(232,240,248,0.38);--w4:rgba(232,240,248,0.06);--ok:#2a8a7a;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--n);color:var(--w);font-family:'Raleway',sans-serif;scroll-behavior:smooth}
+body{min-height:100vh;padding-bottom:80px}
+.progress-bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--w4);z-index:200}
+.progress-fill{height:100%;background:var(--g);transition:width .4s;width:0%}
+header{background:rgba(10,22,40,0.95);border-bottom:1px solid var(--gb);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:3px;z-index:100;backdrop-filter:blur(8px)}
+.hd-left{font-family:'Cinzel',serif;font-size:11px;color:var(--w3);letter-spacing:0.12em}
+.hd-right{font-family:'Cinzel',serif;font-size:11px;color:var(--g);letter-spacing:0.1em}
+.hero{text-align:center;padding:60px 24px 40px;max-width:800px;margin:0 auto}
+.eyebrow{font-family:'Cinzel',serif;font-size:11px;letter-spacing:0.22em;color:var(--g);margin-bottom:18px;opacity:0.8}
+.hero h1{font-family:'Cinzel',serif;font-size:44px;font-weight:700;color:var(--w);line-height:1.12;margin-bottom:12px}
+.hero h1 span{color:var(--g)}
+.gold-rule{width:80px;height:2px;background:var(--g);margin:24px auto;opacity:0.6}
+.hero-sub{font-size:16px;color:var(--w3);line-height:1.7;max-width:560px;margin:0 auto}
+.content{max-width:780px;margin:0 auto;padding:0 24px}
+.section{background:var(--n2);border:1px solid var(--gb);border-radius:12px;padding:28px;margin-bottom:20px}
+.section h2{font-family:'Cinzel',serif;font-size:15px;color:var(--g);letter-spacing:0.1em;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--gb)}
+.section p{font-size:14px;color:var(--w2);line-height:1.8;margin-bottom:12px}
+.section p:last-child{margin:0}
+.section p strong{color:var(--g2);font-weight:600}
+.section p em{color:var(--g);font-style:normal;font-weight:500}
+
+/* TABLES */
+.data-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+.data-table th{font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.1em;color:var(--g);padding:10px 14px;background:var(--gf);border:1px solid var(--gb);text-align:left}
+.data-table td{padding:10px 14px;border:1px solid rgba(74,158,221,0.1);color:var(--w2);line-height:1.6;vertical-align:top}
+.data-table tr:nth-child(even) td{background:rgba(0,0,0,0.15)}
+.data-table td:first-child{color:var(--g2);font-weight:600}
+
+/* DOUBLE-SLIT VISUALIZER */
+.viz-section{background:var(--n2);border:1px solid var(--gb);border-radius:12px;padding:28px;margin-bottom:20px}
+.viz-section h2{font-family:'Cinzel',serif;font-size:15px;color:var(--g);letter-spacing:0.1em;margin-bottom:6px}
+.viz-sub{font-size:12px;color:var(--w3);margin-bottom:22px;line-height:1.6}
+.viz-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.viz-tab{padding:8px 18px;border-radius:6px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:0.08em;cursor:pointer;transition:all .18s;border:1px solid var(--gb);background:var(--gf);color:var(--w3)}
+.viz-tab.active{background:var(--g);color:#080e30;border-color:var(--g)}
+.viz-panel{display:none}.viz-panel.active{display:block}
+
+/* DOUBLE SLIT CANVAS */
+.slit-wrap{background:rgba(0,0,0,0.3);border:1px solid var(--gb);border-radius:10px;padding:16px;text-align:center;margin-bottom:16px}
+canvas.slit-c{display:block;margin:0 auto;max-width:100%}
+.slit-toggle{display:flex;gap:10px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+.slit-btn{padding:9px 20px;border-radius:6px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:0.08em;cursor:pointer;transition:all .18s;border:1px solid var(--gb);background:var(--gf);color:var(--w3)}
+.slit-btn.active{background:var(--g);color:#080e30;border-color:var(--g)}
+.slit-result{background:var(--gf);border-left:2px solid var(--g);border-radius:0 8px 8px 0;padding:12px 14px;margin-top:12px;font-size:13px;color:var(--w2);line-height:1.7}
+.slit-result strong{color:var(--g2)}
+
+/* INTERPRETATION CARDS */
+.interp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+@media(max-width:580px){.interp-grid{grid-template-columns:1fr}}
+.interp-card{background:var(--n3);border:1px solid var(--gb);border-radius:10px;padding:16px;cursor:pointer;transition:all .18s}
+.interp-card:hover{border-color:var(--g);transform:translateY(-1px)}
+.interp-card.active{border-color:var(--g);background:rgba(74,158,221,0.08)}
+.interp-icon{font-size:20px;margin-bottom:8px}
+.interp-name{font-family:'Cinzel',serif;font-size:12px;color:var(--g);letter-spacing:0.08em;margin-bottom:4px}
+.interp-tagline{font-size:11px;color:var(--w3);line-height:1.5}
+.interp-detail{background:var(--n3);border:1px solid var(--gb);border-radius:10px;padding:20px;display:none;animation:fadeIn .2s ease}
+.interp-detail.show{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.interp-detail h4{font-family:'Cinzel',serif;font-size:13px;color:var(--g2);margin-bottom:10px;letter-spacing:0.06em}
+.interp-detail p{font-size:13px;color:var(--w2);line-height:1.75;margin-bottom:8px}
+.interp-detail p:last-child{margin:0}
+.interp-implication{font-size:12px;color:var(--g);border-top:1px solid var(--gb);margin-top:12px;padding-top:12px;line-height:1.6;font-style:italic}
+
+/* ZENO DEMO */
+.zeno-wrap{background:rgba(0,0,0,0.25);border:1px solid var(--gb);border-radius:10px;padding:20px;margin-top:4px}
+.zeno-controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+@media(max-width:480px){.zeno-controls{grid-template-columns:1fr}}
+.zeno-ctrl label{font-family:'Cinzel',serif;font-size:10px;color:var(--g);letter-spacing:0.1em;display:flex;justify-content:space-between;margin-bottom:6px}
+.zeno-ctrl label span{color:var(--g2);font-size:13px}
+.zeno-ctrl input[type=range]{width:100%;accent-color:var(--g);cursor:pointer}
+.zeno-meter{margin-top:8px}
+.zeno-meter-label{font-family:'Cinzel',serif;font-size:10px;color:var(--w3);letter-spacing:0.1em;display:flex;justify-content:space-between;margin-bottom:5px}
+.zeno-bar{height:8px;background:var(--w4);border-radius:4px;overflow:hidden;margin-bottom:10px}
+.zeno-fill{height:100%;border-radius:4px;transition:width .5s ease,background .5s}
+.zeno-note{font-size:12px;color:var(--w3);line-height:1.6;padding:10px 12px;background:var(--gf);border-radius:6px;border-left:2px solid var(--g)}
+
+/* ACCORDION */
+.accordion{margin-top:8px}
+.acc-item{border:1px solid var(--gb);border-radius:8px;margin-bottom:7px;overflow:hidden}
+.acc-head{padding:12px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:'Cinzel',serif;font-size:12px;color:var(--g);letter-spacing:0.06em;background:var(--gf);transition:background .15s}
+.acc-head:hover{background:rgba(255,255,255,0.04)}
+.acc-body{display:none;padding:14px 16px;font-size:13px;color:var(--w2);line-height:1.75;border-top:1px solid var(--gb)}
+.acc-body.open{display:block}
+.acc-arrow{transition:transform .2s;font-size:11px}
+.acc-arrow.open{transform:rotate(180deg)}
+.acc-body strong{color:var(--g2)}
+.acc-body em{color:var(--g);font-style:normal}
+
+/* CONCEPT GRID */
+.concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+@media(max-width:580px){.concept-grid{grid-template-columns:1fr}}
+.concept-card{background:var(--n3);border:1px solid var(--gb);border-radius:10px;padding:16px}
+.concept-card h4{font-family:'Cinzel',serif;font-size:11px;color:var(--g);letter-spacing:0.08em;margin-bottom:8px}
+.concept-card p{font-size:12px;color:var(--w3);line-height:1.65;margin:0}
+.concept-card .tfa{font-size:11px;color:var(--g2);margin-top:7px;padding-top:7px;border-top:1px solid var(--gb);display:block;line-height:1.5}
+
+/* PRACTICE STEPS */
+.practice-steps{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.ps{display:flex;gap:14px;padding:14px;background:var(--gf);border:1px solid var(--gb);border-radius:8px}
+.ps-n{font-family:'Cinzel',serif;font-size:13px;color:var(--g);min-width:28px;font-weight:700;padding-top:1px}
+.ps-t{font-size:13px;color:var(--w2);line-height:1.65}
+.ps-t strong{color:var(--g2);font-weight:600}
+
+/* RESOURCES */
+.res-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(232,240,248,0.05)}
+.res-item:last-child{border:none}
+.res-icon{font-size:15px;flex-shrink:0;padding-top:2px}
+.res-title{font-size:13px;color:var(--w);font-weight:500;margin-bottom:2px}
+.res-auth{font-size:11px;color:var(--g2);margin-bottom:3px}
+.res-desc{font-size:11px;color:var(--w3);line-height:1.5}
+
+/* REFLECTION */
+.reflection-prompt{background:var(--n3);border-left:3px solid var(--g);border-radius:0 8px 8px 0;padding:16px 18px;margin-bottom:12px}
+.reflection-prompt p{font-size:13px;color:var(--w2);line-height:1.65;font-style:italic;margin:0}
+textarea{width:100%;background:var(--w4);border:1px solid var(--gb);border-radius:8px;padding:12px;color:var(--w);font-family:'Raleway',sans-serif;font-size:13px;resize:vertical;min-height:88px;outline:none;line-height:1.6;transition:border-color .2s;margin-top:8px}
+textarea:focus{border-color:var(--g)}
+textarea::placeholder{color:var(--w3)}
+
+/* WORKSHOP */
+.workshop{background:var(--gf);border:1px dashed var(--gb);border-radius:12px;padding:22px;text-align:center;margin-bottom:20px}
+.workshop h3{font-family:'Cinzel',serif;font-size:13px;color:var(--g);letter-spacing:0.08em;margin-bottom:8px}
+.workshop p{font-size:12px;color:var(--w3);line-height:1.65}
+
+/* COMPLETION */
+.completion-box{background:var(--gf);border:1px solid var(--gb);border-radius:12px;padding:24px;text-align:center;margin-top:20px}
+.completion-box h3{font-family:'Cinzel',serif;font-size:14px;color:var(--g);letter-spacing:0.08em;margin-bottom:10px}
+.completion-box p{font-size:13px;color:var(--w3);margin-bottom:16px;line-height:1.6}
+.complete-btn{padding:12px 28px;border-radius:8px;background:var(--g);border:none;cursor:pointer;font-family:'Cinzel',serif;font-size:12px;font-weight:700;letter-spacing:0.1em;color:#080e30;transition:all .15s}
+.complete-btn:hover{background:var(--g2)}
+.complete-btn.done{background:var(--ok);cursor:default}
+.xp-flash{display:none;margin-top:12px;font-family:'Cinzel',serif;font-size:12px;color:var(--g);letter-spacing:0.08em}
+.xp-flash.show{display:block}
+
+/* NAV */
+.nav-lessons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:480px){.nav-lessons{grid-template-columns:1fr}}
+.nav-lesson{background:var(--n3);border:1px solid var(--gb);border-radius:12px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;text-decoration:none;transition:all .18s}
+.nav-lesson:hover{background:var(--gf);border-color:var(--g)}
+.nav-lesson.prev{flex-direction:row-reverse}
+.nav-label{font-size:10px;color:var(--w3);font-family:'Cinzel',serif;letter-spacing:0.12em;margin-bottom:4px;text-transform:uppercase}
+.nav-title{font-size:13px;color:var(--w);font-family:'Cinzel',serif}
+.nav-arrow{font-size:20px;color:var(--g)}
+
+/* SAVE BAR */
+.save-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(10,22,40,0.97);border-top:1px solid var(--gb);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;z-index:100;backdrop-filter:blur(8px)}
+.save-status{font-size:11px;color:var(--w3);font-family:'Cinzel',serif;letter-spacing:0.08em}
+.save-btns{display:flex;gap:8px}
+.save-btn{padding:7px 14px;border-radius:6px;font-family:'Cinzel',serif;font-size:10px;font-weight:600;letter-spacing:0.08em;cursor:pointer;transition:all .15s;border:1px solid var(--gb)}
+.save-btn.primary{background:var(--g);color:#080e30;border-color:var(--g)}.save-btn.primary:hover{background:var(--g2)}
+.save-btn.ghost{background:var(--gf);color:var(--g)}.save-btn.ghost:hover{background:rgba(255,255,255,0.06)}
+#importFile{display:none}
+</style>
+</head>
+<body>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<header>
+  <div class="hd-left">THE FREQUENCY ACADEMY · QUANTUM PHYSICS & SCIENCES</div>
+  <div class="hd-right">Q7 · LESSON 7 OF 16</div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">QUANTUM PHYSICS & SCIENCES · Q7</div>
+  <h1>The <span>Measurement</span> Problem</h1>
+  <div class="gold-rule"></div>
+  <p class="hero-sub">Observation changes outcome. Before you look, a quantum system holds every possibility at once. The moment you look, one becomes real. This is not philosophy — it is a century of experimental fact. And it means you are not a passive witness to reality.</p>
+</div>
+
+<div style="max-width:840px;margin:0 auto 32px;padding:0 24px">
+  <div style="background:var(--n2);border:1px solid var(--gb);border-radius:12px;padding:20px 24px;display:flex;align-items:center;gap:14px">
+    <div style="font-size:24px">🎬</div>
+    <div>
+      <div style="font-family:Cinzel,serif;font-size:11px;color:var(--g);letter-spacing:0.1em;margin-bottom:4px">VIDEO LESSON</div>
+      <div style="font-size:13px;color:var(--w3);line-height:1.5">A video transmission for this lesson is coming soon. The interactive lesson below contains the full teaching content — explore it now and the video will be added here when available.</div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- TRANSMISSION -->
+  <div class="section">
+    <h2>The Transmission</h2>
+    <p>There is an old saying: a watched pot never boils. It was always meant as a lesson in patience — that time slows down when you're staring at something. But what if, at the quantum level, this wasn't metaphor? What if watching the pot actually changed whether it boiled at all?</p>
+    <p>In quantum mechanics, this is not a figure of speech. It is an experimental fact, verified for over a hundred years, that the act of observation changes the outcome of what is observed. Particles behave differently when they are being watched. Not because our instruments disturb them — physicists have designed experiments that eliminate that possibility entirely. But because of observation itself. Because of the act of gaining information.</p>
+    <p>This is called the measurement problem. It is not a fringe idea or a philosophical curiosity. It is the central unsolved puzzle of quantum mechanics — the question that Einstein could not accept, that Bohr spent his life defending, and that physicists still argue about a century later. Because the implications, if you follow them fully, are genuinely staggering: <strong>if observation changes outcome, then you are not a passive witness to reality. You are a participant in its creation.</strong></p>
+  </div>
+
+  <!-- THE DOUBLE-SLIT -->
+  <div class="section">
+    <h2>The Double-Slit Experiment — Observer Effect Made Undeniable</h2>
+    <p>In Q2, we met the double-slit experiment as the demonstration of wave-particle duality. Here we return to it — because this is where the measurement problem becomes impossible to dismiss.</p>
+    <p>The setup: fire particles (electrons, photons, even atoms) one at a time at a barrier with two small slits. A detector screen on the other side records where each particle lands. Without observation of which slit each particle uses, the particles build an interference pattern over time — the signature of wave behavior, of each particle passing through both slits simultaneously and interfering with itself. This is superposition made visible on a screen.</p>
+    <p>Now add a detector at the slits to observe which path each particle takes. The interference pattern vanishes. Immediately and completely. The particles now behave like classical particles — landing in two bands, one behind each slit. Not waves. Particles. The act of observing which path they take changes their behavior from wave to particle.</p>
+    <p>Physicists have gone to extraordinary lengths to rule out the obvious explanation — that detectors physically disturb the particles. The experiments have been refined over decades to minimize every conceivable physical disturbance. It makes no difference. <strong>The result is always the same: gaining information about the path collapses the superposition.</strong> Not the physical interaction. The information itself.</p>
+
+    <table class="data-table" style="margin-top:16px">
+      <thead><tr><th>Condition</th><th>Particle Behavior</th><th>Pattern on Screen</th></tr></thead>
+      <tbody>
+        <tr><td>No observation — which slit unknown</td><td>Behaves as wave. Passes through both slits simultaneously. Interferes with itself.</td><td>Interference pattern — many alternating bands</td></tr>
+        <tr><td>Observation — which slit detected</td><td>Behaves as particle. Passes through one slit only. No interference.</td><td>Two bands — one behind each slit</td></tr>
+        <tr><td>Delayed choice — path observed after the fact</td><td>Retroactively becomes particle behavior. The past changes based on present observation.</td><td>Two bands — even though the particle already passed through</td></tr>
+      </tbody>
+    </table>
+
+    <div style="background:rgba(74,158,221,0.06);border:1px solid var(--gb);border-radius:8px;padding:14px 16px;margin-top:14px">
+      <div style="font-family:'Cinzel',serif;font-size:10px;color:var(--g);letter-spacing:0.12em;margin-bottom:6px">THE DELAYED-CHOICE EXPERIMENT</div>
+      <p style="font-size:13px;color:var(--w2);margin:0;line-height:1.7">John Wheeler's delayed-choice experiment — and its subsequent experimental confirmations — demonstrated that we can decide whether to observe a particle's path <em>after</em> it has already passed through the slits. Our later decision determines what the particle did earlier. A choice made now reaches back into the past and changes it. This is not interpretation or conjecture. It has been verified repeatedly in laboratory conditions. Time, in quantum mechanics, is not what we think it is.</p>
+    </div>
+  </div>
+
+  <!-- WHAT IS THE MEASUREMENT PROBLEM -->
+  <div class="section">
+    <h2>What Exactly Is the Measurement Problem?</h2>
+    <p>The measurement problem is the question at the heart of quantum mechanics that the theory itself cannot answer: <em>why and how does observation cause quantum systems to transition from superposition into definite states?</em></p>
+    <p>Every quantum system is described by a wave function — a mathematical object that contains all possible states of the system simultaneously. This is not a statement about our ignorance. The system is not secretly in one state and we simply don't know which. According to quantum mechanics, the system genuinely occupies all possible states at once, with each state weighted by a probability amplitude. The wave function is a description of reality, not a description of our knowledge about reality.</p>
+    <p>When we measure — when we observe — something happens that the mathematics of quantum mechanics describes but does not explain: the wave function collapses. All the probability collapses into a single definite outcome. The particle that was everywhere is suddenly here. The spin that was both up and down simultaneously is now definitely up.</p>
+
+    <p>The measurement problem is three related questions that physics cannot yet fully answer:</p>
+    <div class="concept-grid" style="margin-top:12px">
+      <div class="concept-card">
+        <h4>What Counts as Measurement?</h4>
+        <p>Does collapse require a conscious observer? A recording device? Any physical interaction with the environment? The mathematics does not specify. Every proposed answer leads to further puzzles.</p>
+        <span class="tfa">→ If any physical interaction causes collapse, then the entire universe was in superposition until the first interaction occurred — an infinite regress. If only consciousness collapses, where does consciousness begin?</span>
+      </div>
+      <div class="concept-card">
+        <h4>Why Does Measurement Cause Collapse?</h4>
+        <p>The Schrödinger equation — which governs quantum systems — describes wave functions evolving smoothly and continuously. It says nothing about collapse. Collapse is added as a separate postulate without physical explanation.</p>
+        <span class="tfa">→ This is the deepest version of the problem: the mathematics that predicts everything correctly offers no mechanism for the most important thing that happens — the transition from possibility to actuality.</span>
+      </div>
+      <div class="concept-card">
+        <h4>How Is One Outcome Selected?</h4>
+        <p>The wave function assigns probabilities to all possible outcomes. But when collapse occurs, one specific outcome is selected. The Born rule tells us the probability — but nothing tells us the mechanism of selection.</p>
+        <span class="tfa">→ Why this outcome and not another? Quantum mechanics gives perfect probability predictions but no answer to this question for any individual event. The selection mechanism remains completely unknown.</span>
+      </div>
+      <div class="concept-card">
+        <h4>Where Is the Quantum-Classical Boundary?</h4>
+        <p>Quantum rules govern particles. Classical rules govern everyday objects. Where is the boundary? Can a cat be in superposition? A brain? A galaxy? The theory offers no principled answer.</p>
+        <span class="tfa">→ Schrödinger proposed his famous cat thought experiment specifically to expose this absurdity: if quantum mechanics applies universally, there is no principled reason why macroscopic objects cannot be in superposition.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE -->
+  <div class="viz-section">
+    <h2>Measurement Problem Explorer</h2>
+    <p class="viz-sub">Three interactive tools: visualize the double-slit observer effect, explore each interpretation side-by-side with its implications, and experiment with the Quantum Zeno Effect — seeing how observation frequency affects how much a system can change.</p>
+
+    <div class="viz-tabs">
+      <button class="viz-tab active" onclick="switchTab('slit', this)">Double-Slit Visualizer</button>
+      <button class="viz-tab" onclick="switchTab('interp', this)">Interpretations</button>
+      <button class="viz-tab" onclick="switchTab('zeno', this)">Quantum Zeno Effect</button>
+    </div>
+
+    <!-- TAB 1: DOUBLE-SLIT -->
+    <div class="viz-panel active" id="tab-slit">
+      <p style="font-size:13px;color:var(--w3);line-height:1.6;margin-bottom:16px">Toggle observation on and off to see the pattern shift from interference (wave behavior) to two bands (particle behavior). This is what happens in the real experiment.</p>
+      <div class="slit-toggle">
+        <button class="slit-btn active" id="btn-noobs" onclick="setObservation(false, this)">👁 No Observation</button>
+        <button class="slit-btn" id="btn-obs" onclick="setObservation(true, this)">🔬 With Observation</button>
+      </div>
+      <div class="slit-wrap">
+        <canvas class="slit-c" id="slitCanvas" width="600" height="260"></canvas>
+      </div>
+      <div class="slit-result" id="slitResult">
+        <strong>Without observation:</strong> Particles pass through both slits simultaneously as waves, interfering with themselves. The interference pattern — many alternating bright and dark bands — is the signature of quantum superposition. The particle's path is genuinely undefined; it takes all paths at once.
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERPRETATIONS -->
+    <div class="viz-panel" id="tab-interp">
+      <p style="font-size:13px;color:var(--w3);line-height:1.6;margin-bottom:16px">Select an interpretation to explore what it says, what it implies, and what it means for consciousness and frequency work. None has been experimentally proven over the others — they all make identical predictions.</p>
+      <div class="interp-grid">
+        <div class="interp-card" onclick="showInterp('copenhagen', this)">
+          <div class="interp-icon">🌊</div>
+          <div class="interp-name">Copenhagen</div>
+          <div class="interp-tagline">Reality is undefined until measured. Observation creates definiteness.</div>
+        </div>
+        <div class="interp-card" onclick="showInterp('manyworlds', this)">
+          <div class="interp-icon">🌌</div>
+          <div class="interp-name">Many Worlds</div>
+          <div class="interp-tagline">The wave function never collapses. All possibilities branch into parallel universes.</div>
+        </div>
+        <div class="interp-card" onclick="showInterp('consciousness', this)">
+          <div class="interp-icon">🧠</div>
+          <div class="interp-name">Consciousness-Based</div>
+          <div class="interp-tagline">Conscious observation specifically causes collapse. Mind is fundamental.</div>
+        </div>
+        <div class="interp-card" onclick="showInterp('decoherence', this)">
+          <div class="interp-icon">🌫️</div>
+          <div class="interp-name">Decoherence</div>
+          <div class="interp-tagline">Environmental interaction destroys quantum coherence. No collapse required.</div>
+        </div>
+      </div>
+
+      <div class="interp-detail" id="int-copenhagen">
+        <h4>Copenhagen Interpretation — Bohr &amp; Heisenberg (1920s–30s)</h4>
+        <p>The Copenhagen interpretation is the dominant framework taught in physics textbooks worldwide. Developed primarily by Niels Bohr and Werner Heisenberg, it holds that before measurement, a quantum system has no definite properties at all. The wave function is not a description of a particle in an unknown state — it is a complete description of a particle with no state. There is nothing more to know, because there is nothing more there.</p>
+        <p>Measurement — the act of coupling a quantum system to a classical measuring device — causes collapse. Bohr was largely agnostic about the mechanism; he insisted the question "what is really happening?" is meaningless, because quantum mechanics is a theory of our observations, not of an underlying reality.</p>
+        <p>The implication is radical: reality is participatory. It does not exist in definite form independent of observation. What is real depends on what is measured. The universe responds to inquiry. This is not solipsism — Bohr did not say we create reality with our minds — but it does mean reality is not a fixed backdrop awaiting discovery. It is co-created through the act of measurement.</p>
+        <div class="interp-implication">→ For frequency work: if reality is participatory and observation shapes what becomes definite, then the quality and coherence of your attention is not incidental — it may be physically consequential. The act of observing a system is not neutral.</div>
+      </div>
+
+      <div class="interp-detail" id="int-manyworlds">
+        <h4>Many Worlds Interpretation — Hugh Everett III (1957)</h4>
+        <p>Hugh Everett proposed a radical solution to the measurement problem: the wave function never collapses. The Schrödinger equation always applies, without exception. Instead of collapse, the universe branches. Every time a quantum measurement occurs, reality splits into parallel branches — one for each possible outcome. You experience one outcome; parallel versions of you experience all the others.</p>
+        <p>In this interpretation, all possibilities are equally real, happening simultaneously in an enormous and continuously branching multiverse. What we experience as "the collapse of the wave function" is actually our own branching — the decoherence of our branch from the others, making them inaccessible to us but no less real.</p>
+        <p>Many Worlds is enormously popular among theoretical physicists and cosmologists, partly because it requires no additional postulates beyond the standard Schrödinger equation. It is mathematically elegant. It is also philosophically demanding: there are infinitely many versions of you reading this right now, in branches that diverged at every quantum event since the universe began.</p>
+        <div class="interp-implication">→ For frequency work: if all possibilities are real and branching is continuous, then intention may function as a "branch selection" process — not creating outcomes, but aligning your trajectory with the branch where a desired outcome occurs. This is a more precise framing of some manifestation models.</div>
+      </div>
+
+      <div class="interp-detail" id="int-consciousness">
+        <h4>Consciousness-Based Interpretations — von Neumann, Wigner, Stapp</h4>
+        <p>John von Neumann's rigorous mathematical formulation of quantum mechanics showed that the measurement problem cannot be resolved by pointing to physical measurement devices — the device itself enters superposition, and the device measuring the device enters superposition, and so on in an infinite chain. The only way to stop the chain, von Neumann argued, is at the point of conscious awareness. Consciousness is the one thing that observes without being observed.</p>
+        <p>Eugene Wigner extended this: consciousness causes collapse. Not any physical interaction — specifically, conscious observation. This makes mind ontologically fundamental to physics, not a byproduct of it. The universe remains in superposition until a conscious observer perceives it. This is a dramatic reversal of the standard scientific assumption that consciousness arises from matter. Here, matter — definite, classical matter — arises from consciousness.</p>
+        <p>Henry Stapp has developed this framework most rigorously in recent decades, arguing that conscious choices about what to measure play a causal role in determining physical outcomes. This interpretation is controversial and not majority view in physics — but it has not been experimentally refuted, and it makes identical predictions to all other interpretations.</p>
+        <div class="interp-implication">→ For frequency work: if consciousness causes collapse and is causally efficacious in determining physical outcomes, then intention is literally a physical force — not metaphorically, but mechanically. Coherent, focused consciousness would interact with quantum systems differently than scattered, incoherent awareness.</div>
+      </div>
+
+      <div class="interp-detail" id="int-decoherence">
+        <h4>Decoherence — Zurek, Joos, Zeh (1980s–present)</h4>
+        <p>Decoherence is the most widely accepted modern approach to the measurement problem, though it is more a mechanism than a complete interpretation. When a quantum system interacts with its environment — even minimally — the system and environment become entangled. The system's quantum coherence leaks into the environment, spreading across an enormous number of environmental degrees of freedom. In practice, this coherence is irretrievably lost — the system behaves classically.</p>
+        <p>Decoherence explains why we do not observe quantum superposition in everyday objects: they are constantly interacting with trillions of air molecules, photons, and other environmental particles, causing decoherence to occur almost instantaneously. It explains why quantum computers are so difficult to build — maintaining coherence against environmental interaction requires extraordinary isolation.</p>
+        <p>The limitation of decoherence as a solution: it explains why we cannot observe quantum interference in macroscopic systems, but it does not explain why one particular outcome is selected. Decoherence produces a mixture of classical states with specific probabilities, but it does not eliminate the other branches — it only makes them inaccessible. The selection problem remains.</p>
+        <div class="interp-implication">→ For frequency work: decoherence explains why coherence is so physically important. Your biofield maintaining quantum coherence against environmental noise is not a trivial achievement — it is the condition that allows quantum biological processes (photosynthesis, enzyme function, possibly consciousness) to function. Practices that increase coherence are directly relevant to quantum biological efficiency.</div>
+      </div>
+
+      <div style="background:var(--gf);border-left:2px solid var(--g);border-radius:0 8px 8px 0;padding:12px 14px;margin-top:14px">
+        <p style="font-size:13px;color:var(--w2);margin:0;line-height:1.7"><strong style="color:var(--g2)">What all interpretations agree on:</strong> Observation matters. Measurement affects outcome. The universe behaves differently when observed than when unobserved. You are not a passive witness to a predetermined reality. This is not interpretation — it is the experimental fact that all interpretations must explain.</p>
+      </div>
+    </div>
+
+    <!-- TAB 3: ZENO EFFECT -->
+    <div class="viz-panel" id="tab-zeno">
+      <p style="font-size:13px;color:var(--w3);line-height:1.6;margin-bottom:18px">The Quantum Zeno Effect: frequent observation freezes a quantum system, preventing it from changing state. Adjust observation frequency and system instability below to see the survival probability — how much of the original state remains over time.</p>
+      <div class="zeno-wrap">
+        <div class="zeno-controls">
+          <div class="zeno-ctrl">
+            <label>OBSERVATION FREQUENCY <span id="zenoFreqLabel">10×/sec</span></label>
+            <input type="range" id="zenoFreq" min="1" max="100" value="10" oninput="updateZeno()">
+          </div>
+          <div class="zeno-ctrl">
+            <label>SYSTEM INSTABILITY <span id="zenoInstLabel">Medium</span></label>
+            <input type="range" id="zenoInst" min="1" max="10" value="5" oninput="updateZeno()">
+          </div>
+        </div>
+        <div class="zeno-meter">
+          <div class="zeno-meter-label"><span>STATE SURVIVAL PROBABILITY</span><span id="zenoPct">—</span></div>
+          <div class="zeno-bar"><div class="zeno-fill" id="zenoFill" style="width:0%"></div></div>
+          <div class="zeno-meter-label" style="margin-top:8px"><span>CHANGE SUPPRESSION vs NO OBSERVATION</span><span id="zenoSuppress">—</span></div>
+          <div class="zeno-bar"><div class="zeno-fill" id="zenoSuppFill" style="width:0%;background:rgba(201,168,76,0.7)"></div></div>
+        </div>
+        <div class="zeno-note" id="zenoNote">—</div>
+      </div>
+      <div style="margin-top:16px;background:var(--n3);border:1px solid var(--gb);border-radius:8px;padding:16px">
+        <div style="font-family:'Cinzel',serif;font-size:11px;color:var(--g);letter-spacing:0.1em;margin-bottom:10px">THE ANTI-ZENO EFFECT</div>
+        <p style="font-size:13px;color:var(--w2);line-height:1.7;margin:0">The Quantum Zeno Effect has a counterpart: the <strong style="color:var(--g2)">Quantum Anti-Zeno Effect</strong>, where observation at intermediate frequencies can actually accelerate decay rather than prevent it. This demonstrates that observation is not simply "freezing" systems — it is actively participating in their evolution. The frequency of observation, not just its presence or absence, determines the direction and magnitude of the effect. <em>How</em> you observe matters as much as <em>whether</em> you observe.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATIONS -->
+  <div class="section">
+    <h2>Five Applications for Frequency Work</h2>
+    <p style="margin-bottom:16px">The measurement problem is not abstract philosophy. If observation shapes physical outcomes at the quantum level — and your body, your devices, and your environment are quantum systems — then these principles have direct practical consequences:</p>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <h4>1. Your Attention Is Not Neutral</h4>
+        <p>Where you place attention may be participating in what becomes real. Scattered, unfocused awareness — like incoherent light from a bulb — disperses in all directions without concentrating. Focused, coherent attention may function more like a laser.</p>
+        <span class="tfa">→ This is the measurement problem applied to consciousness: attention directed at a quantum system participates in collapsing its superposition. The quality of the observer is not irrelevant.</span>
+      </div>
+      <div class="concept-card">
+        <h4>2. Intention as Measurement</h4>
+        <p>If consciousness plays a role in wave function collapse, then setting clear intention is a form of quantum measurement — collapsing probability distributions toward a specific outcome rather than leaving them spread across all possibilities.</p>
+        <span class="tfa">→ Not wishing — participating. The distinction between hoping for an outcome and actively observing (measuring, intending) toward it may have a physical correlate in quantum collapse dynamics.</span>
+      </div>
+      <div class="concept-card">
+        <h4>3. Coherent Observation Is Amplified</h4>
+        <p>A coherent observer — heart-coherent, mentally focused, emotionally aligned — may interact with quantum systems more effectively than an incoherent one. Coherence in the observer matches coherence in the system.</p>
+        <span class="tfa">→ This connects to Q6 (Coherence): the laser vs lightbulb distinction applies to observers as much as to fields. Heart coherence practice is also observation coherence practice.</span>
+      </div>
+      <div class="concept-card">
+        <h4>4. Your Biofield as Measurement Apparatus</h4>
+        <p>Your electromagnetic biofield is in constant interaction with your environment — constantly "measuring" the quantum field surrounding you. The state of your biofield shapes what collapses into your experience.</p>
+        <span class="tfa">→ This connects to Q9 (Biofield): a coherent biofield is a coherent measurement apparatus. What your field selects from the quantum possibilities around you depends on the field's state.</span>
+      </div>
+      <div class="concept-card">
+        <h4>5. The Zeno Effect in Practice</h4>
+        <p>Sustained, consistent intention over time — daily meditation, regular intention-setting, continuous practice — may function like the Quantum Zeno Effect, stabilizing desired quantum states through repeated observation.</p>
+        <span class="tfa">→ This is why persistent, consistent practice outperforms sporadic intense effort. Regular observation at appropriate frequency stabilizes the state; infrequent observation allows it to fluctuate and decay.</span>
+      </div>
+      <div class="concept-card">
+        <h4>6. Observation During Device Charging</h4>
+        <p>When you create or charge a frequency device with conscious intention, you are participating in the quantum process of that object's state — potentially collapsing its quantum probability distribution toward the state you intend.</p>
+        <span class="tfa">→ This provides a quantum mechanical framework for why intentional creation may differ from mechanical production — the observation conditions during creation may influence the quantum state of the resulting object.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK REFERENCE -->
+  <div class="section">
+    <h2>Quick Reference</h2>
+    <div class="accordion" id="accWrap"></div>
+  </div>
+
+  <!-- PRACTICAL APPLICATION -->
+  <div class="section">
+    <h2>This Week's Practice</h2>
+    <p style="margin-bottom:16px">The measurement problem is not only a scientific principle — it is an invitation to take your observation seriously. This week: one practice to cultivate conscious observation, and one to apply the Zeno Effect deliberately.</p>
+    <div class="practice-steps">
+      <div class="ps"><div class="ps-n">1</div><div class="ps-t"><strong>Conscious Observation Practice (10 minutes daily).</strong> Choose a meaningful object — a glass of water, a crystal, a device you work with. Enter a state of heart coherence first: focus on the heart, breathe slowly, generate genuine appreciation. Then observe the object with complete, undivided attention for 2–3 minutes. Not analyzing — observing. Sense that your observation is not passive. You are interacting with the quantum field of this object. Close with a clear statement of intention for what quality you are collapsing into it.</div></div>
+      <div class="ps"><div class="ps-n">2</div><div class="ps-t"><strong>Apply the Quantum Zeno Effect to one goal.</strong> Identify one outcome you are working toward. Instead of setting intention once and moving on, establish a daily observation practice around it — return to it each morning with the same focused attention, the same clear intention, the same coherent state. This is not repetition for psychological reasons. It is the Zeno Effect applied: frequent, coherent observation stabilizing a quantum probability distribution toward that outcome. Track the difference in results over 30 days versus sporadic intention.</div></div>
+      <div class="ps"><div class="ps-n">3</div><div class="ps-t"><strong>Notice which interpretation resonates — then live from it.</strong> Copenhagen, Many Worlds, Consciousness-based, Decoherence — each implies a different relationship between your mind and physical reality. Choose the one that, when you act as if it's true, produces the most coherent, intentional, and effective behavior. This is not about which is scientifically correct (no one knows). It is about which framework makes you the most potent, conscious participant in your experience.</div></div>
+      <div class="ps"><div class="ps-n">4</div><div class="ps-t"><strong>Audit your observation quality.</strong> For one day, notice where your attention actually goes — not where you think it goes. How often is it coherent, focused, and intentional? How often is it scattered, reactive, and pulled by circumstance? If observation participates in what becomes real, then the quality of your habitual attention is shaping your habitual reality. This audit is quantum physics applied to daily life.</div></div>
+    </div>
+  </div>
+
+  <!-- GO DEEPER -->
+  <div class="section">
+    <h2>Go Deeper</h2>
+    <div class="res-item">
+      <div class="res-icon">📖</div>
+      <div>
+        <div class="res-title">Quantum Theory Cannot Hurt You — Marcus Chown</div>
+        <div class="res-auth">Faber &amp; Faber, 2007</div>
+        <div class="res-desc">The clearest and most accessible explanation of quantum mechanics and relativity for non-physicists. The measurement problem is covered with humor and precision. Ideal for solidifying the conceptual foundation before moving into deeper material.</div>
+      </div>
+    </div>
+    <div class="res-item">
+      <div class="res-icon">📖</div>
+      <div>
+        <div class="res-title">The Quantum World — Kenneth Ford</div>
+        <div class="res-auth">Harvard University Press, 2004</div>
+        <div class="res-desc">A rigorous but readable account of quantum mechanics by a physicist who worked directly in the field. Covers the measurement problem, wave function, and interpretations in depth without requiring mathematics. Essential reading for serious students.</div>
+      </div>
+    </div>
+    <div class="res-item">
+      <div class="res-icon">📖</div>
+      <div>
+        <div class="res-title">Mind and the Cosmic Order — Charles Pinter</div>
+        <div class="res-auth">Dove, 2013</div>
+        <div class="res-desc">Explores the relationship between consciousness and quantum mechanics with particular attention to the measurement problem and consciousness-based interpretations. Accessible bridge between physics and philosophical implications for mind and reality.</div>
+      </div>
+    </div>
+    <div class="res-item">
+      <div class="res-icon">🔬</div>
+      <div>
+        <div class="res-title">Quantum Enigma — Rosenblum &amp; Kuttner</div>
+        <div class="res-auth">Oxford University Press, 2006</div>
+        <div class="res-desc">Two University of California physicists tackle the measurement problem and the role of consciousness directly. They do not claim consciousness causes collapse — but they argue physics cannot ignore the question. Rigorous, honest, and philosophically careful.</div>
+      </div>
+    </div>
+    <div class="res-item">
+      <div class="res-icon">🎬</div>
+      <div>
+        <div class="res-title">Delayed Choice Quantum Eraser — PBS Space Time</div>
+        <div class="res-auth">YouTube — search "PBS Space Time delayed choice"</div>
+        <div class="res-desc">The clearest visual explanation of Wheeler's delayed-choice experiments available online. Shows exactly how retroactive observation works and why it rules out classical explanations of the double-slit result. Essential viewing for fully grasping the measurement problem.</div>
+      </div>
+    </div>
+    <div class="res-item">
+      <div class="res-icon">🔗</div>
+      <div>
+        <div class="res-title">Previous: Q6 — Coherence</div>
+        <div class="res-auth">The Frequency Academy · Quantum Physics &amp; Sciences</div>
+        <div class="res-desc">The measurement problem connects directly to coherence: a coherent observer interacts with quantum systems differently than an incoherent one. Coherence in consciousness may be the mechanism by which intentional observation has greater physical effect.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REFLECTION -->
+  <div class="section">
+    <h2>Reflection Journal</h2>
+    <div class="reflection-prompt">
+      <p>Which interpretation of the measurement problem resonates with you most — Copenhagen, Many Worlds, Consciousness-based, or Decoherence — and why? What does it mean for your relationship to reality if that interpretation is true? Don't answer what you think you should believe — what actually lands?</p>
+    </div>
+    <textarea id="ref1" placeholder="Write here — your responses are saved locally..." oninput="autoSave()"></textarea>
+
+    <div class="reflection-prompt" style="margin-top:16px">
+      <p>How does understanding the observer effect — that observation changes what is observed — change how you approach intention and manifestation? Is there a difference between this and what you previously understood? What shifts when you take it seriously as physics rather than spirituality?</p>
+    </div>
+    <textarea id="ref2" placeholder="Write here — your responses are saved locally..." oninput="autoSave()"></textarea>
+
+    <div class="reflection-prompt" style="margin-top:16px">
+      <p>Have you ever noticed that sustained, focused attention seemed to affect an outcome — in your health, relationships, creative work, or frequency practice? Describe what happened. Now that you have the Quantum Zeno Effect as a framework — does it change how you understand that experience?</p>
+    </div>
+    <textarea id="ref3" placeholder="Write here — your responses are saved locally..." oninput="autoSave()"></textarea>
+
+    <div class="reflection-prompt" style="margin-top:16px">
+      <p>How might you apply the Quantum Zeno Effect — sustained, repeated observation stabilizing a state — to your frequency work specifically? What state would you want to stabilize, and what would a daily observation practice around it look like?</p>
+    </div>
+    <textarea id="ref4" placeholder="Write here — your responses are saved locally..." oninput="autoSave()"></textarea>
+  </div>
+
+  <!-- WORKSHOP SLOT -->
+  <div class="workshop">
+    <h3>Live Workshop: The Measurement Problem</h3>
+    <p>A live deep-dive on this topic is coming soon. Recordings and supplemental materials will appear here once available. Members will be notified via the Academy portal.</p>
+  </div>
+
+  <!-- COMPLETION -->
+  <div class="completion-box">
+    <h3>Mark Lesson Complete</h3>
+    <p>When you have explored all three tabs of the interactive, worked through this week's practices, and written at least two reflections — mark this lesson complete.</p>
+    <button class="complete-btn" id="completeBtn" onclick="markComplete()">Mark Complete · +10 XP</button>
+    <div class="xp-flash" id="xpFlash">✦ +10 XP Awarded</div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav-lessons">
+    <a class="nav-lesson prev" href="../lesson-6/">
+      <div class="nav-arrow">←</div>
+      <div>
+        <div class="nav-label">Previous · Q6</div>
+        <div class="nav-title">Coherence</div>
+      </div>
+    </a>
+    <a class="nav-lesson" href="../lesson-8/">
+      <div>
+        <div class="nav-label">Next · Q8</div>
+        <div class="nav-title">Cymatics — Sound Made Visible</div>
+      </div>
+      <div class="nav-arrow">→</div>
+    </a>
+  </div>
+
+</div><!-- /content -->
+
+<div class="save-bar">
+  <div class="save-status" id="saveStatus">Auto-save active</div>
+  <div class="save-btns">
+    <input type="file" id="importFile" accept=".json" onchange="importData(event)">
+    <button class="save-btn ghost" onclick="document.getElementById('importFile').click()">Import</button>
+    <button class="save-btn ghost" onclick="exportData()">Export</button>
+    <button class="save-btn primary" onclick="saveNow()">Save</button>
+  </div>
+</div>
+
+<script>
+var KEY = 'tfa_q7';
+var saveTimer;
+
+// ── TABS ──
+function switchTab(id, btn) {
+  document.querySelectorAll('.viz-tab').forEach(function(t) { t.classList.remove('active'); });
+  document.querySelectorAll('.viz-panel').forEach(function(p) { p.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+  if (id === 'slit') drawSlit(observing);
+  if (id === 'zeno') updateZeno();
+}
+
+// ── DOUBLE-SLIT VISUALIZER ──
+var observing = false;
+var slitAnimId;
+var slitT = 0;
+
+function setObservation(obs, btn) {
+  observing = obs;
+  document.querySelectorAll('.slit-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  var result = document.getElementById('slitResult');
+  if (obs) {
+    result.innerHTML = '<strong>With observation:</strong> By detecting which slit each particle passes through, we gain path information — and the interference pattern vanishes immediately. Particles now behave as classical particles, landing in two bands. The superposition is collapsed by the act of measurement. Note: the detector does not need to physically disturb the particle. Gaining the information is sufficient.';
+  } else {
+    result.innerHTML = '<strong>Without observation:</strong> Particles pass through both slits simultaneously as waves, interfering with themselves. The interference pattern — many alternating bright and dark bands — is the signature of quantum superposition. The particle\'s path is genuinely undefined; it takes all paths at once.';
+  }
+  if (slitAnimId) cancelAnimationFrame(slitAnimId);
+  drawSlit(obs);
+}
+
+function drawSlit(obs) {
+  slitT += 0.025;
+  var canvas = document.getElementById('slitCanvas');
+  if (!canvas) return;
+  var dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.min(600, canvas.parentElement.offsetWidth - 32) * dpr;
+  canvas.height = 260 * dpr;
+  canvas.style.width = Math.min(600, canvas.parentElement.offsetWidth - 32) + 'px';
+  canvas.style.height = '260px';
+  var ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  var W = canvas.width / dpr, H = canvas.height / dpr;
+
+  ctx.fillStyle = '#060f1a';
+  ctx.fillRect(0, 0, W, H);
+
+  var barrierX = W * 0.38;
+  var screenX = W * 0.85;
+  var slit1Y = H * 0.38, slit2Y = H * 0.62;
+  var slitH = H * 0.1;
+
+  // Source
+  ctx.fillStyle = 'rgba(74,158,221,0.9)';
+  ctx.beginPath();
+  ctx.arc(W * 0.08, H / 2, 8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(232,240,248,0.35)';
+  ctx.font = '10px Cinzel, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('SOURCE', W * 0.08, H / 2 + 20);
+
+  // Animated particles from source to barrier
+  for (var i = 0; i < 6; i++) {
+    var phase = (slitT + i * 0.28) % 1;
+    var px = W * 0.08 + (barrierX - W * 0.08) * phase;
+    var py = H / 2 + Math.sin(slitT * 2 + i) * 4;
+    ctx.beginPath();
+    ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(74,158,221,' + (0.3 + 0.5 * (1 - phase)) + ')';
+    ctx.fill();
+  }
+
+  // Barrier
+  ctx.fillStyle = 'rgba(232,240,248,0.12)';
+  ctx.fillRect(barrierX - 4, 0, 8, slit1Y - slitH / 2);
+  ctx.fillRect(barrierX - 4, slit1Y + slitH / 2, 8, slit2Y - slitH / 2 - slit1Y - slitH / 2);
+  ctx.fillRect(barrierX - 4, slit2Y + slitH / 2, 8, H - slit2Y - slitH / 2);
+
+  // Slit labels
+  ctx.fillStyle = 'rgba(74,158,221,0.6)';
+  ctx.fillRect(barrierX - 4, slit1Y - slitH / 2, 8, slitH);
+  ctx.fillRect(barrierX - 4, slit2Y - slitH / 2, 8, slitH);
+
+  // Observer detector
+  if (obs) {
+    ctx.fillStyle = 'rgba(220,190,100,0.85)';
+    ctx.beginPath();
+    ctx.arc(barrierX + 18, slit1Y, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(barrierX + 18, slit2Y, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(220,190,100,0.5)';
+    ctx.font = '9px Cinzel, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('DETECTORS', barrierX + 18, slit1Y - 14);
+  }
+
+  // Screen
+  ctx.fillStyle = 'rgba(232,240,248,0.08)';
+  ctx.fillRect(screenX, 0, 6, H);
+
+  // Pattern on screen
+  if (!obs) {
+    // Interference pattern
+    for (var y = 0; y < H; y++) {
+      var d1 = Math.abs(y - slit1Y), d2 = Math.abs(y - slit2Y);
+      var interference = Math.pow(Math.cos((d1 - d2) * 0.32), 2);
+      var brightness = interference * (0.85 + 0.15 * Math.sin(slitT * 1.5));
+      ctx.fillStyle = 'rgba(74,158,221,' + brightness * 0.9 + ')';
+      ctx.fillRect(screenX + 6, y, 18, 1);
+    }
+    // Animated particles showing wave paths
+    for (var j = 0; j < 4; j++) {
+      var ph2 = (slitT * 0.7 + j * 0.35) % 1;
+      if (ph2 > 0.5) {
+        var wavePh = (ph2 - 0.5) * 2;
+        var targetY = slit1Y + (j % 2 === 0 ? 20 : -20);
+        var px2 = barrierX + (screenX - barrierX) * wavePh;
+        var py2 = slit1Y + (targetY - slit1Y) * wavePh + Math.sin(wavePh * Math.PI * 4 + slitT) * 20;
+        ctx.beginPath();
+        ctx.arc(px2, py2, 2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(74,158,221,' + (0.6 * (1 - wavePh)) + ')';
+        ctx.fill();
+      }
+    }
+    ctx.fillStyle = 'rgba(232,240,248,0.35)';
+    ctx.font = '10px Cinzel, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('INTERFERENCE', screenX + 24, H - 16);
+    ctx.fillText('PATTERN', screenX + 24, H - 4);
+  } else {
+    // Two bands
+    var band1 = slit1Y, band2 = slit2Y, bw = 28;
+    for (var yb = 0; yb < H; yb++) {
+      var d1b = Math.abs(yb - band1), d2b = Math.abs(yb - band2);
+      var bright1 = Math.exp(-d1b * d1b / (2 * bw * bw));
+      var bright2 = Math.exp(-d2b * d2b / (2 * bw * bw));
+      var total = (bright1 + bright2) * (0.9 + 0.1 * Math.sin(slitT * 2));
+      ctx.fillStyle = 'rgba(220,190,100,' + total * 0.85 + ')';
+      ctx.fillRect(screenX + 6, yb, 18, 1);
+    }
+    // Animated particles going through one slit each
+    for (var k = 0; k < 3; k++) {
+      var pk = (slitT * 0.8 + k * 0.4) % 1;
+      if (pk > 0.4) {
+        var kph = (pk - 0.4) / 0.6;
+        var slitY = k % 2 === 0 ? slit1Y : slit2Y;
+        var pkx = barrierX + (screenX - barrierX) * kph;
+        var pky = slitY + (k % 2 === 0 ? 20 : -20) * kph;
+        ctx.beginPath();
+        ctx.arc(pkx, pky, 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(220,190,100,' + (0.8 * (1 - kph)) + ')';
+        ctx.fill();
+      }
+    }
+    ctx.fillStyle = 'rgba(232,240,248,0.35)';
+    ctx.font = '10px Cinzel, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('TWO BANDS', screenX + 24, H - 10);
+  }
+
+  // Labels
+  ctx.fillStyle = 'rgba(232,240,248,0.35)';
+  ctx.font = '9px Cinzel, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('BARRIER', barrierX, H - 8);
+  ctx.fillText('SCREEN', screenX + 12, H - 8);
+
+  slitAnimId = requestAnimationFrame(function() { drawSlit(observing); });
+}
+
+// ── INTERPRETATION EXPLORER ──
+var activeInterp = null;
+function showInterp(id, card) {
+  document.querySelectorAll('.interp-detail').forEach(function(d) { d.classList.remove('show'); });
+  document.querySelectorAll('.interp-card').forEach(function(c) { c.classList.remove('active'); });
+  if (activeInterp === id) { activeInterp = null; return; }
+  document.getElementById('int-' + id).classList.add('show');
+  card.classList.add('active');
+  activeInterp = id;
+}
+
+// ── QUANTUM ZENO EFFECT ──
+function updateZeno() {
+  var freq = parseInt(document.getElementById('zenoFreq').value);
+  var inst = parseInt(document.getElementById('zenoInst').value);
+  document.getElementById('zenoFreqLabel').textContent = freq + '×/sec';
+  var instLabels = ['','Very Low','Low','Low','Medium','Medium','Medium','High','High','Very High','Extreme'];
+  document.getElementById('zenoInstLabel').textContent = instLabels[inst] || 'Medium';
+
+  // Zeno survival: higher freq, lower instability = higher survival
+  // P_survival ≈ 1 - (inst/10)^2 / (1 + freq/10)
+  var decayRate = (inst / 10) * (inst / 10);
+  var zenoFactor = 1 / (1 + freq / 8);
+  var survival = Math.max(0.02, 1 - decayRate * zenoFactor);
+
+  // Without observation baseline
+  var baseline = Math.max(0, 1 - decayRate * 0.9);
+  var suppression = survival > baseline ? Math.min(1, (survival - baseline) / (1 - baseline)) : 0;
+
+  var pct = Math.round(survival * 100);
+  var suppPct = Math.round(suppression * 100);
+
+  document.getElementById('zenoPct').textContent = pct + '%';
+  document.getElementById('zenoSuppress').textContent = suppPct + '%';
+
+  var fill = document.getElementById('zenoFill');
+  fill.style.width = pct + '%';
+  fill.style.background = pct > 75 ? '#4a9edd' : pct > 45 ? 'rgba(120,184,238,0.8)' : 'rgba(220,190,100,0.7)';
+
+  document.getElementById('zenoSuppFill').style.width = suppPct + '%';
+
+  var note;
+  if (freq >= 70 && inst <= 4) {
+    note = 'Strong Zeno Effect active. Very frequent observation of a low-instability system produces near-complete state preservation. The system is effectively frozen by the measurement process — it cannot evolve because every measurement resets its quantum clock. This is the Zeno regime physicists have confirmed experimentally.';
+  } else if (freq >= 40) {
+    note = 'Moderate Zeno Effect. Frequent observation is significantly slowing the system\'s evolution. At ' + freq + ' observations per second, the measurement intervals are short enough that the quantum state has little time to evolve between measurements, preserving much of the original state.';
+  } else if (freq >= 15) {
+    note = 'Mild Zeno Effect. Observation frequency is reducing decay but not dramatically. The system has enough time between measurements to evolve partially. Increasing frequency would strengthen the stabilizing effect.';
+  } else if (freq <= 5 && inst >= 7) {
+    note = 'Minimal Zeno protection. Infrequent observation of a highly unstable system produces rapid state decay. The system evolves freely between measurements. This is analogous to sporadic, unfocused attention — insufficient to stabilize the quantum state being observed.';
+  } else {
+    note = 'Intermediate regime. At ' + freq + ' observations per second with instability level ' + instLabels[inst] + ', the Zeno Effect provides partial stabilization. The balance between observation frequency and natural decay rate determines how much of the original state survives.';
+  }
+  document.getElementById('zenoNote').textContent = note;
+}
+
+// ── ACCORDION ──
+var ACC = [
+  {t:'Measurement Problem — Definition',
+   b:'<strong>The measurement problem</strong> is the central unsolved puzzle of quantum mechanics: why and how does observation cause quantum systems to transition from superposition (all possibilities simultaneously) to definite, single outcomes? The mathematics of quantum mechanics (the Schrödinger equation) describes the smooth evolution of wave functions but does not explain collapse. Collapse must be added as an additional postulate, without physical mechanism.<br><br>The problem has three components: <em>what counts as measurement?</em> (any interaction, or specifically conscious observation?); <em>why does measurement cause collapse?</em> (no physical mechanism is known); and <em>how is one outcome selected?</em> (quantum mechanics gives probabilities but no selection mechanism for individual events).'},
+  {t:'Wave Function and Wave Function Collapse',
+   b:'<strong>The wave function</strong> (usually written ψ, psi) is the complete mathematical description of a quantum system\'s state. It is not a description of our ignorance — it is a description of what the system actually is. A quantum system in superposition has no definite property; it genuinely occupies all possible states simultaneously, weighted by probability amplitudes.<br><br><strong>Wave function collapse</strong> is the transition from this superposition to a single definite state upon measurement. Before collapse: the system is everywhere, in all states. After collapse: the system is here, in this one state. The probability of each outcome is given by the Born rule — the square of the wave function amplitude at that state. <em>Why</em> one outcome occurs rather than another is unknown.'},
+  {t:'Observer Effect — What It Is and What It Isn\'t',
+   b:'<strong>The observer effect</strong> in quantum mechanics is frequently misunderstood. It does not simply mean that detectors physically disturb particles — though at small scales, any physical interaction does disturb systems. The quantum mechanical observer effect is more fundamental: even in experiments designed to minimize physical disturbance, the mere act of <em>gaining information</em> about a system collapses its superposition.<br><br>The key criterion is information: if an observation produces a record of which path a particle took — anywhere in the universe, whether anyone reads that record or not — the interference pattern disappears. If no record exists and cannot in principle be created, the interference pattern remains. It is information, not physical disturbance, that triggers collapse. This has been verified in quantum eraser experiments where path information is "erased" after the fact and the interference pattern restores.'},
+  {t:'Delayed-Choice Experiment — Time and Observation',
+   b:'<strong>John Wheeler\'s delayed-choice experiment</strong> demonstrated one of the most counterintuitive features of quantum mechanics: the choice of whether to observe a particle\'s path — made <em>after</em> the particle has already passed through the slits — determines how the particle behaved at the slits.<br><br>In the experimental version: a photon enters an interferometer. After it has entered, we decide randomly whether to observe which path it took or allow it to interfere. If we observe: it turns out to have taken one path. If we allow interference: it turns out to have taken both paths. Our decision, made after the photon has passed through the apparatus, retroactively determines its behavior. This has been confirmed experimentally, including cosmic-scale versions using light from quasars. Time in quantum mechanics is not what classical physics assumes.'},
+  {t:'Quantum Zeno Effect — Experimental Facts',
+   b:'<strong>The Quantum Zeno Effect</strong> (named for the Greek philosopher Zeno and his paradoxes of motion) was first proposed theoretically in 1977 and confirmed experimentally in 1990 by Itano et al. at NIST, using beryllium ions.<br><br>The basic principle: repeatedly measuring a quantum system prevents it from evolving. If you measure whether a radioactive atom has decayed frequently enough, it will not decay — because each measurement collapses the wave function back to the "not yet decayed" state before significant evolution can occur. The more frequent the measurement, the more completely the system is frozen.<br><br>This has been confirmed in multiple systems including atoms, ions, and photons. The <strong>Quantum Anti-Zeno Effect</strong> — where intermediate observation frequency accelerates decay — has also been experimentally confirmed, demonstrating that the relationship between observation and quantum evolution is complex and frequency-dependent.'},
+  {t:'Schrödinger\'s Cat — The Boundary Problem',
+   b:'<strong>Erwin Schrödinger proposed his famous cat thought experiment in 1935</strong> specifically as a critique of Copenhagen — to show that if quantum mechanics applies universally, the implications for macroscopic objects are absurd.<br><br>The scenario: a cat is in a sealed box with a radioactive atom, a detector, and a mechanism that releases poison if the atom decays. If the atom is in superposition (decayed and not-decayed simultaneously), and the detector is in superposition, and the mechanism is in superposition — then according to the wave function, the cat is also in superposition: both alive and dead simultaneously.<br><br>This is Schrödinger\'s point: the boundary between the quantum world (where superposition is real) and the classical world (where cats are either alive or dead, not both) has no principled location in the theory. Where does superposition end? At the cat? The box? The human observer? The universe as a whole? None of the major interpretations has fully resolved this.'}
+];
+
+function buildAcc() {
+  var w = document.getElementById('accWrap');
+  ACC.forEach(function(item) {
+    var d = document.createElement('div');
+    d.className = 'acc-item';
+    d.innerHTML = '<div class="acc-head" onclick="toggleAcc(this)"><span>' + item.t + '</span><span class="acc-arrow">▾</span></div><div class="acc-body">' + item.b + '</div>';
+    w.appendChild(d);
+  });
+}
+function toggleAcc(head) {
+  var body = head.nextElementSibling;
+  var arrow = head.querySelector('.acc-arrow');
+  var isOpen = body.classList.contains('open');
+  document.querySelectorAll('.acc-body.open').forEach(function(b) { b.classList.remove('open'); });
+  document.querySelectorAll('.acc-arrow.open').forEach(function(a) { a.classList.remove('open'); });
+  if (!isOpen) { body.classList.add('open'); arrow.classList.add('open'); }
+}
+
+// ── COMPLETION ──
+function markComplete() {
+  var btn = document.getElementById('completeBtn');
+  if (btn.classList.contains('done')) return;
+  btn.classList.add('done');
+  btn.textContent = '✓ Complete';
+  document.getElementById('xpFlash').classList.add('show');
+  saveNow();
+}
+
+// ── SAVE / LOAD ──
+function getData() {
+  return {
+    v: 1, lesson: 'Q7', ts: new Date().toISOString(),
+    r1: document.getElementById('ref1').value,
+    r2: document.getElementById('ref2').value,
+    r3: document.getElementById('ref3').value,
+    r4: document.getElementById('ref4').value,
+    done: document.getElementById('completeBtn').classList.contains('done')
+  };
+}
+function saveNow() {
+  localStorage.setItem(KEY, JSON.stringify(getData()));
+  document.getElementById('saveStatus').textContent = 'Saved ' + new Date().toLocaleTimeString();
+}
+function autoSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 90000);
+}
+function loadData() {
+  var raw = localStorage.getItem(KEY);
+  if (!raw) return;
+  try {
+    var d = JSON.parse(raw);
+    if (d.r1) document.getElementById('ref1').value = d.r1;
+    if (d.r2) document.getElementById('ref2').value = d.r2;
+    if (d.r3) document.getElementById('ref3').value = d.r3;
+    if (d.r4) document.getElementById('ref4').value = d.r4;
+    if (d.done) {
+      var btn = document.getElementById('completeBtn');
+      btn.classList.add('done'); btn.textContent = '✓ Complete';
+      document.getElementById('xpFlash').classList.add('show');
+    }
+    document.getElementById('saveStatus').textContent = 'Session restored';
+  } catch(e) {}
+}
+function exportData() {
+  saveNow();
+  var b = new Blob([JSON.stringify(getData(), null, 2)], {type: 'application/json'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = 'TFA_Q7_backup_' + Date.now() + '.json';
+  a.click();
+}
+function importData(e) {
+  var f = e.target.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function(ev) {
+    try {
+      var d = JSON.parse(ev.target.result);
+      localStorage.setItem(KEY, JSON.stringify(d));
+      loadData();
+    } catch(err) {}
+  };
+  r.readAsText(f);
+  e.target.value = '';
+}
+
+// ── PROGRESS BAR ──
+window.addEventListener('scroll', function() {
+  var doc = document.documentElement;
+  var sc = window.scrollY || doc.scrollTop;
+  var sh = doc.scrollHeight - doc.clientHeight;
+  document.getElementById('progressFill').style.width = (sh > 0 ? Math.min(100, sc / sh * 100) : 0) + '%';
+}, {passive: true});
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', function() {
+  buildAcc();
+  loadData();
+  updateZeno();
+  drawSlit(false);
+  window.addEventListener('resize', function() {
+    if (document.getElementById('tab-slit').classList.contains('active')) drawSlit(observing);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 // Academy guides (dragon companion + study companion). Members only.
-import { lookup } from '../_lib/course.js';
+import { lookup } from '../../_lib/course.js';
 const MODELS = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/mistralai/mistral-small-3.1-24b-instruct'];
 const cookie = (req) => (req.headers.get('cookie') || '').split(/;\s*/).map(c => c.split('=')).find(([k]) => k === 'bk_course')?.[1];
 const reply = (text, status = 200) => new Response(JSON.stringify({ content: [{ type: 'text', text }] }), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });

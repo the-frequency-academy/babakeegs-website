@@ -2294,7 +2294,7 @@ async function dragonCompSend(text) {
   if (typeof breathFire === 'function') breathFire();
 
   try {
-    var res = await fetch('/api/guide', {
+    var res = await fetch('/course/academy/guide', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -2389,7 +2389,7 @@ async function compSend(text) {
   compMessages.push({ role: 'user', content: text });
   showTyping();
   try {
-    var res = await fetch('/api/guide', {
+    var res = await fetch('/course/academy/guide', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

@@ -13,5 +13,5 @@ export async function onRequestGet({ request, env }) {
     const slots = openSlots(date, off[1], booked, now);
     if (slots.length) days.push({ date, slots });
   }
-  return json({ minutes: off[1], days });
+  return json({ minutes: off[1], today: from, until: to, days });
 }

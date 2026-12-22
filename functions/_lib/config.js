@@ -3,7 +3,7 @@ export const TZ = 'America/New_York';
 export const OPEN = { start: '10:00', end: '17:00', days: [1, 2, 3, 4, 5] }; // Mon-Fri, Eastern
 export const STEP = 30; // minutes between start times
 export const LEAD_HOURS = 24; // minimum notice
-export const WINDOW_DAYS = 45; // how far ahead people can book
+export const WINDOW_DAYS = 90; // how far ahead people can book
 
 // id: [label, minutes, mode]
 export const OFFERINGS = {
@@ -23,6 +23,7 @@ export const OFFERINGS = {
   'integration':       ['Medicine Preparation & Integration (video)', 60, 'remote'],
   'device-consult':    ['Custom Device Consultation (video)', 30, 'remote'],
   'event':             ['Retreat, event or ceremonial music inquiry', 30, 'remote'],
+  'workshop':          ['Workshop session or workshop tour (in person, Lexington)', 120, 'in-person'],
 };
 
 export const json = (data, status = 200) =>

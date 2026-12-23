@@ -99,7 +99,7 @@ async function submitBooking(p){
 }
 function showOk(d){
   $('#bk').style.display='none'; const ok=$('#bkok'); ok.style.display='block';
-  ok.innerHTML=`<h3>Request received ✦</h3><p style="color:var(--muted)">Reference <strong>${d.id}</strong><br>${d.when}</p><p style="color:var(--muted);margin-top:10px">Keegan will confirm by email personally${d.paymentUrl?'.':' and share payment details, including pay-later options.'}</p>${d.paymentUrl?`<p style="margin-top:14px"><a class="btn btn-gold" href="${d.paymentUrl}" target="_blank" rel="noopener">Pay or Pay Later</a></p>`:''}`;
+  ok.innerHTML=`<h3>Request received ✦</h3><p style="color:var(--muted)">Reference <strong>${d.id}</strong><br>${d.when}</p><p style="color:var(--muted);margin-top:10px">Keegan will confirm by email personally${d.paymentUrl?'.':' and share payment details, including pay-later options.'}</p><p style="margin-top:14px">First session with Keegan? <a class="btn btn-line" href="/intake/">Fill Out the Client Intake</a></p>${d.paymentUrl?`<p style="margin-top:14px"><a class="btn btn-gold" href="${d.paymentUrl}" target="_blank" rel="noopener">Pay or Pay Later</a></p>`:''}`;
   ok.scrollIntoView({behavior:'smooth',block:'center'});
 }
 $('#bk').onsubmit=async e=>{

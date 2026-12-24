@@ -30,7 +30,7 @@ const where=$('#where');
 const cur=()=>OFF.find(o=>o[0]===sel.value);
 const fmtT=t=>{let[h,m]=t.split(':').map(Number);return `${(h+11)%12+1}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`};
 const longDay=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'});
-let avail={}, today=null, maxDate=null, view=null, chosen={date:null,start:null,weekend:false};
+let closed=[], avail={}, today=null, maxDate=null, view=null, chosen={date:null,start:null,weekend:false};
 
 function info(){
   const o=cur(); $('#offinfo').innerHTML=`<span>⏱ ${o[2]}</span><span>◈ ${o[3]}</span><span>✦ ${o[4]}</span>`;
@@ -45,7 +45,7 @@ async function load(){
   try{
     const d=await fetch('/api/availability?offering='+sel.value).then(r=>r.json());
     avail={}; d.days.forEach(x=>avail[x.date]=x.slots);
-    today=d.today||new Date().toISOString().slice(0,10); maxDate=d.until||Object.keys(avail).sort().pop()||today;
+    closed=d.closed||[]; today=d.today||new Date().toISOString().slice(0,10); maxDate=d.until||Object.keys(avail).sort().pop()||today;
     if(!view){view=today.slice(0,7);}
     cal();
   }catch(e){$('#calGrid').innerHTML='<span class="muted" style="grid-column:1/-1;padding:20px">Could not load the calendar. Please refresh.</span>';}
@@ -58,7 +58,7 @@ function cal(){
   let h='';for(let i=0;i<first.getUTCDay();i++)h+='<span></span>';
   for(let d=1;d<=days;d++){
     const ds=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`, wd=(first.getUTCDay()+d-1)%7;
-    const past=ds<=today, beyond=ds>maxDate, wk=wd===0||wd===6;
+    const past=ds<=today||closed.includes(ds), beyond=ds>maxDate, wk=wd===0||wd===6;
     let cls='off', ok=false;
     if(!past&&!beyond){ if(avail[ds]&&avail[ds].length){cls='open';ok=true;} else if(wk){cls='wk';ok=true;} }
     if(ds===chosen.date) cls+=' on';

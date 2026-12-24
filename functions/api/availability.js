@@ -1,4 +1,4 @@
-import { OFFERINGS, WINDOW_DAYS, json, nowET, addDays, bookedRanges, openSlots } from '../_lib/config.js';
+import { CLOSED, OFFERINGS, WINDOW_DAYS, json, nowET, addDays, bookedRanges, openSlots } from '../_lib/config.js';
 
 // GET /api/availability?offering=reiki-frequency
 export async function onRequestGet({ request, env }) {
@@ -13,5 +13,5 @@ export async function onRequestGet({ request, env }) {
     const slots = openSlots(date, off[1], booked, now);
     if (slots.length) days.push({ date, slots });
   }
-  return json({ minutes: off[1], today: from, until: to, days });
+  return json({ minutes: off[1], today: from, until: to, days, closed: CLOSED });
 }

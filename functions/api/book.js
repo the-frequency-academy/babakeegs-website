@@ -1,4 +1,4 @@
-import { OFFERINGS, WINDOW_DAYS, json, nowET, addDays, bookedRanges, openSlots, notify, clean, cleanBlock, isEmail, prettyDate, prettyTime } from '../_lib/config.js';
+import { CLOSED, OFFERINGS, WINDOW_DAYS, json, nowET, addDays, bookedRanges, openSlots, notify, clean, cleanBlock, isEmail, prettyDate, prettyTime } from '../_lib/config.js';
 
 // POST /api/book  {offering, date, start, name, email, phone, location, notes, weekend, website}
 export async function onRequestPost({ request, env }) {
@@ -16,6 +16,7 @@ export async function onRequestPost({ request, env }) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return json({ error: 'Please choose a date.' }, 400);
 
   const now = nowET();
+  if (CLOSED.includes(date)) return json({ error: 'Keegan is closed that day. Please pick another date.' }, 409);
   if (!weekend) {
     if (!/^\d{2}:\d{2}$/.test(start)) return json({ error: 'Please choose a time.' }, 400);
     const booked = await bookedRanges(env, now.date, addDays(now.date, WINDOW_DAYS));

@@ -4,6 +4,8 @@ export const OPEN = { start: '10:00', end: '17:00', days: [1, 2, 3, 4, 5] }; // 
 export const STEP = 30; // minutes between start times
 export const LEAD_HOURS = 24; // minimum notice
 export const WINDOW_DAYS = 90; // how far ahead people can book
+// Days Keegan is closed (no bookings or weekend requests). Add dates as 'YYYY-MM-DD'.
+export const CLOSED = ['2026-12-24', '2026-12-25', '2026-12-31'];
 
 // id: [label, minutes, mode]
 export const OFFERINGS = {
@@ -54,7 +56,7 @@ export async function bookedRanges(env, from, to) {
 
 // Open start times for one date and duration
 export function openSlots(date, minutes, booked, now) {
-  if (!OPEN.days.includes(weekday(date))) return [];
+  if (CLOSED.includes(date) || !OPEN.days.includes(weekday(date))) return [];
   const leadDate = now.date, slots = [];
   const lead = LEAD_HOURS * 60;
   for (let s = toMin(OPEN.start); s + minutes <= toMin(OPEN.end); s += STEP) {

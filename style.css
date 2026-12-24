@@ -495,3 +495,8 @@ body.book-page footer{background:rgba(12,10,8,.92)}
   .nav ul#menu>li>a.nav-pay{display:inline-block;margin:12px 24px;border:1px solid var(--gold-lo)}
   .nav .sub{left:auto}
 }
+.price-glance{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:30px 0 22px}
+.price-glance>div{border:1px solid var(--gold-lo);border-radius:8px;padding:18px 12px;text-align:center;background:rgba(201,168,76,.05)}
+.price-glance b{display:block;font-family:'Cinzel',serif;font-size:1.35rem;color:var(--gold-hi);margin-bottom:6px}
+.price-glance span{font-size:.82rem;color:var(--muted);line-height:1.45}
+@media(max-width:900px){.price-glance{grid-template-columns:1fr 1fr}.price-glance>div:last-child{grid-column:span 2}}

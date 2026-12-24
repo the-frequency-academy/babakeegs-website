@@ -500,3 +500,11 @@ body.book-page footer{background:rgba(12,10,8,.92)}
 .price-glance b{display:block;font-family:'Cinzel',serif;font-size:1.35rem;color:var(--gold-hi);margin-bottom:6px}
 .price-glance span{font-size:.82rem;color:var(--muted);line-height:1.45}
 @media(max-width:900px){.price-glance{grid-template-columns:1fr 1fr}.price-glance>div:last-child{grid-column:span 2}}
+.draft-bar{background:#3a2a10;color:var(--gold-hi);text-align:center;font-size:.8rem;letter-spacing:.1em;padding:8px;text-transform:uppercase}
+.ph{color:var(--gold);font-size:.82rem;font-style:italic;margin-top:8px}
+.scan-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.scan-pair figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#0b0908}
+.scan-pair svg{display:block;width:100%;height:auto}
+.scan-pair figcaption{text-align:center;padding:8px;font-family:'Cinzel',serif;letter-spacing:.2em;font-size:.75rem;color:var(--gold-hi);text-transform:uppercase}
+.scan-pair .ph{grid-column:span 2;text-align:center}
+.card.stat b{display:block;font-family:'Cinzel',serif;font-size:2.4rem;color:var(--gold-hi);margin-bottom:6px}

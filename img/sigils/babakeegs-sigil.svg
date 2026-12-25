@@ -5,6 +5,7 @@
     <line x1="44" y1="106" x2="368.5" y2="298.7" stroke-width="2.5"/><line x1="556" y1="106" x2="231.5" y2="298.7" stroke-width="2.5"/>
     <polygon points="160,172 440,172 300,420" stroke-width="2.5"/>
   </g>
+  <line x1="300" y1="158" x2="300" y2="555" stroke-width="2" opacity=".35"/>
   <polygon points="133,158 467,158 300,445" stroke-width="10" stroke-linejoin="miter"/>
   <g stroke-width="5"><circle cx="44" cy="106" r="11"/><circle cx="556" cy="106" r="11"/><circle cx="300" cy="555" r="11"/></g>
   <g fill="#d4af5f" stroke="none"><circle cx="102" cy="140" r="9"/><circle cx="498" cy="140" r="9"/><circle cx="300" cy="258" r="10"/><circle cx="300" cy="484" r="9"/></g>

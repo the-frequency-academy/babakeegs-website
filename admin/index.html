@@ -55,5 +55,5 @@ async function setS(id,status){await api('POST',{action:'status',id,status});loa
 document.getElementById('go').onclick=()=>{sessionStorage.setItem('bk_admin',document.getElementById('key').value);load().catch(e=>alert(e.message));};
 document.getElementById('block').onclick=async()=>{await api('POST',{action:'block',date:bdate.value,start:bstart.value,minutes:bmin.value,note:bnote.value});load();};
 if(K())load().catch(()=>{});
-</script><script src="/temple.js?v=5" defer></script>
+</script><script src="/temple.js?v=6" defer></script>
 </body></html>

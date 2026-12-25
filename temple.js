@@ -3,18 +3,20 @@
 (function () {
   var path = location.pathname.replace(/index\.html$/, '');
   var themes = [
-    ['/start/',       '#4fd1c5', 'sigil.png'],
-    ['/offerings/',   '#9f7aea', 'sigil.png'],
-    ['/academy/',     '#6b8cff', 'sigil.png'],
-    ['/sanctuary/',   '#e3a3a0', 'sigil.png'],
-    ['/medicine/',    '#48bb78', 'sigil.png'],
-    ['/workshop/',    '#e08a4a', 'sigil.png'],
-    ['/about/',       '#f6ad55', 'sigil.png'],
-    ['/dragons-den/', '#ff6b1a', 'sigil.png'],
-    ['/intake/',      '#c9a94c', 'sigil.png'],
-    ['/pay/',         '#c9a94c', 'sigil.png'],
-    ['/',             '#d4af5f', 'sigil.png']
+    ['/start/',       '#4fd1c5', 'babakeegs-sigil.svg'],
+    ['/offerings/',   '#9f7aea', 'babakeegs-sigil.svg'],
+    ['/academy/',     '#6b8cff', 'babakeegs-sigil.svg'],
+    ['/sanctuary/',   '#e3a3a0', 'babakeegs-sigil.svg'],
+    ['/medicine/',    '#48bb78', 'babakeegs-sigil.svg'],
+    ['/workshop/',    '#e08a4a', 'babakeegs-sigil.svg'],
+    ['/about/',       '#f6ad55', 'babakeegs-sigil.svg'],
+    ['/dragons-den/', '#ff6b1a', 'babakeegs-sigil.svg'],
+    ['/intake/',      '#c9a94c', 'babakeegs-sigil.svg'],
+    ['/pay/',         '#c9a94c', 'babakeegs-sigil.svg'],
+    ['/',             '#d4af5f', 'babakeegs-sigil.svg']
   ];
+  /* Pages that show the light language serpent sigil */
+  var serpentPages = ['/', '/start/', '/about/', '/sanctuary/', '/dragons-den/'];
   var t = themes[themes.length - 1];
   for (var i = 0; i < themes.length - 1; i++) if (path.indexOf(themes[i][0]) === 0) { t = themes[i]; break; }
   var root = document.documentElement;
@@ -29,9 +31,9 @@
       var bg = document.createElement('div');
       bg.className = 'temple-bg';
       bg.setAttribute('aria-hidden', 'true');
-      var geoSrc = t[2] === 'sigil.png' ? '/img/sigil.png' : '/img/sigils/' + t[2];
+      var geoSrc = '/img/sigils/' + t[2];
       bg.innerHTML = '<div class="temple-glow"></div><img class="temple-geo" src="' + geoSrc + '" alt="">' +
-        '<img class="temple-serpent ' + (themes.indexOf(t) % 2 ? 'left' : 'right') + '" src="/img/sigils/serpent.svg" alt="">';
+        (serpentPages.indexOf(t[0]) > -1 ? '<img class="temple-serpent" src="/img/sigils/serpent.svg" alt="">' : '');
       body.insertBefore(bg, body.firstChild);
       body.classList.add('temple');
     }

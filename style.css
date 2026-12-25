@@ -515,7 +515,7 @@ html{background:var(--bg)}
 .temple-glow{position:absolute;inset:0;background:
   radial-gradient(ellipse 60% 50% at 12% 18%,color-mix(in srgb,var(--temple,#d4af5f) 22%,transparent),transparent 70%),
   radial-gradient(ellipse 55% 45% at 88% 82%,color-mix(in srgb,var(--temple,#d4af5f) 16%,transparent),transparent 70%)}
-.temple-geo{position:absolute;left:50%;top:50%;width:min(95vmax,1200px);height:auto;max-width:none;transform:translate(-50%,-50%);opacity:.1;animation:geoTurn 240s linear infinite}
+.temple-geo{position:absolute;left:50%;top:50%;width:min(92vw,72vh);height:auto;max-width:none;transform:translate(-50%,-50%);opacity:.12;animation:geoTurn 240s linear infinite}
 @keyframes geoTurn{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.temple-geo{animation:none}}
 body.temple section.alt{background:rgba(20,17,13,.78)}
@@ -529,9 +529,7 @@ body.temple .card{border-color:color-mix(in srgb,var(--temple,#d4af5f) 30%,var(-
 .dragon-bubble a{color:var(--gold-hi);white-space:nowrap}
 .dragon-toggle{position:fixed;right:14px;bottom:14px;z-index:952;padding:7px 12px;border:1px solid var(--gold-lo);border-radius:99px;background:rgba(20,16,12,.85);color:var(--gold-hi);font-size:.72rem;letter-spacing:.06em;cursor:pointer}
 @media(max-width:600px){.dragon{width:170px;height:96px}.dragon-bubble{max-width:220px;font-size:.8rem}.dragon-toggle{bottom:10px;right:10px;font-size:.66rem}}
-.temple-serpent{position:absolute;top:50%;height:min(86vh,820px);width:auto;max-width:none;transform:translateY(-50%);opacity:.12;filter:drop-shadow(0 0 14px rgba(212,175,95,.5));animation:serpentBreathe 9s ease-in-out infinite}
-.temple-serpent.right{right:4vw}
-.temple-serpent.left{left:4vw}
-@keyframes serpentBreathe{0%,100%{opacity:.09}50%{opacity:.2}}
-@media(max-width:700px){.temple-serpent{height:70vh;opacity:.08}.temple-serpent.right{right:-10px}.temple-serpent.left{left:-10px}}
+.temple-serpent{position:absolute;top:50%;right:max(1.5vw,calc((100vw - 1120px) / 2 - 150px));height:min(84vh,800px);width:auto;max-width:none;transform:translateY(-50%);opacity:.4;filter:drop-shadow(0 0 10px rgba(243,220,156,.7)) drop-shadow(0 0 30px rgba(212,175,95,.45));animation:serpentBreathe 8s ease-in-out infinite}
+@keyframes serpentBreathe{0%,100%{opacity:.3}50%{opacity:.6}}
+@media(max-width:900px){.temple-serpent{right:-6px;height:72vh;animation:none;opacity:.2}}
 @media (prefers-reduced-motion:reduce){.temple-serpent{animation:none}}

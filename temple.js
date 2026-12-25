@@ -3,20 +3,20 @@
 (function () {
   var path = location.pathname.replace(/index\.html$/, '');
   var themes = [
-    ['/start/',       '#4fd1c5', 'babakeegs-sigil.svg'],
-    ['/offerings/',   '#9f7aea', 'babakeegs-sigil.svg'],
-    ['/academy/',     '#6b8cff', 'babakeegs-sigil.svg'],
-    ['/sanctuary/',   '#e3a3a0', 'babakeegs-sigil.svg'],
-    ['/medicine/',    '#48bb78', 'babakeegs-sigil.svg'],
-    ['/workshop/',    '#e08a4a', 'babakeegs-sigil.svg'],
-    ['/about/',       '#f6ad55', 'babakeegs-sigil.svg'],
-    ['/dragons-den/', '#ff6b1a', 'babakeegs-sigil.svg'],
-    ['/intake/',      '#c9a94c', 'babakeegs-sigil.svg'],
-    ['/pay/',         '#c9a94c', 'babakeegs-sigil.svg'],
-    ['/',             '#d4af5f', 'babakeegs-sigil.svg']
+    ['/start/',       '#4fd1c5', 'sigil-full.png'],
+    ['/offerings/',   '#9f7aea', 'sigil-full.png'],
+    ['/academy/',     '#6b8cff', 'sigil-full.png'],
+    ['/sanctuary/',   '#e3a3a0', 'sigil-full.png'],
+    ['/medicine/',    '#48bb78', 'sigil-full.png'],
+    ['/workshop/',    '#e08a4a', 'sigil-full.png'],
+    ['/about/',       '#f6ad55', 'sigil-full.png'],
+    ['/dragons-den/', '#ff6b1a', 'sigil-full.png'],
+    ['/intake/',      '#c9a94c', 'sigil-full.png'],
+    ['/pay/',         '#c9a94c', 'sigil-full.png'],
+    ['/',             '#d4af5f', 'sigil-full.png']
   ];
   /* Pages that show the light language serpent sigil */
-  var serpentPages = ['/', '/start/', '/about/', '/sanctuary/', '/dragons-den/'];
+  var serpentPages = []; /* e.g. ['/', '/start/'] to bring the serpent back */
   var t = themes[themes.length - 1];
   for (var i = 0; i < themes.length - 1; i++) if (path.indexOf(themes[i][0]) === 0) { t = themes[i]; break; }
   var root = document.documentElement;

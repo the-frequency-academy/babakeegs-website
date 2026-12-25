@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 580" fill="none">
+  <defs>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3dc9c"/>
+      <stop offset=".5" stop-color="#d4af5f"/>
+      <stop offset="1" stop-color="#b8893a"/>
+    </linearGradient>
+  </defs>
+  <path stroke="url(#brass)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"
+    d="M96,74 c0,-10 14,-12 18,-3 c5,12 -10,24 -24,18 c-18,-8 -14,-36 8,-42 c26,-7 46,16 38,40 c-6,18 -26,28 -60,31
+       C24,120 18,166 72,166 C132,166 172,172 172,202 C172,234 122,230 82,234 C32,240 30,284 82,287
+       C132,290 160,302 155,332 C150,362 100,356 84,372 C66,390 84,412 104,404
+       C124,396 142,420 126,436 C110,452 88,434 100,416
+       C112,398 120,450 113,472 C106,494 122,498 115,518 C110,534 120,544 116,560"/>
+</svg>

@@ -29,7 +29,9 @@
       var bg = document.createElement('div');
       bg.className = 'temple-bg';
       bg.setAttribute('aria-hidden', 'true');
-      bg.innerHTML = '<div class="temple-glow"></div><img class="temple-geo" src="/img/geo/' + t[2] + '.svg" alt="">';
+      var geoSrc = t[2] === 'sigil.png' ? '/img/sigil.png' : '/img/sigils/' + t[2];
+      bg.innerHTML = '<div class="temple-glow"></div><img class="temple-geo" src="' + geoSrc + '" alt="">' +
+        '<img class="temple-serpent ' + (themes.indexOf(t) % 2 ? 'left' : 'right') + '" src="/img/sigils/serpent.svg" alt="">';
       body.insertBefore(bg, body.firstChild);
       body.classList.add('temple');
     }

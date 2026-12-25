@@ -515,7 +515,7 @@ html{background:var(--bg)}
 .temple-glow{position:absolute;inset:0;background:
   radial-gradient(ellipse 60% 50% at 12% 18%,color-mix(in srgb,var(--temple,#d4af5f) 22%,transparent),transparent 70%),
   radial-gradient(ellipse 55% 45% at 88% 82%,color-mix(in srgb,var(--temple,#d4af5f) 16%,transparent),transparent 70%)}
-.temple-geo{position:absolute;left:50%;top:50%;width:min(120vmax,1500px);height:auto;max-width:none;transform:translate(-50%,-50%);opacity:.07;animation:geoTurn 240s linear infinite}
+.temple-geo{position:absolute;left:50%;top:50%;width:min(95vmax,1200px);height:auto;max-width:none;transform:translate(-50%,-50%);opacity:.1;animation:geoTurn 240s linear infinite}
 @keyframes geoTurn{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.temple-geo{animation:none}}
 body.temple section.alt{background:rgba(20,17,13,.78)}

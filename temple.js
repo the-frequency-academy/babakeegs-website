@@ -1,18 +1,19 @@
-/* BabaKeegs temple layer: a color and sacred geometry per page, plus the flying dragon companion. */
+/* BabaKeegs temple layer: a color and one of Keegan's light language sigils per page, plus the flying dragon companion.
+   To give a page its own sigil, put the image in /img/sigils/ and change the file name in its line below. */
 (function () {
   var path = location.pathname.replace(/index\.html$/, '');
   var themes = [
-    ['/start/',       '#4fd1c5', 'seed-of-life'],
-    ['/offerings/',   '#9f7aea', 'metatron'],
-    ['/academy/',     '#6b8cff', 'metatron'],
-    ['/sanctuary/',   '#e3a3a0', 'flower-of-life'],
-    ['/medicine/',    '#48bb78', 'torus'],
-    ['/workshop/',    '#e08a4a', 'metatron'],
-    ['/about/',       '#f6ad55', 'sri-yantra'],
-    ['/dragons-den/', '#ff6b1a', 'sri-yantra'],
-    ['/intake/',      '#c9a94c', 'seed-of-life'],
-    ['/pay/',         '#c9a94c', 'seed-of-life'],
-    ['/',             '#d4af5f', 'flower-of-life']
+    ['/start/',       '#4fd1c5', 'sigil.png'],
+    ['/offerings/',   '#9f7aea', 'sigil.png'],
+    ['/academy/',     '#6b8cff', 'sigil.png'],
+    ['/sanctuary/',   '#e3a3a0', 'sigil.png'],
+    ['/medicine/',    '#48bb78', 'sigil.png'],
+    ['/workshop/',    '#e08a4a', 'sigil.png'],
+    ['/about/',       '#f6ad55', 'sigil.png'],
+    ['/dragons-den/', '#ff6b1a', 'sigil.png'],
+    ['/intake/',      '#c9a94c', 'sigil.png'],
+    ['/pay/',         '#c9a94c', 'sigil.png'],
+    ['/',             '#d4af5f', 'sigil.png']
   ];
   var t = themes[themes.length - 1];
   for (var i = 0; i < themes.length - 1; i++) if (path.indexOf(themes[i][0]) === 0) { t = themes[i]; break; }
